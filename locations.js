@@ -1,3 +1,4 @@
+const $=id=>document.getElementById(id)
 // Catalog and grid coordinates are longitude first. GPS positions stay in memory.
 let place, packed, snowPacked, searchKeys, requestID=0
 const isResort=city=>city[5].split('|')[0]==='ski resort'
@@ -106,6 +107,7 @@ function selectPlace(city,keepMap=false){
  const [name,x,y,zone,,,node]=city
  const home=city===F.catalog[0]
  D=forecastAt(city)
+ loadEnvironment()
  $('alpineNote').hidden=!isResort(city)
  $('locationName').textContent=name
  $('choose').setAttribute('aria-label','Choose location · '+name)

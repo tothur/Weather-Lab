@@ -398,3 +398,13 @@ footer div+div{text-align:right}a{color:inherit;text-underline-offset:3px}a:hove
  #days tr td.snowCell:nth-child(11){text-align:left}
  .snowCell span{display:inline;color:var(--grey);font-weight:450}
 }
+
+#environment{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sub);padding:12px 16px;border-radius:12px;margin-top:16px;font-size:14px}
+#environment p{font-size:12px;margin-top:3px}
+#environment a,#envToggle{color:var(--blue)}
+#envToggle{background:var(--panel);border:1px solid var(--line)}
+article dl div:not(.envFact)+.envFact{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
+@media(max-width:600px){
+ #environment{align-items:flex-start;font-size:13px;padding:10px;gap:6px}
+ #envToggle{font-size:12px;padding:4px 8px}
+}

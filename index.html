@@ -141,6 +141,14 @@
     <div class="row"><h2>Six-hour forecast</h2>
       <div class="dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div>
     </div>
+    <aside id="environment" aria-label="Environmental forecasts">
+      <div>
+        <strong id="envTitle">UV, visibility &amp; air quality</strong>
+        <p id="envParticles"></p>
+        <p><a href="https://open-meteo.com/en/docs">Open-Meteo</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a><br><span id="envNote">Enable to share the selected place’s coordinates or approximate grid point with Open-Meteo. Exact GPS stays on device.</span></p>
+      </div>
+      <button id="envToggle">Enable</button>
+    </aside>
     <div id="hours"></div>
     <p><span id="placeTime"></span> Local times relative to the selected UTC date. Precipitation, snowfall and solar energy cover the preceding six hours. Snow depths are estimates at the times shown.</p>
   </section>
@@ -163,7 +171,7 @@
     <button id="locate">Use my location</button>
     <button id="savePlace">Save favorite</button>
   </div>
-  <p>Any point from 44–54° N, 8–26° E, plus major cities worldwide. Locations stay on this device.</p>
+  <p>Any point from 44–54° N, 8–26° E, plus major cities worldwide. Exact GPS coordinates stay on this device.</p>
   <div class="resort-links">
     <strong>Ski resorts</strong>
     <button data-ski="Austria">Austria</button>
@@ -174,5 +182,6 @@
 </dialog>
 <script src="locations.js"></script>
 <script src="map.js"></script>
+<script src="environment.js"></script>
 <script src="app.js"></script>
 </body></html>
