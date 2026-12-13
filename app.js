@@ -21,7 +21,7 @@ function icon(p,day=true){
  const cloud=p[5]>20,light=p[5]<=60
  return `<svg class="weather" viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
  ${light?`<g transform="translate(${cloud?'1 0':'5 3'}) scale(1.25)" stroke="${day?'var(--sun)':'var(--blue)'}"><path d="${paths[day?'sun':'moon']}"/></g>`:''}
- ${cloud?`<g transform="translate(2 ${light?3:0}) scale(1.47)" stroke="currentColor">${p[5]>87?'<path d="M10 6a5.6 5.6 0 0 1 10.2 1.4 4 4 0 0 1 2.4 6.7"/>':''}<path fill="var(--panel)" d="${paths.cloud}"/></g>`:''}
+ ${cloud?`<g transform="translate(2 ${light?3:0}) scale(1.47)" stroke="currentColor">${p[5]>87?'<path d="M10 6a5.6 5.6 0 0 1 10.2 1.4 4 4 0 0 1 2.4 6.7"/>':''}<path fill="var(--panel)" fill-opacity=".92" d="${paths.cloud}"/></g>`:''}
  </svg>`
 }
 const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
@@ -33,6 +33,7 @@ const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>
 let F,D,lines,all,i=0,L=1,timer,lo,hi,rmax,night=localStorage.theme?localStorage.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches
 function theme(){
  document.body.classList.toggle('dark',night)
+ document.querySelector('meta[name=theme-color]').content=night?'#161e2c':'#ffffff'
  $('theme').setAttribute('aria-pressed',night)
  $('theme').innerHTML=['sun','moon'].map((name,k)=>`<i class="${k===Number(night)?'active':''}">${glyph(name)}</i>`).join('')
  if(D)draw()
@@ -59,12 +60,12 @@ async function init(){
  d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
  const offset=(a-lo)*100/(hi-lo),width=Math.max(1,(b-a)*100/(hi-lo))
  return `<tr>
-  <td><button>${local(d,{weekday:'short',day:'numeric',month:'short'})}</button></td>
-  <td>${icon(p)}${sky(p)}</td><td>${deg(a)}</td>
+  <td><button>${local(d,{weekday:'short'})} <span>${local(d)}</span></button></td>
+  <td>${icon(p)}<span>${sky(p)}</span></td><td>${deg(a)}</td>
   <td class="range"><div><i style="margin-left:${offset}%;width:${width}%;background-size:${10000/width}% 100%;background-position:${offset*100/(100-width)}% 0"></i></div></td>
   <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
-  <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td>${round(p[5])}%</td>
-  <td>${round(p[6])} hPa</td><td>${duration(d)}</td></tr>`
+  <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td><span class="secondary-icon">${glyph('cloud')}</span>${round(p[5])}%</td>
+  <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td></tr>`
  }).join('')
  Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
  Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
@@ -81,10 +82,14 @@ async function init(){
 function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play')+'Play';$('play').setAttribute('aria-pressed',false)}
 function pick(k){if(!D)return;stop();show(k)}
 function show(k){
+ hideReading()
  i=k%14
  const d=D[i],p=d.points[1],sun=d.sun
  $('date').textContent=local(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
- $('summary').innerHTML='<div class="metric">'+icon(p)+'<div><strong>'+deg(p[1])+'C</strong><small>'+sky(p)+'</small></div></div>'+['Wind','Pressure','Humidity','Daily precip.'].map((l,j)=>'<div><label>'+l+'</label><b>'+[dir(p),round(p[6])+' hPa',humidity(p),mm(d.rain)][j]+'</b></div>').join('')
+ $('summary').style.setProperty('--clouds',p[5]/100)
+ $('reading').innerHTML=`<strong>${p[1].toFixed(1)}<sup>°C</sup></strong><small>${icon(p)}${sky(p)}</small>`
+ const metrics=[['Wind',dir(p)],['Pressure',round(p[6])+' hPa'],['Humidity',humidity(p)],['Daily precip.',mm(d.rain)]]
+ $('metrics').innerHTML=metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
  $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
  $('back').disabled=$('prev').disabled=i===0
  $('forward').disabled=$('next').disabled=i===13
@@ -104,7 +109,7 @@ function show(k){
 }
 function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
 function sunPlot(sun){
- $('suntext').textContent=duration(D[i])+' daylight'
+ $('suntext').textContent=duration(D[i])
  const w=$('sun').clientWidth
  const xy=j=>[26+(w-52)*j/80,60-49*Math.max(0,sun[4][j])/Math.max(...sun[4])]
  const points=sun[4].map((_,j)=>xy(j)).join(' ')
@@ -114,7 +119,7 @@ function sunPlot(sun){
  <polygon fill="url(#sunlight)" points="${points}"/>
  <path stroke="var(--track)" stroke-dasharray="3 3" d="M${w/2} 11V60"/>
  <polyline fill="none" stroke="var(--sun)" stroke-width="1.8" points="${points}"/>
- <circle fill="var(--sun)" cx="${x}" cy="${y}" r="5" stroke="var(--panel)" stroke-width="2"/>
+ <circle fill="var(--sun)" opacity=".18" cx="${x}" cy="${y}" r="11"/><circle fill="var(--sun)" cx="${x}" cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/>
  ${sun.slice(0,3).map((v,j)=>`<text x="${26+(w-52)*j/2}" y="80" text-anchor="middle">${v}</text>`).join('')}`,'0 0 '+w+' 84')
  $('sun').title='Sunrise '+sun[0]+' · Solar noon '+sun[1]+' · Sunset '+sun[2]
  $('sun').setAttribute('aria-label',$('sun').title)
@@ -154,27 +159,57 @@ function plot(){
   const bar=(base-zero-15)*p[2]/rmax
   a+=`<rect fill="var(--rain)" x="${X(j)-step*.39}" y="${base-bar}" rx="1" width="${step*.78}" height="${bar}"/>`
  })
- a+=`<polyline stroke="var(--ink)" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" points="${all.map((p,j)=>[X(j),Y(p[1])]).join(' ')}"/><circle cx="${X(i*4+1)}" cy="${Y(D[i].points[1][1])}" r="4.6" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`
+ // Horizontal tangents at extrema keep the curve within the six-hour samples.
+ const ys=all.map(p=>Y(p[1]))
+ const slopes=ys.map((y,j)=>{
+  const a=y-ys[j-1],b=ys[j+1]-y
+  return a*b>0?2*a*b/(a+b):0
+ })
+ let path=`M${X(0)} ${ys[0]}`
+ for(let j=1;j<ys.length;j++){
+  path+=`C${X(j-1)+step/3} ${ys[j-1]+slopes[j-1]/3} ${X(j)-step/3} ${ys[j]-slopes[j]/3} ${X(j)} ${ys[j]}`
+ }
+ const active=i*4+1
+ a+=`<defs><linearGradient id="warmth" x2="0" y2="1">
+ <stop stop-color="#f79546" stop-opacity=".27"/><stop offset="1" stop-color="#f79546" stop-opacity=".015"/>
+ </linearGradient></defs>
+ <path d="${path}V${zero}H${X(0)}Z" fill="url(#warmth)"/>
+ <path d="${path}" stroke="var(--heat)" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+ <circle cx="${X(active)}" cy="${ys[active]}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
  $('chart').innerHTML=a+D.map((d,j)=>w<300&&j%2!==i%2?'':`<text text-anchor="middle" x="${margin+(j+.5)*step*4}" y="${h-6}" fill="${i===j?'var(--blue)':'var(--grey)'}" font-size="${w<360?10:12}" font-weight="${i===j?750:450}">${d.date.slice(8)}</text>`).join('')
 }
 function index(e){
  const r=$('chart').getBoundingClientRect()
  return Math.max(0,Math.min(55,Math.floor((e.clientX-r.left-margin)*56/(r.width-2*margin))))
 }
-$('graph').onclick=e=>{if(D)pick(Math.floor(index(e)/4))}
+let dismiss
+function hideReading(){
+ clearTimeout(dismiss)
+ $('tooltip').hidden=true
+}
+$('graph').onclick=e=>{
+ if(!D)return
+ pick(Math.floor(index(e)/4))
+ inspectReading(e)
+ dismiss=setTimeout(hideReading,3000)
+}
 $('graph').onkeydown=e=>{
  const k={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:13}[e.key]
+ if(e.key==='Escape')hideReading()
  if(D&&k!==undefined){e.preventDefault();pick(Math.max(0,Math.min(13,k)))}
 }
-$('graph').onpointermove=e=>{
- if(!D||e.pointerType==='touch')return
+function inspectReading(e){
+ clearTimeout(dismiss)
  const j=index(e),p=all[j],tip=$('tooltip'),box=$('graph').getBoundingClientRect()
  tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${j%4===3?' (+1)':''}</small><br><b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`
  tip.hidden=false
- const x=e.clientX-box.left
- tip.style.left=(x+tip.offsetWidth+15>box.width?x-tip.offsetWidth-12:x+12)+'px'
+ const x=margin+(j+.5)*(box.width-2*margin)/all.length
+ $('graph').style.setProperty('--cursor',x+'px')
+ tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,x+tip.offsetWidth+12>box.width?x-tip.offsetWidth-12:x+12))+'px'
 }
-$('graph').onpointerleave=()=>$('tooltip').hidden=true
+$('graph').onpointermove=e=>{if(D&&e.pointerType!=='touch')inspectReading(e)}
+$('graph').onpointerleave=e=>{if(e.pointerType!=='touch')hideReading()}
+$('graph').onblur=hideReading
 
 $('back').onclick=$('prev').onclick=()=>pick(i-1)
 $('forward').onclick=$('next').onclick=()=>pick(i+1)
@@ -210,7 +245,12 @@ function draw(){
  const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio)
  let h=H,y0=0
  const gx=x=>(x-w)*W/(e-w),gy=y=>y0+(n-y)*h/(n-s)
- const palette=[['#6654ac','#3c88c0','#83d7dd','#d0edcd','#fbe28a','#f59255','#c43749'],['#eff4f7','#d7f0eb','#a3e3da','#71d2c8','#49b9c3','#369acc','#3473c5','#414ba7','#762b88'],['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
+ const palette=[
+ ['#6654ac','#3c88c0','#83d7dd','#d0edcd','#fbe28a','#f59255','#c43749'],
+ night?['#172538','#203c56','#235474','#21749b','#189cae','#51c9cf','#91dded','#b5a2ff','#fa9bde']:
+ ['#eff4f7','#d7f0eb','#a3e3da','#71d2c8','#49b9c3','#369acc','#3473c5','#414ba7','#762b88'],
+ ['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],
+ ['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
  const ticks=[area===2?[-60,-40,-20,0,20,40,60]:[-30,-20,-10,0,10,20,30],[0,.1,.5,1,2,5,10,20,50],[0,10,20,30,50,80],[0,25,50,75,100]][L]
  const grad='linear-gradient(to right,'+palette.join(',')+')'
  $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+(L===1&&t===50?'+':'')+'</span>').join('')
@@ -218,7 +258,7 @@ function draw(){
  $('valid').textContent=local(d)+(L===1?' · 00–00 UTC':' · 12 UTC')
  canvas.setAttribute('aria-label',[$('scope').value,$('scale').textContent,$('valid').textContent].join(' · '))
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
- const key=[area,i,L].join('/')
+ const key=[area,i,L,night].join('/')
  if(key!==cacheKey){
  const a=document.createElement('canvas');a.width=nx;a.height=ny
  const c=a.getContext('2d'),im=c.createImageData(nx,ny),raw=atob(d.maps[area])
@@ -257,7 +297,7 @@ function draw(){
  }
  const edges=new Path2D()
  edges.addPath(outlines[area],new DOMMatrix([W,0,0,h,0,y0]))
- ctx.strokeStyle='#13283877';ctx.lineWidth=.8;ctx.stroke(edges)
+ ctx.strokeStyle=night&&L===1?'#e1efff99':'#13283877';ctx.lineWidth=.8;ctx.stroke(edges)
  let taken=[]
  for(let j of (area===0?[0,1,2,3,4,5,6,7]:area===1?[0,8,9,10,11,12,13,14,15,2]:[0,16,17,18,19,20,21,22,23])){
  const [name,x,y]=F.places[j],X=gx(x),Y=gy(y),value=d.cities[j][L]
@@ -268,9 +308,9 @@ function draw(){
  const box=[Math.min(left,X-4),Math.min(top,Y-4),Math.max(left+width,X+4),Math.max(top+23,Y+4)]
  if(taken.some(([l,t,r,b])=>box[1]<b+2&&box[3]>t-2&&box[0]<r+3&&box[2]>l-3))continue
  taken.push(box)
- ctx.fillStyle=!j?'#142239':night?'#161c24ed':'#fffffff2'
+ ctx.fillStyle=!j?(night?'#f0f7ff':'#142239'):night?'#161c24ed':'#fffffff2'
  ctx.beginPath();ctx.roundRect(left,top,width,23,6);ctx.fill()
- ctx.fillStyle=night||!j?'white':'#14191e';ctx.fillText(label,left+7,top+16)
+ ctx.fillStyle=(j?night:!night)?'white':'#14191e';ctx.fillText(label,left+7,top+16)
  ctx.beginPath();ctx.arc(X,Y,j?3:4,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
  }
 }

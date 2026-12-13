@@ -7,6 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Weather Lab">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <meta name="theme-color" content="#ffffff">
   <title>Weather Lab · Budapest</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="icon.svg">
@@ -14,7 +15,7 @@
 </head>
 <body>
 <header><div class="wrap row">
-  <div class="brand"><img src="icon.svg" width="32" alt="">Weather Lab</div>
+  <div class="brand"><img src="icon-180.png" width="32" alt="">Weather Lab</div>
   <span id="run">Loading ECMWF forecast…</span>
   <button id="theme" aria-label="Dark mode" title="Switch appearance"></button>
 </div></header>
@@ -29,7 +30,67 @@
   </div>
   <div class="layout" data-area="0">
     <div class="left">
-      <section id="summary" aria-label="Forecast summary"></section>
+      <section id="summary" aria-label="Forecast summary">
+        <div class="panorama">
+          <svg class="skyline" aria-hidden="true" viewBox="0 0 540 140" preserveAspectRatio="xMaxYMax meet">
+            <defs>
+              <linearGradient id="river" x2="0" y2="1">
+                <stop stop-color="var(--far)"/><stop offset="1" stop-color="var(--mist)"/>
+              </linearGradient>
+              <pattern id="arches" width="5" height="10" patternUnits="userSpaceOnUse">
+                <path d="M1 9V4l1.5-2L4 4v5" fill="var(--window)"/>
+              </pattern>
+              <pattern id="quay" width="70" height="32" y="13" patternUnits="userSpaceOnUse">
+                <path fill="var(--mid)" d="M0 32V13h6V8h3V6h9v4h6v5h5V5l6-3 6 3v10h2V8h14v4h3V9h8v4h2v19"/>
+              </pattern>
+              <g id="spire">
+                <path fill="var(--stone)" d="M-4 0v-30h1v-5l2-5 1-13 1 13 2 5v5h1V0Z"/>
+                <path fill="var(--window)" d="M-1-26l1-3 1 3v5h-2Z"/>
+              </g>
+              <g id="wing">
+                <path d="M0 0v-20l9-7h14l4-6 4 6h25l5-6 6 6h9l5 8v19Z"/>
+                <path fill="var(--facade)" d="M0 0v-21h80V0Z"/>
+                <path fill="url(#arches)" d="M0 0v-20h80V0Z"/>
+                <use href="#spire" x="22"/><use href="#spire" x="33"/>
+                <use href="#spire" x="57"/><use href="#spire" x="69"/>
+                <path d="M40 0v-24l5-7 5 7V0Z"/>
+                <path fill="url(#arches)" d="M40 0v-20h10V0Z"/>
+              </g>
+              <g id="parliament" fill="var(--stone)">
+                <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+                <path d="M-17 0v-33l3-4v-9h28v9l3 4V0Z"/>
+                <path fill="var(--roof)" d="M-15-46Q-14-61-3-66l2-5 1-10 1 10 2 5Q14-61 15-46Z"/>
+                <path d="M-9-46Q-8-60 0-67Q8-60 9-46M0-46V-67" stroke="var(--facade)" fill="none"/>
+                <path fill="url(#arches)" d="M-12-30v-10h24v10Zm-3 30v-26h30V0Z"/>
+                <path d="M-8 0v-22l8-10 8 10V0Z" fill="var(--facade)"/>
+                <path d="M-4 0v-14l4-6 4 6V0Z" fill="var(--window)"/>
+                <use href="#spire" transform="translate(-16 0) scale(.8 1.13)"/>
+                <use href="#spire" transform="translate(16 0) scale(.8 1.13)"/>
+              </g>
+              <g id="pier">
+                <path fill-rule="evenodd" d="M-8 0v-4h3v-22h-1v-3h12v3H5v22h3v4ZM-2-7h4v-13q-2-4-4 0Z"/>
+              </g>
+            </defs>
+            <path fill="var(--far)" d="M0 88Q93 50 131 68T231 65Q263 51 310 65T400 70Q478 30 540 56v61H0Z"/>
+            <g fill="var(--mid)">
+              <path d="M0 99q86-39 170-18t140 0q42-21 100 0t130-14v50H0Z"/>
+              <path d="M0 80H540V109H0Z" fill="url(#quay)"/>
+            </g>
+            <path fill="url(#river)" d="M0 109h540v31H0z"/>
+            <use href="#parliament" x="404" y="110"/>
+            <use href="#parliament" transform="translate(404 115) scale(1 -.42)" opacity=".21"/>
+            <g fill="var(--stone)">
+              <path d="M0 108h540v4H0Z"/>
+              <use href="#pier" x="175" y="117"/><use href="#pier" x="276" y="117"/>
+              <path d="M75 110q55 0 100-20 50 34 101 0 27 17 61 19M60 110h279" fill="none" stroke="var(--stone)" stroke-width="2"/>
+              <path d="M185 96v13m10-8v8m10-5v5m40-5v5m10-8v8m10-13v13" stroke="var(--stone)"/>
+            </g>
+            <path stroke="var(--mist)" stroke-linecap="round" opacity=".8" d="M106 119h94m24 7h65m40-8h36m12 7h47m-30-10h24m-56 16h52m24-10h59m-73 7h50m16-13h34"/>
+          </svg>
+          <div class="metric" id="reading"></div>
+        </div>
+        <dl id="metrics"></dl>
+      </section>
       <section class="trend">
         <div class="row"><h2>14-day forecast</h2><span id="period"></span></div>
         <div class="key"><span>Temperature (°C)</span><span>Precipitation (mm / 6 h)</span></div>
@@ -38,7 +99,7 @@
         </div>
       </section>
       <div class="pair">
-        <section><div class="row"><h3 data-icon="sun">Sun</h3><span id="suntext"></span></div><div id="sun" role="img"></div></section>
+        <section><div class="row"><h3 data-icon="sun">Daylight</h3><span id="suntext"></span></div><div id="sun" role="img"></div></section>
         <section><div class="row"><h3 data-icon="wind">Wind</h3><span id="windtext"></span></div><div id="wind" aria-label="Daily wind at 12 UTC"></div></section>
       </div>
     </div>
