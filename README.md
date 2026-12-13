@@ -21,3 +21,7 @@ The city catalog is a filtered and adapted [GeoNames cities15000](https://downlo
 Local view centers the map on the selected place. Drag with a mouse, or pan and pinch with two fingers on a touch screen. Expand enables one-finger dragging. Use the target button to return to the selected place. With the map focused, use the arrow keys, +, − and Home. The area menu still offers Central Europe, Europe and World. Day and layer changes preserve the view.
 
 The map uses the same offline forecast grids and Natural Earth boundaries. Zooming enlarges the available data. The background is coarser outside Europe (1° globally), while city values use the nearest AIFS node. Exploring the map does not send coordinates to a server.
+
+## Alpine locations
+
+Choose Austria or Switzerland under Ski resorts, or search for a village or ski area. The 45 resort entries use village coordinates from the [GeoNames country extracts](https://download.geonames.org/export/dump/) (AT and CH, CC BY 4.0), with resort aliases. The morning exporter includes them in the same snapshot. The forecast uses the nearest AIFS node without elevation corrections. Neighboring resorts can share a forecast. These are not piste or summit forecasts.

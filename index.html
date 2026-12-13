@@ -90,6 +90,7 @@
           <div class="metric" id="reading"></div>
         </div>
         <dl id="metrics"></dl>
+        <p id="alpineNote" hidden>Regional forecast for the resort village. Conditions on the slopes can differ.</p>
       </section>
       <section class="trend">
         <div class="row"><h2>14-day forecast</h2><span id="period"></span></div>
@@ -150,12 +151,17 @@
 </main>
 <dialog id="picker" aria-labelledby="pickTitle">
   <div class="row"><h2 id="pickTitle">Choose location</h2><button id="closePicker" aria-label="Close">×</button></div>
-  <input id="search" type="search" placeholder="City or latitude, longitude" aria-label="City or latitude, longitude" autocomplete="off" autofocus>
+  <input id="search" type="search" placeholder="City, ski resort or coordinates" aria-label="City, ski resort or coordinates" autocomplete="off" autofocus>
   <div class="row pickerActions">
     <button id="locate">Use my location</button>
     <button id="savePlace">Save favorite</button>
   </div>
   <p>Any point from 44–54° N, 8–26° E, plus major cities worldwide. Locations stay on this device.</p>
+  <div class="resort-links">
+    <strong>Ski resorts</strong>
+    <button data-ski="Austria">Austria</button>
+    <button data-ski="Switzerland">Switzerland</button>
+  </div>
   <p id="message" role="status"></p>
   <div id="results"></div>
 </dialog>

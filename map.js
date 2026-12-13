@@ -1,13 +1,13 @@
 // View coordinates are degrees. Longitude wraps so the date line can cross the map.
 let view, borders, frame, layerKey, rasters
 const labels=[]
-let lastRatio
+let lastRatio,resortMarkers
 const wrap=x=>((x+180)%360+360)%360-180
 const clamp=(x,low,high)=>Math.max(low,Math.min(high,x))
 
 function focusPlace(fromMap=false){
  const [,lon,lat]=place
- const span=fromMap&&view.span<40?view.span:inside(lon,lat,1)?18:30
+ const span=isResort(place)?7:fromMap&&view.span<40?view.span:inside(lon,lat,1)?18:30
  view={lon,lat,span}
  $('scope').selectedIndex=3
  layout.dataset.area=3
@@ -42,6 +42,7 @@ function navigate(factor,x=.5,y=.5,toX=x,toY=y){
          view.lat-(y-.5)*view.height+(toY-.5)*height,span,height)
 }
 function setupMap(){
+ resortMarkers=F.catalog.filter(isResort)
  const canvas=$('map')
  $('scope').onchange=mapPreset
  $('centerMap').onclick=()=>{focusPlace();draw()}
@@ -243,6 +244,12 @@ function drawCities(ctx,W,H,dx,dy){
   ctx.strokeStyle='white';ctx.lineWidth=selected?2:1.5;ctx.stroke()
  }
  mark(place,true)
+ if(view.span<=10){
+  for(const city of resortMarkers){
+   if(labels.length>=limit)break
+   if(city!==place)mark(city,false)
+  }
+ }
  for(const city of F.catalog){
   if(labels.length>=limit)break
   if(city!==place)mark(city,false)

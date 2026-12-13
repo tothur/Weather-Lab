@@ -350,3 +350,9 @@ footer div+div{text-align:right}a{color:inherit;text-underline-offset:3px}a:hove
  #picker{padding:16px}
  #results small{font-size:11px;max-width:52%}
 }
+
+.resort-links{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:13px;flex-wrap:wrap}
+.resort-links strong{margin-right:auto;font-weight:600}
+.resort-links button{color:var(--blue);background:var(--sub);padding-inline:9px;min-height:40px;transition:none;-webkit-tap-highlight-color:transparent}
+#picker .resort-links button[aria-pressed=true]{background:var(--accent);color:white}
+#alpineNote{border-top:1px solid var(--line);padding:10px var(--pad);font-size:12px}

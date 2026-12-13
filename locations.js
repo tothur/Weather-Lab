@@ -1,5 +1,7 @@
 // Catalog and grid coordinates are longitude first. GPS positions stay in memory.
 let place, packed, searchKeys, requestID=0
+const isResort=city=>city[5].split('|')[0]==='ski resort'
+const skiCountry=city=>city[4]==='AT'?'Austria':'Switzerland'
 const rad=Math.PI/180
 function distance(x,y,lon,lat){
  const a=Math.sin((lat-y)*rad/2)**2+Math.cos(y*rad)*Math.cos(lat*rad)*Math.sin((lon-x)*rad/2)**2
@@ -98,6 +100,7 @@ function selectPlace(city,keepMap=false){
  const [name,x,y,zone,,,node]=city
  const home=city===F.catalog[0]
  D=forecastAt(city)
+ $('alpineNote').hidden=!isResort(city)
  $('locationName').textContent=name
  $('choose').setAttribute('aria-label','Choose location · '+name)
  $('summary').classList.toggle('away',!home)
@@ -123,6 +126,10 @@ function cityButton(city,subtitle){
 }
 function results(){
  const query=normalize($('search').value.trim())
+ const ski=/^ski(?: resorts?| (austria|switzerland))?$/.exec(query)
+ for(const btn of document.querySelectorAll('[data-ski]')){
+  btn.setAttribute('aria-pressed',query==='ski '+btn.dataset.ski.toLowerCase())
+ }
  const out=$('results')
  out.replaceChildren()
  const coords=query.match(/^([+-]?\d+(?:\.\d+)?)\s*[, ]\s*([+-]?\d+(?:\.\d+)?)$/)
@@ -144,14 +151,20 @@ function results(){
    }
   }
   ids.push(...[0,1,3,2,7,8,10,19,17,18])
+ }else if(ski){
+  F.catalog.forEach((c,j)=>{
+   if(isResort(c)&&(!ski[1]||ski[1]===skiCountry(c).toLowerCase()))ids.push(j)
+  })
+  ids.sort((a,b)=>F.catalog[a][0].localeCompare(F.catalog[b][0]))
  }else{
   searchKeys.forEach((key,j)=>{if(key.includes(query))ids.push(j)})
   const rank=j=>searchKeys[j].split('|').reduce((n,s)=>Math.min(n,s===query?0:s.startsWith(query)?1:2),2)
   ids.sort((a,b)=>rank(a)-rank(b))
  }
- for(const j of [...new Set(ids)].slice(0,40)){
+ for(const j of [...new Set(ids)].slice(0,ski?ids.length:40)){
   const c=F.catalog[j]
-  out.append(cityButton(c,(favorites.includes(cityKey(c))?'★ ':'')+c[4]+' · '+formatCoords(c[1],c[2])))
+  const info=isResort(c)?'Ski resort · '+skiCountry(c):c[4]+' · '+formatCoords(c[1],c[2])
+  out.append(cityButton(c,(favorites.includes(cityKey(c))?'★ ':'')+info))
  }
  if(!out.children.length)out.textContent='No match. Try a city or Central European coordinates.'
  out.scrollTop=0
@@ -181,6 +194,12 @@ function setupLocations(){
  $('closePicker').onclick=()=>$('picker').close()
  $('picker').onclose=()=>{requestID++;$('locate').disabled=false}
  $('search').oninput=()=>{requestID++;$('locate').disabled=false;$('message').textContent='';results()}
+ for(const btn of document.querySelectorAll('[data-ski]')){
+  btn.onclick=()=>{
+   $('search').value=btn.getAttribute('aria-pressed')==='true'?'':'Ski '+btn.dataset.ski
+   $('search').oninput()
+  }
+ }
  $('search').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()}
  $('savePlace').onclick=()=>{
   const key=cityKey(place),exists=favorites.includes(key)
