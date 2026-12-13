@@ -34,11 +34,11 @@ idx=nearest[:len(places)]
 for city,k in zip(catalog,np.searchsorted(nodes,nearest)):
  city.append(int(k))
 coords=np.column_stack((lon[nodes],lat[nodes])).astype(float).round(6).tolist()
-series=np.empty((len(nodes),56,8),dtype='<i2')
+series=np.empty((len(nodes),60,8),dtype='<i2')
 # Separate block preserves the existing point series and older offline clients.
-snow=np.empty((len(nodes),56,2),dtype='<u2')
+snow=np.empty((len(nodes),60,2),dtype='<u2')
 # Earth-fixed solar direction at 10-minute intervals, padded for all time zones.
-times=Time(start)+np.arange(-144,16*144+1)*10*u.minute
+times=Time(start)+np.arange(-144,17*144+1)*10*u.minute
 vectors=get_sun(times).transform_to(ITRS(obstime=times)).cartesian.xyz.value.T
 directions=(vectors/np.linalg.norm(vectors,axis=1)[:,None]).round(8).tolist()
 rows,first,count=np.unique(lat,return_index=True,return_counts=True)
@@ -57,7 +57,7 @@ def sun(date):
  def clock(i):return (date+timedelta(minutes=int(i))).astimezone(zone).strftime('%H:%M')
  return [clock(a),clock(alt.argmax()),clock(b),b-a,alt[np.linspace(a,b,81).astype(int)].round(2).tolist(),(720-a)/(b-a)]
 days=[]
-for j in range(14):
+for j in range(15):
  d=start+timedelta(days=j)
  rain=np.zeros(len(lat))
  snowfall=np.zeros(len(lat))

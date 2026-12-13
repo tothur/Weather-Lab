@@ -218,7 +218,7 @@ function mapValue(city){
   const d=D[i],p=d.points[1]
   return [p[1],d.rain,p[3],p[5]][L]
  }
- const start=(city[6]*56+i*4)*16
+ const start=(city[6]*F.days.length*4+i*4)*16
  if(L!==1)return packed.getInt16(start+16+2*[0,1,2,4][L],true)/100
  let rain=0
  for(let j=0;j<4;j++)rain+=packed.getInt16(start+j*16+2,true)**2/1e6

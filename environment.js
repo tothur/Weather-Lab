@@ -1,6 +1,6 @@
-// Optional feeds are sampled at the 56 AIFS valid times, always in UTC.
+// Optional feeds are sampled at the AIFS valid times, always in UTC.
 const feeds=[
- ['api','forecast',['uv_index','visibility'],15],
+ ['api','forecast',['uv_index','visibility'],16],
  ['air-quality-api','air-quality',['european_aqi','pm2_5','pm10'],7]
 ]
 const envPrompt=$('envNote').textContent,envLabel=$('envTitle').textContent
@@ -42,7 +42,7 @@ function loadEnvironment(){
    if(!response.ok)throw Error()
    const {hourly}=await response.json()
    if(controller.signal.aborted)return
-   const rows=Array.from({length:56},(_,j)=>{
+   const rows=Array.from({length:F.days.length*4},(_,j)=>{
     const at=hourly.time.indexOf(start+21600*(j+1))
     return fields.map(f=>{
      const v=hourly[f]?.[at]

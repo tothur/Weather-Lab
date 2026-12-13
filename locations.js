@@ -67,7 +67,7 @@ function solarDay(day,x,y,clock,offset,minute=720){
 }
 // Stored in millimetres of water equivalent. 65535 is a missing sample.
 function snowWater(node,step,depth=false){
- const encoded=snowPacked.getUint16((node*56+step)*4+(depth?2:0),true)
+ const encoded=snowPacked.getUint16((node*F.days.length*4+step)*4+(depth?2:0),true)
  return encoded===65535?null:encoded**2/250000
 }
 function forecastAt(city){
@@ -88,7 +88,7 @@ function forecastAt(city){
   const sun=city===F.catalog[0]?d.sun:solar
   const points=d.points.map((original,j)=>{
    const minute=(j+1)*360
-   const off=(node*56+k*4+j)*16
+   const off=(node*F.days.length*4+k*4+j)*16
    const val=n=>packed.getInt16(off+n*2,true)
    const q=city===F.catalog[0]?[...original]:[clock(minute),val(0)/100,+(val(1)**2/1e6).toFixed(4),
     val(2)/100,(val(3)/10)%360,val(4)/100,val(5)/10,val(6)/100,val(7)/1000]
@@ -195,9 +195,9 @@ function setupLocations(){
  packed=new DataView(Uint8Array.from(atob(F.series),ch=>ch.charCodeAt(0)).buffer)
  snowPacked=new DataView(Uint8Array.from(atob(F.snow),ch=>ch.charCodeAt(0)).buffer)
  delete F.snow
- if(snowPacked.byteLength!==F.coords.length*56*4)throw Error('Incomplete snow data')
+ if(snowPacked.byteLength!==F.coords.length*F.days.length*4*4)throw Error('Incomplete snow data')
  delete F.series
- if(packed.byteLength!==F.coords.length*56*16)throw Error('Incomplete location data')
+ if(packed.byteLength!==F.coords.length*F.days.length*4*16)throw Error('Incomplete location data')
  searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc].join('|')))
  try{favorites=JSON.parse(localStorage.weatherFavorites||'[]').filter(v=>typeof v==='string')}catch{}
  $('choose').disabled=false

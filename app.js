@@ -84,7 +84,9 @@ function buildDays(){
  rmax=Math.max(1,Math.ceil(Math.max(...all.map(p=>p[2]))))
  $('run').innerHTML='ECMWF AIFS Single 2.0<span>'+local(D[0])+' 00 UTC</span>'
  if(Date.now()-Date.parse(D[0].date+'T00:00Z')>36*3600000)$('run').prepend('Older run · ')
- $('period').textContent=local(D[0])+' – '+local(D[13])
+ $('graph').setAttribute('aria-valuemax',D.length)
+ $('graph').parentElement.querySelector('h2').textContent=D.length+'-day forecast'
+ $('period').textContent=local(D[0])+' – '+local(D.at(-1))
  $('days').innerHTML=D.map((d,k)=>{
  const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
  d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
@@ -106,7 +108,7 @@ function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play'
 function pick(k){if(!D)return;stop();show(k)}
 function show(k){
  hideReading()
- i=k%14
+ i=k%D.length
  const d=D[i],p=d.points[1]
  $('date').textContent=local({date:d.localDate},{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
  $('summary').style.setProperty('--clouds',p[5]/100)
@@ -118,7 +120,7 @@ function show(k){
  $('snowWater').innerHTML='Water equivalent · Snowfall '+mm(d.snowfall)+' · Snowpack '+(p[10]==null?'—':mm(p[10]))
  $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
  $('back').disabled=$('prev').disabled=i===0
- $('forward').disabled=$('next').disabled=i===13
+ $('forward').disabled=$('next').disabled=i===D.length-1
  $('hours').innerHTML=d.points.map((q,j)=>{
   const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
   return `<article><div class="row"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</div>
@@ -220,7 +222,7 @@ function plot(){
  $('chart').setAttribute('viewBox',`0 0 ${w} ${h}`)
  graph.setAttribute('aria-valuenow',i+1)
  graph.setAttribute('aria-valuetext',local(D[i]))
- const step=(w-margin*2)/56,base=h-29,zero=round(h*.58)
+ const step=(w-margin*2)/all.length,base=h-29,zero=round(h*.58)
  const values=all.map(p=>snowMode?depthCm(p[10]):p[1])
  const amounts=all.map(p=>snowMode?p[9]:p[2])
  const barsMax=snowMode?Math.max(1,Math.ceil(Math.max(...amounts))):rmax
@@ -271,7 +273,7 @@ function plot(){
 }
 function index(e){
  const r=$('chart').getBoundingClientRect()
- return Math.max(0,Math.min(55,Math.floor((e.clientX-r.left-margin)*56/(r.width-2*margin))))
+ return Math.max(0,Math.min(all.length-1,Math.floor((e.clientX-r.left-margin)*all.length/(r.width-2*margin))))
 }
 let dismiss
 function hideReading(){
@@ -285,9 +287,9 @@ $('graph').onclick=e=>{
  dismiss=setTimeout(hideReading,3000)
 }
 $('graph').onkeydown=e=>{
- const k={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:13}[e.key]
+ const k={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:D?.length-1}[e.key]
  if(e.key==='Escape')hideReading()
- if(D&&k!==undefined){e.preventDefault();pick(Math.max(0,Math.min(13,k)))}
+ if(D&&k!==undefined){e.preventDefault();pick(Math.max(0,Math.min(D.length-1,k)))}
 }
 function inspectReading(e){
  clearTimeout(dismiss)
