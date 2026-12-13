@@ -39,3 +39,9 @@ The snow block uses two little-endian uint16 values per location node per step, 
 Choose **Enable** in the six-hour forecast once per browser. [Open-Meteo](https://open-meteo.com/en/docs) provides UV index (preceding hour) and visibility (shown in km or m). [CAMS ENSEMBLE via Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) provides the European Air Quality Index worldwide and PM2.5 and PM10 in µg/m³. These forecasts update separately from local AIFS. The summary uses 12 UTC. Cards and CSV match each six-hour timestamp, with visibility in metres in the CSV. Coverage varies, especially for air quality. Dashes and empty CSV cells indicate missing values.
 
 When enabled, the browser sends Open-Meteo the selected catalog coordinates or the approximate AIFS grid point for GPS and entered coordinates. The browser caches up to 80 feed responses by location and forecast cycle. After three hours it tries to refresh on selection or reload, retaining matching cached data on failure. **Disable** clears these responses and stops requests. The morning job still runs entirely locally for inference.
+
+## Orbital 03
+
+The Globe, Region and Forecast views share the selected location and UTC day. The forecast chart uses the actual number of samples in the run. The daylight dial follows the selected date, while the separate live solar graph tracks the current local day. The final sample at 24 UTC is midnight of the following day.
+
+The exporter includes a base64 globe block in forecast.gz. For each day at noon UTC it stores three 361 × 720 byte grids from north to south and eastward from Greenwich. Temperature uses (byte − 140) / 2 °C and both eastward and northward winds use (byte − 128) / 2 m/s. These are interpolated display fields. Regional map probes sample the rendered field, while location readings retain the model node values. Deploy the new snapshot and app together.

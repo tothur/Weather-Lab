@@ -1,5 +1,6 @@
 """Export one complete 00 UTC cycle. Run with weather-lab Python."""
 from pathlib import Path
+from globe_grid import GlobeGrid
 from scipy.spatial import cKDTree
 import numpy as np, json,sys,gzip,base64
 from datetime import datetime,timedelta,timezone
@@ -57,6 +58,8 @@ def sun(date):
  def clock(i):return (date+timedelta(minutes=int(i))).astimezone(zone).strftime('%H:%M')
  return [clock(a),clock(alt.argmax()),clock(b),b-a,alt[np.linspace(a,b,81).astype(int)].round(2).tolist(),(720-a)/(b-a)]
 days=[]
+globe_grid=GlobeGrid(lat)
+globe=bytearray()
 for j in range(15):
  d=start+timedelta(days=j)
  rain=np.zeros(len(lat))
@@ -78,6 +81,7 @@ for j in range(15):
    encoded=np.rint(np.sqrt(pair)*500)
    assert np.nanmax(encoded)<65535
    snow[:,j*4+h//6-1]=np.where(np.isnan(pair),65535,encoded)
+   if h==12:globe.extend(globe_grid.encode(t,x,y))
    t=t-273.15
    v=np.hypot(x,y)*3.6
    # Fixed-point packing. Square-root scaling preserves light precipitation.
@@ -98,7 +102,7 @@ for j in range(15):
                  36*np.log1p(snowfall[g]),np.where(np.isnan(depth),255,27*np.log1p(depth))])
   maps.append(base64.b64encode(vals.round().clip(0,255).astype('uint8')).decode())
  days.append(dict(date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
-payload=json.dumps(dict(cycle=cycle,bounds=bounds,places=places,days=days,
+payload=json.dumps(dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
  catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
  series=base64.b64encode(series.tobytes()).decode()),allow_nan=False,separators=(',',':')).encode()
 Path('forecast.tmp').write_bytes(gzip.compress(payload,compresslevel=6,mtime=0))

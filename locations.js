@@ -115,8 +115,8 @@ function selectPlace(city,keepMap=false){
  $('locationName').title=formatCoords(x,y)
  document.title='Weather Lab · '+name
  $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':' (estimated)')+'.'
- $('gridInfo').textContent='Model grid '+formatCoords(...F.coords[node])+' · Solar position for '+formatCoords(x,y)
- focusPlace(keepMap)
+ $('gridInfo').textContent='Model grid '+formatCoords(wrap(F.coords[node][0]),F.coords[node][1])+' · Solar position for '+formatCoords(x,y)
+ focusPlace(keepMap); orient(city)
  buildDays()
  updateSolarClock()
  pick(i)
@@ -183,6 +183,7 @@ function offerCity(x,y){
  $('message').textContent='Outside regional coverage. Select the nearest supported city below.'
 }
 function openPicker(){
+ stop()
  $('search').value=''
  $('message').textContent=''
  $('savePlace').textContent=favorites.includes(cityKey(place))?'Remove favorite':'Save favorite'

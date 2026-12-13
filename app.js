@@ -1,3 +1,13 @@
+function route(){
+ const id=location.hash.slice(1)
+ switchView(id==='forecast'?'report':id==='region'?'region':'orb')
+}
+function syncURL(next){
+ if(!D)return
+ const id={orb:'globe',region:'region',report:'forecast'}[next]
+ if(location.hash!=='#'+id)try{history.replaceState(null,'','#'+id)}catch{}
+}
+addEventListener('hashchange',()=>{if(D)route()})
 const round=Math.round,deg=x=>x.toFixed(1)+'°',mm=x=>x>0&&x<.01?'&lt;0.01 mm':x.toFixed(2)+' mm'
 const dir=p=>p[3]<.5?'Calm':['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round(p[4]/22.5)%16]+' '+round(p[3])+' km/h'
 // 1 mm of water yields 1 cm of fresh snow or 1/3 cm at 300 kg/m³.
@@ -38,108 +48,158 @@ const timeLabel=d=>d.points[1][0]+' '+d.tz
 
 const local=(d,opt={day:'numeric',month:'short'})=>new Date(d.date+'T12:00Z').toLocaleDateString('en-GB',{...opt,timeZone:'UTC'})
 const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>'
-let F,D,lines,all,i=0,L=1,timer,lo,hi,rmax,night=localStorage.theme?localStorage.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches
+let F,D,lines,all,i=0,L=0,timer,lo,hi,rmax,night=localStorage.theme!=='light'
+let mode='orb',weather,cloudFlow=true,dragDay=false
+const controls=['Temperature','Precipitation','Wind','Cloud cover','Snowfall','Snow depth']
+const units=['°C','mm','km/h','%','cm','cm']
+const samples=d=>[d.points[1][1],d.rain,d.points[1][3],d.points[1][5],d.snowfall,depthCm(d.points[1][10])]
+const one=x=>Number(x.toFixed(1)).toFixed(1).replace('-','−')
+const value=(v,j)=>v==null?'—':j===0?one(v):j===1?v>0&&v<.01?'<0.01':v.toFixed(2):j>=4?snowNumber(v,j===5):round(v)
+function fitText(){
+ for(const id of ['locationName','big']){
+  const el=$(id)
+  if(!el||!el.parentElement.clientWidth)continue
+  el.style.fontSize=''
+  const limit=el.parentElement.clientWidth-(id==='locationName'?el.nextElementSibling.offsetWidth+8:3)
+  if(el.offsetWidth>limit)el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*limit/el.offsetWidth+'px'
+ }
+}
+function mini(j){
+ const a=D.map(d=>samples(d)[j]),vals=a.filter(Number.isFinite)
+ if(!vals.length)return ''
+ const min=j===0?Math.min(...vals):0,max=j===3?100:Math.max(...vals),span=Math.max(0.01,max-min)
+ const x=n=>4+92*n/(D.length-1),y=t=>24-20*(t-min)/span
+ const t=a.map((v,n)=>v==null?'':(a[n-1]==null?'M':'L')+x(n)+' '+y(v)).join(' ')
+ let bars=''
+ if(j===1||j===4)bars=a.map((v,n)=>v==null?'':'<path d="M'+x(n)+' 24 V'+y(v)+'" stroke="currentColor" stroke-width="3"/>').join('')
+ return '<svg viewBox="0 0 100 28" aria-hidden="true">'+(bars?bars+'<path d="M4 24 H96" stroke="currentColor" opacity=".3"/>':'<path d="'+t+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>')+(a[i]==null?'':'<circle cx="'+x(i)+'" cy="'+y(a[i])+'" r="3" fill="currentColor"/>')+'</svg>'
+}
+let lastDays
+function instrument(d,p){
+ const v=samples(d),num=value(v[L],L)
+ $('coords').textContent=formatCoords(place[1],place[2])
+ $('date').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})+(L===1||L===4?' · 00–00 UTC':' · 12 UTC / '+timeLabel(d)+(p.shift?' '+p.shift:''))
+ $('reading').innerHTML='<span id="big">'+num+(v[L]==null?'':'<sup>'+units[L]+'</sup>')+'</span>'
+ $('condition').innerHTML=[sky(p), 'Daily precipitation',(p[3]<.5?'Calm':dir(p).split(' ')[0]+' wind'),sky(p),'Est. daily snowfall','Est. snow depth'][L]
+ $('extra').innerHTML='<span>RH '+humidity(p)+'</span><span>'+round(p[6])+' hPa</span><span>'+dir(p).split(' ')[0]+' '+arrow(p)+'</span>'
+ $('change').textContent=place[0]
+ $('subDate').textContent=timeLabel(d)+(p.shift?' '+p.shift:'')+' · 12 UTC'
+ $('periodText').textContent=local(D[0])+' — '+local(D.at(-1))+ ' '+D.at(-1).date.slice(0,4)
+ $('dateDetail').textContent=local(d,{weekday:'long',month:'long',day:'numeric'})
+ $('node').textContent=$('gridInfo').textContent
+ Array.from($('tabs').children).forEach((el,j)=>{
+  el.setAttribute('aria-pressed',j===L)
+  el.setAttribute('aria-label',controls[j])
+  el.title=controls[j]+(j===1||j===4?' · UTC day':' · 12 UTC')+(j>=4?' · estimated':'')
+  el.innerHTML='<span>'+controls[j]+'</span>'+mini(j)+'<b>'+value(v[j],j)+(v[j]==null?'':' <small>'+units[j]+'</small>')+'</b>'
+ })
+ if(D!==lastDays){
+  lastDays=D
+  $('daylist').replaceChildren()
+  D.forEach((day,j)=>{
+   const a=day.points.map(p=>p[1]),el=document.createElement('button')
+   const low=one(Math.min(...a)),high=one(Math.max(...a))
+   el.innerHTML='<span>'+local(day,{weekday:'short'})+' <b>'+day.date.slice(8)+'</b></span><span>'+low+' <em>/</em> '+high+'</span>'
+   el.setAttribute('aria-label',local(day)+' · '+low+' to '+high+' °C')
+   el.onclick=()=>pick(j)
+   $('daylist').append(el)
+  })
+ }
+ Array.from($('daylist').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ $('mobileDate').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})
+ fitText();chronograph();updateSolarClock()
+}
+function canvasSize(el,r=2){
+ const w=el.clientWidth,h=el.clientHeight
+ if(!w||!h)return null
+ if(el.width!==round(w*r)||el.height!==round(h*r)){el.width=round(w*r);el.height=round(h*r)}
+ const c=el.getContext('2d')
+ c.setTransform(el.width/w,0,0,el.height/h,0,0);c.clearRect(0,0,w,h)
+ return [c,w,h]
+}
+function chronograph(){
+ if(!D)return
+ const setup=canvasSize($('trace'))
+ if(!setup)return
+ const [c,w,h]=setup,mobile=mode==='region'||matchMedia('(max-width:999px)').matches,step=(mobile?w:h)/D.length
+ const ink=night?'#f3f5ff':'#181b23',neon=night?'#e1ff29':'#435e00'
+ const X=t=>6+(mobile?h-12:w-12)*(t-lo)/(hi-lo)
+ const Y=t=>t*step
+ if(mobile){
+  c.font='500 10px Plex,monospace';c.fillStyle=night?'#ced4df':'#37405c'
+  c.fillText(hi+'°',1,10);c.fillText(lo+'°',1,h-2)
+ }
+ const move=(fn,x,y)=>mobile?c[fn](y,h-x):c[fn](x,y)
+ $('domain').innerHTML=[lo,(hi+lo)/2,hi].map(x=>'<b>'+x+'°</b>').join('')
+ c.lineWidth=.8
+ c.strokeStyle=night?'#5c606d':'#adaeb5';c.setLineDash([1,4])
+ for(let n=0;n<=4;n++){
+  c.beginPath();const x=X(lo+n*(hi-lo)/4)
+  move('moveTo',x,0);move('lineTo',x,Y(D.length));c.stroke()
+ }
+ c.setLineDash([])
+ c.lineWidth=1.6;c.lineJoin='round';c.lineCap='round'
+ c.beginPath();all.forEach((p,j)=>move(j?'lineTo':'moveTo',X(p[1]),Y((j+1)/4)))
+ c.strokeStyle=ink;c.stroke()
+ const x=X(D[i].points[1][1]),y=Y(i+.5)
+ c.beginPath();c.fillStyle=neon;c.strokeStyle='#10131b';c.lineWidth=1.5
+ c.arc(mobile?y:x,mobile?h-x:y,4.6,0,2*Math.PI);c.fill();c.stroke()
+}
+function switchView(next){
+ stop();mode=next;syncURL(next)
+ layout.dataset.mode=next
+ const transport=document.querySelector('.transport')
+ if(next==='report')document.querySelector('.trend .nav').append(transport)
+ else document.querySelector('.timeplot').append(transport)
+ document.body.classList.toggle('detail',next==='report')
+ for(const id of ['orb','region','report'])$(id).setAttribute('aria-pressed',id===next)
+ if(next!=='region')expand(false)
+ window.scrollTo(0,0)
+ if(!D)return
+ fitText();chronograph();draw();renderReport();plot();updateSolarClock()
+}
+function wire(){
+
+ const label=document.createElement('span');label.id='mobileDate';$('play').before(label)
+ const el=$('spine')
+ const move=e=>{
+  const box=el.getBoundingClientRect()
+  const t=(mode==='region'||matchMedia('(max-width:999px)').matches)?(e.clientX-box.left)/box.width:(e.clientY-box.top)/box.height
+  const day=clamp(Math.floor(t*D.length),0,D.length-1)
+  if(i!==day)pick(day);else stop()
+ }
+ el.onpointerdown=e=>{if(e.button===0&&D){el.setPointerCapture(e.pointerId);dragDay=true;move(e)}}
+ el.onpointermove=e=>{if(dragDay)move(e)}
+ el.onpointercancel=el.onlostpointercapture=el.onpointerup=()=>{if(dragDay){dragDay=false;draw()}}
+ for(const n of ['orb','region','report'])$(n).onclick=()=>switchView(n)
+ $('more').onclick=()=>switchView('report')
+ $('change').onclick=openPicker
+ document.addEventListener('keydown',e=>{
+  if(!D||$('picker').open||$('about').open||['graph','map','earth','scope','grip'].includes(e.target.id)||e.altKey||e.ctrlKey||e.metaKey)return
+  const delta={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1}[e.key]
+  if(mode!=='report'&&delta){e.preventDefault();pick(clamp(i+delta,0,D.length-1))}
+ })
+ new ResizeObserver(()=>{fitText();chronograph()}).observe($('summary'))
+ new ResizeObserver(()=>{chronograph();fitText()}).observe($('trace'))
+ wireReport();wireMap();setupGlobe()
+}
 function theme(){
- document.body.classList.toggle('dark',night)
- document.querySelector('meta[name=theme-color]').content=night?'#161e2c':'#ffffff'
- $('theme').setAttribute('aria-pressed',night)
- $('theme').innerHTML=['sun','moon'].map((name,k)=>`<i class="${k===Number(night)?'active':''}">${glyph(name)}</i>`).join('')
- if(D)draw()
+ document.querySelector('meta[name=theme-color]').content=night?'#050609':'#eff1ef'
+ document.body.classList.toggle('light',!night)
+ $('theme').setAttribute('aria-pressed',!night)
+ $('theme').innerHTML=glyph(night?'sun':'moon')
+ const c=$('orbitMark').getContext('2d')
+ c.clearRect(0,0,216,144);c.strokeStyle=night?'#e1ff29':'#446000';c.lineWidth=6
+ for(let j=0;j<4;j++){c.beginPath();c.ellipse(108,72,100-j*13,36,-.38-j*.08,0,turn);c.stroke()}
+ if(D){chronograph();draw();renderReport();plot()}
 }
 theme()
 $('theme').onclick=()=>{night=!night;localStorage.theme=night?'dark':'light';theme()}
-async function init(){
- const res=await fetch('forecast.gz',{cache:'no-store'})
- if(!res.ok)throw Error('Missing forecast')
- const buf=await res.arrayBuffer()
- F=JSON.parse(await new Response(new Uint8Array(buf)[0]===31?new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')):buf).text())
- lines=await (await fetch('lines.json')).json()
- setupLocations()
- Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
- setupMap()
- new ResizeObserver(plot).observe($('graph'))
- new ResizeObserver(updateSolarClock).observe($('sun'))
- $('play').disabled=false
- stop()
- $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
- $('download').onclick=()=>{
-  const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
-  const start=Date.parse(D[0].date+'T00:00Z')
-  const rows=all.map((p,j)=>[new Date(start+21600000*(j+1)).toISOString(),...p.slice(1,9),
-   p[9].toFixed(4),p[10]?.toFixed(4),p[9].toFixed(2),depthCm(p[10])?.toFixed(2),...environmentValues(j)].join(','))
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([[header,...rows].join('\n')],{type:'text/csv'}))
-  a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv'
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
- }
- selectPlace(F.catalog[0])
-}
-function buildDays(){
- all=D.flatMap(d=>d.points)
- const minimum=Math.min(...all.map(p=>p[1])),maximum=Math.max(...all.map(p=>p[1]))
- const step=Math.ceil((maximum-minimum+2)/4)
- lo=round((maximum+minimum)/2)-2*step
- hi=lo+4*step
- rmax=Math.max(1,Math.ceil(Math.max(...all.map(p=>p[2]))))
- $('run').innerHTML='ECMWF AIFS Single 2.0<span>'+local(D[0])+' 00 UTC</span>'
- if(Date.now()-Date.parse(D[0].date+'T00:00Z')>36*3600000)$('run').prepend('Older run · ')
- $('graph').setAttribute('aria-valuemax',D.length)
- $('graph').parentElement.querySelector('h2').textContent=D.length+'-day forecast'
- $('period').textContent=local(D[0])+' – '+local(D.at(-1))
- $('days').innerHTML=D.map((d,k)=>{
- const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
- d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
- d.snowfall=d.points.reduce((sum,q)=>sum+q[9],0)
- const offset=(a-lo)*100/(hi-lo),width=Math.max(1,(b-a)*100/(hi-lo))
- return `<tr>
-  <td><button>${local(d,{weekday:'short'})} <span>${local(d)}</span></button></td>
-  <td>${icon(p)}<span>${sky(p)}</span></td><td>${deg(a)}</td>
-  <td class="range"><div><i style="margin-left:${offset}%;width:${width}%;background-size:${10000/width}% 100%;background-position:${offset*100/(100-width)}% 0"></i></div></td>
-  <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
-  <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td><span class="secondary-icon">${glyph('cloud')}</span>${round(p[5])}%</td>
-  <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td>
-  <td class="snowCell"><span>Snowfall </span>${snowText(d.snowfall)}</td>
-  <td class="snowCell"><span>Snow depth </span>${snowText(depthCm(p[10]),true)}</td></tr>`
- }).join('')
- Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
-}
-function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play')+'Play';$('play').setAttribute('aria-pressed',false)}
-function pick(k){if(!D)return;stop();show(k)}
-function show(k){
- hideReading()
- i=k%D.length
- const d=D[i],p=d.points[1]
- $('date').textContent=local({date:d.localDate},{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
- $('summary').style.setProperty('--clouds',p[5]/100)
- $('reading').innerHTML=`<strong>${p[1].toFixed(1)}<sup>°C</sup></strong><small>${icon(p)}${sky(p)}</small>`
- const metrics=[['Wind',dir(p)],['Pressure',round(p[6])+' hPa'],['Humidity',humidity(p)],['Daily precip.',mm(d.rain)]]
- $('metrics').innerHTML=metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
- $('newSnow').textContent=snowText(d.snowfall)
- $('snowDepth').textContent=snowText(depthCm(p[10]),true)
- $('snowWater').innerHTML='Water equivalent · Snowfall '+mm(d.snowfall)+' · Snowpack '+(p[10]==null?'—':mm(p[10]))
- $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
- $('back').disabled=$('prev').disabled=i===0
- $('forward').disabled=$('next').disabled=i===D.length-1
- $('hours').innerHTML=d.points.map((q,j)=>{
-  const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
-  return `<article><div class="row"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</div>
-  <div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
-  <div class="water">${glyph("drop")}${mm(q[2])}</div>
-  <dl>${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
- }).join('')
- renderEnvironment()
- Array.from($('days').children).forEach((el,j)=>{
-  el.classList.toggle('selected',j===i)
-  el.querySelector('button').setAttribute('aria-pressed',j===i)
- })
- windPlot(p)
- plot();draw()
-}
-function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
-// The daylight panel follows the location's civil day, independent of forecast playback.
+$('info').onclick=()=>{stop();$('about').showModal()}
+$('closeAbout').onclick=()=>$('about').close()
 let solarTimer
 function updateSolarClock(){
+ if(D&&mode==='report')renderDial()
  clearTimeout(solarTimer)
  if(!place||document.hidden)return
  const now=Date.now(),[,x,y,timeZone]=place
@@ -205,122 +265,117 @@ function windPlot(p){
  }
  Array.from($('wind').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
 }
-let snowMode=false
-$('snowChart').onclick=()=>{
- snowMode=!snowMode
- $('snowChart').setAttribute('aria-pressed',snowMode)
- document.querySelector('.trend').classList.toggle('snow-mode',snowMode)
- $('lineKey').textContent=snowMode?'Est. depth (cm)':'Temperature (°C)'
- $('barKey').textContent=snowMode?'Est. snowfall (cm / 6 h)':'Precipitation (mm / 6 h)'
- hideReading()
- if(D)plot()
-}
-const margin=32
-function plot(){
- const graph=$('graph'),w=graph.clientWidth,h=graph.clientHeight
- if(!w||!h)return
- $('chart').setAttribute('viewBox',`0 0 ${w} ${h}`)
- graph.setAttribute('aria-valuenow',i+1)
- graph.setAttribute('aria-valuetext',local(D[i]))
- const step=(w-margin*2)/all.length,base=h-29,zero=round(h*.58)
- const values=all.map(p=>snowMode?depthCm(p[10]):p[1])
- const amounts=all.map(p=>snowMode?p[9]:p[2])
- const barsMax=snowMode?Math.max(1,Math.ceil(Math.max(...amounts))):rmax
- const depths=snowMode?values.filter(Number.isFinite):[]
- const low=snowMode?(depths.length?Math.max(0,Math.floor(Math.min(...depths))-1):0):lo
- const high=snowMode?low+4*Math.max(1,Math.ceil((Math.max(0,...depths)-low)/4)):hi
- const X=j=>margin+(j+.5)*step,Y=t=>12+(zero-12)*(high-t)/(high-low)
- let a=`<rect fill="var(--focus)" x="${margin+i*4*step}" y="1" width="${step*4}" height="${base+4}" rx="5"/>`
- function guide(y,text,rain){
-  a+=`<path stroke="var(--line)" d="M${margin} ${y}H${w-margin}"/><text x="${rain?w-margin+6:margin-6}" y="${y+4}" text-anchor="${rain?'start':'end'}" fill="${rain?'var(--blue)':'var(--grey)'}">${text}</text>`
- }
- for(let j=0;j<=4;j++){const v=low+j*(high-low)/4;guide(Y(v),v+(snowMode?'':'°'),false)}
- if(low<0&&high>0) a+=`<path stroke="var(--grey)" opacity=".42" stroke-dasharray="4 4" d="M${margin} ${Y(0)}H${w-margin}"/>`
- guide(base,0,true);guide(zero+15,barsMax,true)
- all.forEach((p,j)=>{
-  const bar=(base-zero-15)*amounts[j]/barsMax
-  a+=`<rect fill="var(--rain)" x="${X(j)-step*.39}" y="${base-bar}" rx="1" width="${step*.78}" height="${bar}"/>`
- })
- if(snowMode){
-  const line=values.map((v,j)=>v==null?'':(values[j-1]==null?'M':'L')+X(j)+' '+Y(v)).join(' ')
-  const active=i*4+1
-  if(!values.some(v=>v!=null)){
-   a+=`<text x="${w/2}" y="${zero/2}" text-anchor="middle">Snow depth unavailable</text>`
-  }else{
-   a+=`<path d="${line}" stroke="var(--heat)" fill="none" stroke-width="2.1" stroke-linejoin="round"/>`
-   if(values[active]!=null)a+=`<circle cx="${X(active)}" cy="${Y(values[active])}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
-  }
- }else{
-  // Horizontal tangents at extrema keep the curve within the six-hour samples.
-  const ys=values.map(Y)
-  const slopes=ys.map((y,j)=>{
-   const a=y-ys[j-1],b=ys[j+1]-y
-   return a*b>0?2*a*b/(a+b):0
-  })
-  let path=`M${X(0)} ${ys[0]}`
-  for(let j=1;j<ys.length;j++){
-   path+=`C${X(j-1)+step/3} ${ys[j-1]+slopes[j-1]/3} ${X(j)-step/3} ${ys[j]-slopes[j]/3} ${X(j)} ${ys[j]}`
-  }
-  const active=i*4+1
-  a+=`<defs><linearGradient id="warmth" x2="0" y2="1">
-  <stop stop-color="#f79546" stop-opacity=".27"/><stop offset="1" stop-color="#f79546" stop-opacity=".015"/>
-  </linearGradient></defs>
-  <path d="${path}V${zero}H${X(0)}Z" fill="url(#warmth)"/>
-  <path d="${path}" stroke="var(--heat)" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-  <circle cx="${X(active)}" cy="${ys[active]}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
- }
- $('chart').innerHTML=a+D.map((d,j)=>w<300&&j%2!==i%2?'':`<text text-anchor="middle" x="${margin+(j+.5)*step*4}" y="${h-6}" fill="${i===j?'var(--blue)':'var(--grey)'}" font-size="${w<360?10:12}" font-weight="${i===j?750:450}">${d.date.slice(8)}</text>`).join('')
-}
-function index(e){
- const r=$('chart').getBoundingClientRect()
- return Math.max(0,Math.min(all.length-1,Math.floor((e.clientX-r.left-margin)*all.length/(r.width-2*margin))))
-}
-let dismiss
-function hideReading(){
- clearTimeout(dismiss)
- $('tooltip').hidden=true
-}
-$('graph').onclick=e=>{
- if(!D)return
- pick(Math.floor(index(e)/4))
- inspectReading(e)
- dismiss=setTimeout(hideReading,3000)
-}
-$('graph').onkeydown=e=>{
- const k={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:D?.length-1}[e.key]
- if(e.key==='Escape')hideReading()
- if(D&&k!==undefined){e.preventDefault();pick(Math.max(0,Math.min(D.length-1,k)))}
-}
-function inspectReading(e){
- clearTimeout(dismiss)
- const j=index(e),p=all[j],tip=$('tooltip'),box=$('graph').getBoundingClientRect()
- tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${p.shift?' ('+p.shift+')':''}</small><br>`+(snowMode?
-  `Depth <b>${snowText(depthCm(p[10]),true)}</b><br>Snowfall ${snowText(p[9])}`:
-  `<b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`)
- tip.hidden=false
- const x=margin+(j+.5)*(box.width-2*margin)/all.length
- $('graph').style.setProperty('--cursor',x+'px')
- tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,x+tip.offsetWidth+12>box.width?x-tip.offsetWidth-12:x+12))+'px'
-}
-$('graph').onpointermove=e=>{if(D&&e.pointerType!=='touch')inspectReading(e)}
-$('graph').onpointerleave=e=>{if(e.pointerType!=='touch')hideReading()}
-$('graph').onblur=hideReading
+async function init(){
+ const res=await fetch('forecast.gz',{cache:'no-store'})
+ if(!res.ok)throw Error('Missing forecast')
+ const buf=await res.arrayBuffer()
+ F=JSON.parse(await new Response(new Uint8Array(buf)[0]===31?new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')):buf).text())
+ lines=await (await fetch('lines.json')).json()
 
+ if(!F.globe)throw Error('Missing globe fields')
+ const raw=atob(F.globe)
+ weather=new Uint8Array(raw.length)
+ for(let k=0;k<raw.length;k++)weather[k]=raw.charCodeAt(k)
+ delete F.globe
+ if(weather.length!==F.days.length*plane*3)throw Error('Incomplete globe fields')
+ const first=F.days[0],last=F.days.at(-1),count=F.days.length
+ const run=local(first,{day:'numeric',month:'short',year:'numeric'})+' · '+F.cycle.slice(8)+' UTC'
+ $('run').textContent=$('cycle').textContent=run
+ if(Date.now()-Date.parse(first.date+'T00:00Z')>36*3600000)$('run').prepend('Older run · ')
+ const span=first.date.slice(0,7)!==last.date.slice(0,7)
+ document.querySelector('.month h2').textContent=span?local(first,{month:'short'})+'–'+local(last,{month:'short'}):local(first,{month:'long'})
+ document.querySelector('.month span').textContent=first.date.slice(0,4)
+ $('daylist').style.setProperty('--days',count)
+ $('sampleCount').textContent=count*4+' samples / 6 h / UTC'
+ $('graph').setAttribute('aria-valuemax',count*4)
+ wire()
+ setupLocations()
+ Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;instrument(D[i],D[i].points[1]);draw()})
+ setupMap()
+ new ResizeObserver(updateSolarClock).observe($('sun'))
+ new ResizeObserver(plot).observe($('graph'))
+ new ResizeObserver(updateSolarClock).observe($('clockFace'))
+ $('play').disabled=false
+ stop()
+ $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label','Pause forecast');$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('download').onclick=()=>{
+  const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
+  const start=Date.parse(D[0].date+'T00:00Z')
+  const rows=all.map((p,j)=>[new Date(start+21600000*(j+1)).toISOString(),...p.slice(1,9),
+   p[9].toFixed(4),p[10]?.toFixed(4),p[9].toFixed(2),depthCm(p[10])?.toFixed(2),...environmentValues(j)].join(','))
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([[header,...rows].join('\n')],{type:'text/csv'}))
+  a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ selectPlace(F.catalog[0]);route()
+}
+function buildDays(){
+ all=D.flatMap(d=>d.points)
+ const minimum=Math.min(...all.map(p=>p[1])),maximum=Math.max(...all.map(p=>p[1]))
+ const step=Math.ceil((maximum-minimum+2)/4)
+ lo=round((maximum+minimum)/2)-2*step
+ hi=lo+4*step
+ rmax=Math.max(1,Math.ceil(Math.max(...all.map(p=>p[2]))))
+
+ $('wind').replaceChildren()
+ $('days').innerHTML=D.map((d,k)=>{
+ const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
+ d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
+ d.snowfall=d.points.reduce((sum,q)=>sum+q[9],0)
+ const offset=(a-lo)*100/(hi-lo),width=Math.max(1,(b-a)*100/(hi-lo))
+ return `<tr>
+  <td><button>${local(d,{weekday:'short'})} <span>${local(d)}</span></button></td>
+  <td>${icon(p)}<span>${sky(p)}</span></td><td>${deg(a)}</td>
+  <td class="range"><div><i style="margin-left:${offset}%;width:${width}%;background-size:${10000/width}% 100%;background-position:${offset*100/(100-width)}% 0"></i></div></td>
+  <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
+  <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td><span class="secondary-icon">${glyph('cloud')}</span>${round(p[5])}%</td>
+  <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td>
+  <td class="snowCell"><span>Snowfall </span>${snowText(d.snowfall)}</td>
+  <td class="snowCell"><span>Snow depth </span>${snowText(depthCm(p[10]),true)}</td></tr>`
+ }).join('')
+ Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
+}
+function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play');$('play').setAttribute('aria-label','Play forecast');$('play').setAttribute('aria-pressed',false)}
+function pick(k){if(!D)return;stop();show(k)}
+function show(k){
+ hideReading()
+ i=(k+D.length)%D.length
+ const d=D[i],p=d.points[1]
+ instrument(d,p)
+ $('newSnow').textContent=snowText(d.snowfall)
+ $('snowDepth').textContent=snowText(depthCm(p[10]),true)
+ $('snowWater').innerHTML='Water equivalent · Snowfall '+mm(d.snowfall)+' · Snowpack '+(p[10]==null?'—':mm(p[10]))
+ $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
+ $('back').disabled=$('prev').disabled=i===0
+ $('forward').disabled=$('next').disabled=i===D.length-1
+ $('hours').innerHTML=d.points.map((q,j)=>{
+  const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
+  return `<article><button class="hourPick" aria-label="Inspect ${hh(j)} UTC" data-hour="${j}"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</button>
+  <span class="utc">${["06","12","18","00"][j]}:00 UTC${j===3?" +1 day":""}</span><div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
+  <div class="water">${glyph("drop")}${mm(q[2])}</div>
+  <dl>${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
+ }).join('')
+ renderEnvironment()
+ Array.from($('days').children).forEach((el,j)=>{
+  el.classList.toggle('selected',j===i)
+  el.querySelector('button').setAttribute('aria-pressed',j===i)
+ })
+ windPlot(p)
+ renderReport()
+ plot();draw()
+}
+function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
 $('back').onclick=$('prev').onclick=()=>pick(i-1)
 $('forward').onclick=$('next').onclick=()=>pick(i+1)
 const layout=document.querySelector('.layout')
 const grip=$('grip')
-grip.ondblclick=()=>layout.style.removeProperty('--share')
-grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);document.body.classList.add('dragging')}
-grip.onlostpointercapture=()=>document.body.classList.remove('dragging')
-grip.onpointermove=e=>{
- if(!grip.hasPointerCapture(e.pointerId))return
- const r=layout.getBoundingClientRect()
- layout.style.setProperty('--share',100*(r.right-e.clientX-grip.clientWidth/2)/r.width+'%')
-}
+grip.oninput=()=>layout.style.setProperty('--station',(100-grip.value)+'%')
+grip.ondblclick=()=>{grip.value=77;grip.oninput()}
 function expand(on){
  layout.classList.toggle('wide',on)
- $('expand').innerHTML=on?glyph('restore')+'Restore':glyph('expand')+'Expand'
+ $('expand').innerHTML=glyph(on?'restore':'expand');$('expand').title=on?'Restore map':'Expand map';$('expand').setAttribute('aria-label',$('expand').title)
  $('expand').setAttribute('aria-pressed',on)
 }
 $('expand').onclick=()=>{
@@ -341,3 +396,15 @@ async function refresh(){
 }
 document.addEventListener('visibilitychange',refresh)
 setInterval(refresh,1800000)
+
+// Use the whole map gutter as the drag axis, independently of the visible grip.
+grip.onpointerdown=e=>{
+ e.preventDefault()
+ grip.setPointerCapture(e.pointerId)
+}
+grip.onpointermove=e=>{
+ if(!grip.hasPointerCapture(e.pointerId))return
+ const r=layout.getBoundingClientRect()
+ grip.value=100*(e.clientX-r.left+parseFloat(getComputedStyle(layout).columnGap)/2)/r.width
+ grip.oninput()
+}

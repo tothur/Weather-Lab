@@ -1,410 +1,1003 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex.woff2);font-weight:500;font-display:swap}
 *{box-sizing:border-box}
-body{
- --heat:#c66020;--paper:#f2f5fa;--panel:#fff;--ink:#151e2c;--grey:#596678;--line:#e1e6ec;--sub:#f4f6f9;
- --blue:#145fce;--accent:#226fe3;--focus:#ebf3ff;--rain:#3986ec;--sun:#df8b00;--track:#d5dde7;
- --gap:clamp(12px,1.15vw,20px);--pad:clamp(16px,1.45vw,26px);
- margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
- font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased
-}
-body.dark{
- color-scheme:dark;--heat:#ffb572;--paper:#0c111b;--panel:#161e2c;--ink:#f2f5f9;--grey:#acb8ca;--line:#2c3542;--sub:#212935;
- --blue:#84bcff;--focus:#203653;--rain:#62a8ff;--sun:#ffc052;--track:#3c495e
-}
-.wrap{max-width:1640px;margin:auto;padding-inline:clamp(16px,3vw,54px)}
-.row,.brand,button,#tabs,.region,.dates,.navigation,h3,.notice,.water,.key,.wind-dir{display:flex;align-items:center;gap:8px}
-.row{justify-content:space-between}
-button,select{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;white-space:nowrap;border-radius:8px;min-height:34px;padding:6px 10px;font-weight:550;font-size:13px}
-button{justify-content:center;transition:background .15s,color .15s}
-button:hover:not(:disabled),select:hover{background:var(--focus);color:var(--blue)}
-button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.glyph{display:inline-block;width:17px;height:17px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;border-radius:0}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.45em;transition:background .15s,color .15s}
+button:disabled{opacity:.32;cursor:default}
+button:not(:disabled):hover,summary:hover,a:hover{color:var(--heat)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.glyph,.weather{width:1.28em;height:1.28em;vertical-align:middle;flex-shrink:0}
+.glyph{stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3,.brand,.reading,.metric strong{letter-spacing:-.036em;font-weight:650;line-height:1.18}
-h1{font-size:clamp(28px,2.4vw,36px)}h2{font-size:clamp(20px,1.55vw,25px)}h3{font-size:17px}
-p,footer,#period,#date,.key,#run,.caption,#ticks,dt,.pair .row span{color:var(--grey);font-size:13px}
-header{background:var(--panel);border-bottom:1px solid var(--line)}
-header .row{height:64px;gap:20px}.brand{font-size:22px;gap:11px;white-space:nowrap}
-.brand img{border-radius:26%}
-#run span::before{content:" · "}
-#run{margin-left:auto;text-align:right;font-size:14px}
-#theme{border-radius:24px;padding:3px;gap:2px;background:var(--sub);border:1px solid var(--line);color:var(--grey)}
-#theme i{border-radius:20px;padding:6px 9px;display:grid;place-items:center}
-#theme i.active{color:var(--ink);background:var(--panel);box-shadow:0 1px 4px #0e234326}
-.intro{justify-content:flex-start;gap:18px;margin-block:22px}
-#date{font-size:clamp(15px,1.2vw,18px)}
-.navigation,.dates{gap:2px}
-.navigation{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px}
-#play{min-width:88px;color:var(--blue);background:var(--focus)}
-#play svg{width:14px}
-#play[aria-pressed=true]{color:white;background:var(--accent)}
-section{background:var(--panel);border-radius:19px;border:1px solid var(--line);box-shadow:0 4px 16px #16355806,0 1px 3px #16355808;padding:var(--pad);min-width:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 20px clamp(53%,var(--share,53%),min(70%,100% - 350px));align-items:start}
-.left,.pair{display:grid;gap:var(--gap);min-width:0}
-.left{container-type:inline-size}
-/* View across the Danube */
-#summary{
- --sky:#b1d6fa;--mist:#f4faff;--far:#b4cfdf;--mid:#84aaca;--stone:#45698e;
- --facade:#7094b4;--roof:#9b6872;--window:#39587b;
- padding:0;overflow:hidden
+h2,h3{font-weight:720;letter-spacing:-.045em;line-height:1.1}
+h2{font-size:clamp(22px,2.1vw,36px)}
+h3{font-size:clamp(20px,1.65vw,30px)}
+p{font-size:14px;line-height:1.55;color:var(--muted);margin:14px 0}
+a{color:inherit;text-underline-offset:3px}
+.region span{position:absolute;right:8px;pointer-events:none}
+select{appearance:none;height:100%;padding:0 31px 0 12px;color-scheme:light}
+.map-tools{display:grid;gap:8px}
+.map-tools button{width:36px;height:36px;background:#fffdf6f7;display:flex}
+#zoomOut{border-top:1px solid #aaa}
+.map-tools button:hover{background:#101010;color:white}
+.legend{display:flex;align-items:center;gap:3cqw;padding-top:2.2cqw;font-size:clamp(11px,1.73cqw,16px)}
+.legend b{display:block;font-family:Inter,Arial,sans-serif;font-size:1.12em;letter-spacing:-.025em;font-weight:660}
+#valid{color:var(--muted)}
+.key{flex:1;min-width:0;padding:0 .7em}
+#bar{height:1em;display:flex}
+#bar i{flex:1}
+#ticks{display:flex;justify-content:space-between;margin-top:.4em}
+#ticks span{width:0;display:grid;justify-content:center;position:relative}
+#ticks span:before{content:'';height:.32em;position:absolute;top:-.4em;background:currentColor;width:1px}
+#snowLegend{margin:6px 0 0;font-size:12px}
+.heading{gap:2.4vw;padding:clamp(16px,1.28vw,28px) 0}
+.nav{margin-left:auto;gap:4px}
+.nav button,.dates button{height:36px;min-width:38px;font-size:17px}
+#snowChart,#download,#envToggle{font-weight:600;font-size:15px;gap:7px}
+#snowChart{padding:0 1em;margin-right:.75vw;border-right:1px solid var(--rule)}
+#snowChart[aria-pressed=true]{color:var(--heat)}
+#play,#envToggle{background:var(--ink);color:var(--paper);width:48px}
+#play:hover,#envToggle:hover{background:var(--accent);color:black}
+#play .glyph{width:18px;fill:currentColor;stroke-width:2.7px}
+.legendLine{display:flex;gap:2.2vw;font-size:clamp(12px,.97vw,17px)}
+.legendLine span{display:flex;align-items:center;gap:.65em}
+.legendLine span:before{content:'';width:1.9em;height:3px;background:var(--heat)}
+#barKey:before{width:.9em;height:.9em;background:var(--rain)}
+#graph{position:relative;cursor:crosshair;outline-offset:4px;user-select:none;touch-action:pan-y;height:clamp(205px,15.3vw,320px)}
+#chart,#sun svg{width:100%;display:block}
+svg text{font-family:var(--mono);font-size:13px;letter-spacing:-.04em}
+#graph:has(#tooltip:not([hidden])):after{content:'';width:1px;left:var(--cursor);background:var(--ink);position:absolute;top:0;bottom:32px;pointer-events:none}
+#tooltip{position:absolute;background:var(--ink);color:var(--paper);pointer-events:none;top:5%;padding:10px 14px;font-size:14px;line-height:1.6;z-index:1}
+#tooltip b{font-size:20px}
+#tooltip small{font:500 12px var(--mono)}
+.trend,.pair,.short,.ledger{padding-bottom:24px;border-bottom:2px solid}
+.pair{display:grid;grid-template-columns:38% 1fr;gap:3vw;padding:24px 0}
+.pair section{min-width:0}
+.pair .row{margin-bottom:20px}
+#wind{display:flex;height:106px}
+#wind button{flex:1;display:flex;flex-direction:column;gap:6px;font:500 13px var(--mono)}
+#wind button[aria-pressed=true]{color:var(--heat);background:var(--focus)}
+#wind button i{height:54px;width:28%;display:flex;align-items:flex-end}
+#wind em{background:currentColor;width:100%}
+#wind svg{width:20px;height:20px}
+#sun svg{fill:var(--ink)}
+#hours{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5vw}
+article{border-top:1px solid;padding:14px 0}
+article time{font-weight:650;font-size:22px;letter-spacing:-.05em}
+article time small{font-size:13px}
+article .weather{width:30px;height:30px}
+article .reading{font-size:clamp(34px,4vw,66px);letter-spacing:-.07em;font-weight:635;line-height:1.15;margin:10px 0 2px}
+.condition,.water{font-size:17px;display:inline-flex;align-items:center;gap:4px;margin-right:8px}
+.water{color:var(--blue)}
+article dl{margin-top:16px}
+article dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+article dd{font-weight:610;font-variant-numeric:tabular-nums}
+article dt{color:var(--muted)}
+#environment{padding-top:16px;border-top:1px solid var(--rule);display:flex;gap:16px;justify-content:space-between;align-items:center}
+#envTitle{font-size:18px}
+#environment p{margin:4px 0}
+#envToggle{width:auto;padding:10px 22px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:clamp(13px,1vw,17px);font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:13px 10px}
+th{font-weight:620;border-bottom:1px solid}
+td{border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:6px;position:sticky;left:0;background:var(--paper)}
+tr.selected td{background:var(--focus)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--line)}
+td button{font-weight:670}
+.wet{color:var(--blue)}
+td svg{margin-right:5px}
+.range div{background:var(--line);height:7px}
+.range i{display:block;height:100%;background:var(--ink)}
+.selected .range i{background:var(--accent)}
+.snowCell span,.secondary-icon{display:none}
+footer{padding:26px 0 50px;display:flex;gap:15px;justify-content:space-between;font-size:13px;line-height:1.7}
+footer strong{font:720 20px Inter,Arial,sans-serif;letter-spacing:-.04em}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+dialog{background:var(--paper);color:var(--ink);width:min(540px,94vw);max-height:90svh;padding:24px;border:0}
+dialog::backdrop{background:#10101088}
+dialog .row:first-child{border-bottom:2px solid;padding-bottom:12px}
+dialog .row:first-child button{font-size:30px;width:38px}
+dialog h3{margin-top:22px}
+#search{width:100%;padding:16px 0;font-size:20px;border-bottom:1px solid;margin-bottom:12px}
+.pickerActions button,.resort-links button{font-weight:620;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.resort-links{display:flex;align-items:center;gap:14px}
+.resort-links [aria-pressed=true]{color:var(--heat)}
+#results{max-height:40svh;overflow:auto}
+#results button{width:100%;font-size:19px;padding:12px 0;border-top:1px solid var(--rule);justify-content:space-between;text-align:left;font-weight:610}
+#results small{font:500 12px var(--mono);text-align:right}
+:root{--accent:#e1ff29;--paper:#060709;--ink:#f4f6fb;--muted:#a2aab9;--rule:#444851;--line:#2c3039;--rain:#54bcff;--blue:#6dcaff;--gutter:clamp(20px,2.4vw,70px);--mono:Plex,monospace;--head:clamp(68px,8.4svh,98px);color-scheme:dark}
+body.light{--accent:#476400;--paper:#eff1ef;--ink:#090e18;--muted:#525964;--line:#c8ccc9;--rule:#a5a9ae;--rain:#2469ce;--blue:#134aab;color-scheme:light}
+body{--panel:var(--paper);--sun:var(--accent);--heat:var(--accent);--track:var(--rule);--grey:var(--muted);--focus:color-mix(in srgb,var(--accent) 10%,var(--paper));margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.35 Inter,Arial,sans-serif;letter-spacing:-.02em;padding:0 var(--gutter);font-variant-numeric:tabular-nums}
+header,.brand,.actions,nav,.row,.month,.transport,.atlasFoot,.globeTools,#extra,.analysisTitle{display:flex;align-items:center}
+.row,.month,.analysisTitle{justify-content:space-between}
+header{height:var(--head);gap:1.55vw;position:relative;z-index:2}
+.brand{font-size:clamp(25px,2.1vw,48px);font-weight:690;letter-spacing:-.045em;gap:.45em;white-space:nowrap}
+#orbitMark{width:1.75em;height:1.15em}
+nav{position:absolute;left:48.6%;transform:translateX(-50%);gap:clamp(18px,2.8vw,60px)}
+nav button{font-size:clamp(15px,1.21vw,26px);height:40px;font-weight:530;letter-spacing:-.018em;position:relative;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;transform:scaleX(0);background:var(--accent);transition:transform .22s}
+nav button[aria-pressed=true]:after{transform:none}
+.meta{margin-left:auto;text-align:right;font:500 clamp(11px,.85vw,16px)/1.5 var(--mono);letter-spacing:-.03em}
+.meta strong{display:block;color:var(--muted);font-weight:500}
+.actions{padding-left:1.1vw;border-left:1px solid var(--rule);gap:.5vw}
+.actions button,.globeTools button{width:34px;height:34px}
+.actions svg,.globeTools svg{width:22px;height:22px;stroke-width:1.65}
+.layout{display:grid;grid-template-columns:20.8% minmax(0,1fr) 23%;gap:1.72vw;height:max(640px,calc(100svh - var(--head)));max-height:73vw;padding:1.2vh 0 3.2vh}
+.timeplot,#summary,.atlas{min-width:0;display:flex;flex-direction:column;min-height:0}
+.timeplot,#summary{padding-top:2.6vh}
+.month{margin-bottom:3.3vh;align-items:baseline}
+.month h2{font-size:clamp(30px,min(2.85vw,5.5vh),71px);letter-spacing:-.044em;font-weight:615}
+.month span,.axis,#coords,#date,#extra,#mobileDate,.caption,#ticks,#subDate,.eyebrow,#periodText,#suntext,#windtext,.legendLine,#detail,.utc{font:500 clamp(11px,.86vw,17px)/1.4 var(--mono);letter-spacing:-.035em;color:var(--muted)}
+.month span{font-size:clamp(12px,1vw,21px)}
+.axis{display:grid;grid-template-columns:27% 37% 36%;align-items:end;text-transform:uppercase;font-size:clamp(10px,.74vw,17px);margin-bottom:1.6vh}
+.axis>span:last-child{text-align:right}
+#domain{display:flex;justify-content:space-between}
+#domain b{font-weight:500}
+#spine{position:relative;flex:1;min-height:0;isolation:isolate;touch-action:none;user-select:none;cursor:ns-resize}
+#daylist{display:grid;grid-template-rows:repeat(var(--days),1fr);height:100%}
+#daylist button{display:flex;justify-content:space-between;font-size:clamp(12px,.99vw,24px);text-transform:uppercase;position:relative;font-weight:500;cursor:inherit;font-variant-numeric:tabular-nums;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
+#daylist button>span:first-child{width:24%;display:flex;align-items:baseline;justify-content:space-between}
+#daylist span b{font-weight:590}
+#daylist span:nth-child(2){font:500 clamp(11px,.88vw,20px) var(--mono);letter-spacing:-.045em}
+#daylist em{font-style:normal;opacity:.5}
+#daylist button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+#daylist button[aria-pressed=true]:before{content:'';background:var(--accent);width:3px;height:48%;position:absolute;left:-.87vw}
+#trace{position:absolute;left:27%;width:37%;height:100%;top:0;pointer-events:none}
+.transport{justify-content:center;gap:1.75vw;padding:3.1vh 0 1.15vh}
+.transport button{height:40px;width:40px}
+.transport .glyph{width:23px;height:23px;stroke-width:1.7}
+#play{width:clamp(41px,5.65vh,68px);height:auto;aspect-ratio:1;border-radius:100%;background:var(--accent);color:var(--paper)}
+#play .glyph{width:38%;height:38%;fill:currentColor;stroke-width:2.5}
+#play:hover{background:var(--ink);color:var(--paper);transform:scale(1.05)}
+#mobileDate{display:none}
+.atlas{position:relative}
+.space,.viewport{position:relative;flex:1;min-height:0;isolation:isolate}
+.space canvas,#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline-offset:-2px;touch-action:none}
+#map:active,#earth:active{cursor:grabbing}
+#geo,#current{pointer-events:none}
+.atlasFoot{padding:1.55vh min(2.75vw,5vh) 1.08vh;gap:1.9vw}
+.legend{display:block;flex:1;padding:0}
+.caption{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;gap:8px;font-size:clamp(11px,.87vw,18px)}
+.caption b{font:560 clamp(12px,.97vw,21px) Inter,Arial;letter-spacing:-.015em;color:var(--ink)}
+.key{padding:0 11px}
+#bar{height:clamp(9px,1.25vh,18px);overflow:hidden;border-radius:3px}
+#ticks{margin-top:7px;color:var(--ink);font-size:clamp(10px,.82vw,16px)}
+.globeTools{gap:.47vw;border-left:1px solid var(--rule);padding-left:1.25vw}
+.globeTools button{width:clamp(26px,2.25vw,46px)}
+.globeTools button[aria-pressed=true]{color:var(--accent)}
+#snowLegend{text-align:center;margin:0;font:500 11px var(--mono);color:var(--muted)}
+.layout[data-mode=orb] .viewport,.layout[data-mode=region] .space,.layout[data-mode=region] .globeTools{display:none}
+.layout[data-mode=region] .atlas{padding:2.6vh 0 0}
+.layout[data-mode=region] .atlasFoot{padding:2.8vh 1vw 1vh}
+.viewport{overflow:hidden}
+.region,.map-tools{position:absolute;top:10px;right:10px;color:#0c0d12}
+.region{left:10px;right:auto;display:flex;align-items:center;height:36px;background:#fff;font-size:14px}
+.wide{display:block;max-height:none}
+.wide #summary,.wide .timeplot{display:none}
+.wide .atlas{height:100%}
+.wide .viewport{flex:1;height:auto}
+#summary{container-type:inline-size}
+h1{font-size:inherit}
+#choose{width:100%;display:flex;justify-content:space-between;letter-spacing:-.045em;font-size:17.65cqw;line-height:1.06;font-weight:625;gap:5px;text-align:left}
+#locationName{flex:none;white-space:nowrap}
+#choose span:last-child{font-size:6.5cqw}
+#choose .glyph{stroke-width:1.8}
+#coords{font-size:clamp(12px,4.35cqw,20px);margin-top:1.25cqw}
+#signal{margin:auto 0;min-height:0;padding:1.3vh 0 2vh}
+#reading{display:flex;align-items:center;height:min(43cqw,17svh);font-size:min(49cqw,20svh);white-space:nowrap;letter-spacing:-.053em;font-weight:560}
+#big{display:flex;align-items:flex-start;line-height:.98;flex:none}
+#big sup{font-size:.345em;letter-spacing:-.045em;line-height:1.35;margin-left:.11em}
+#condition{font-size:clamp(22px,min(9.7cqw,4vh),60px);letter-spacing:-.04em;font-weight:540;line-height:1.1;margin-top:1.4vh}
+#date{margin-top:1.15vh;font-size:clamp(10px,4.05cqw,20px);letter-spacing:-.04em}
+.fields{padding-bottom:.9vh}
+#tabs{display:grid}
+#tabs button{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.1fr) 29% minmax(0,.9fr);height:clamp(41px,6.35svh,5.2vw);gap:3%;align-items:center;justify-content:start;line-height:1;text-align:left;font-size:clamp(13px,5.1cqw,30px);letter-spacing:-.018em;font-weight:540}
+#tabs button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#tabs button svg{width:100%;opacity:.83;overflow:visible}
+#tabs button[aria-pressed=true] svg{opacity:1}
+#tabs b{white-space:nowrap;font-size:clamp(12px,4.9cqw,25px);text-align:right;font-weight:540}
+#tabs small{font-weight:460;font-size:.81em}
+#extra{justify-content:space-between;padding:2.3vh 0;font-size:clamp(11px,4.05cqw,20px)}
+#extra svg{vertical-align:-.25em}
+#more{font-size:clamp(14px,4.9cqw,25px);height:30px}
+#more span{transform:rotate(45deg);display:flex}
+#more svg{width:1.04em;height:1.04em}
+.analysis,footer{display:none}
+body.detail .layout{display:none}
+body.detail .analysis,body.detail footer{display:block}
+body.detail footer{display:flex}
+.analysisTitle{padding:4vh 0 3vh;align-items:flex-end;border-bottom:1px solid var(--rule)}
+#change{font-size:clamp(40px,6.5vw,120px);font-weight:590;letter-spacing:-.045em;line-height:1.14;text-align:left}
+.titleDay{padding-bottom:0}
+#dateDetail{color:var(--accent)}
+.heading{padding:21px 0}
+#snowInfo{padding:24px 0;border-bottom:1px solid var(--rule)}
+summary{display:flex;align-items:center;gap:20px}
+summary b{color:var(--accent)}
+summary .glyph{margin-right:8px}
+.snowNotes{color:var(--muted)}
+footer{color:var(--muted)}
+#envToggle{color:var(--paper)}
+#graph svg text{font-size:13px}
+#wind button,#graph svg text{font-variant-numeric:tabular-nums}
+#tooltip{background:var(--ink);color:var(--paper)}
+article dt,.eyebrow,footer,p{color:var(--muted)}
+#results button{overflow-wrap:anywhere}
+dialog{border:1px solid var(--rule)}
+dialog::backdrop{background:#000a}
+@media(min-width:1000px) and (max-height:740px){
+ .layout{height:max(615px,calc(100svh - var(--head)));padding-top:0;padding-bottom:2vh}
+ #summary,.timeplot{padding-top:1.6vh}
+ #tabs button{height:clamp(39px,6.2svh,48px)}
+ #reading{font-size:min(49cqw,18vh);height:min(44cqw,16vh)}
+ #extra{padding:1.4vh 0}
+ .month{margin-bottom:2vh}
+ #signal{padding:1vh 0 1.35vh}
 }
-.dark #summary{
- --sky:#142950;--mist:#253c60;--far:#43597b;--mid:#293e60;--stone:#10213e;
- --facade:#5d5061;--roof:#bd7967;--window:#ffc385
-}
-.panorama{
- position:relative;isolation:isolate;
- background:radial-gradient(ellipse at 74% 84%,#ffd1a697,transparent 52%),linear-gradient(170deg,var(--sky),var(--mist))
-}
-.skyline{
- position:absolute;right:0;bottom:0;width:auto;height:100%;max-width:100%;z-index:-1;
- mask-image:linear-gradient(to right,transparent 4%,#000 46%)
-}
-.panorama:before{
- content:"";position:absolute;inset:0;z-index:-2;
- background:radial-gradient(ellipse 42% 14% at 92% 30%,var(--mist),transparent),
- radial-gradient(ellipse 32% 9% at 56% 43%,var(--mist),transparent);
- opacity:var(--clouds)
-}
-.metric{
- padding:16px var(--pad);background:linear-gradient(100deg,var(--mist) 6%,transparent 66%);
- display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(110px,20cqw,136px)
-}
-.metric strong{font-size:clamp(40px,8cqw,56px);font-weight:550;letter-spacing:-.06em;line-height:1.04}
-.metric sup{font-size:.56em;vertical-align:top;display:inline-block;margin:5px 0 0 4px;letter-spacing:-.04em}
-.metric small{display:flex;align-items:center;font-size:15px;gap:7px;margin-top:6px;font-weight:550}
-.metric .weather{width:26px;color:inherit}
-#metrics{display:flex;justify-content:space-between;padding:14px var(--pad) 16px;gap:8px}
-#metrics dd{font-size:clamp(14px,2.4cqw,17px);font-weight:600;white-space:nowrap;margin-top:3px}
-#metrics dt{font-size:13px}
-.condition{font-size:14px;color:var(--grey)}
-.weather{width:48px;display:block;flex:none;color:var(--grey)}
-@container(max-width:410px){
- #metrics{display:grid;grid-template-columns:repeat(4,auto);gap:4px;padding-inline:12px}
- #metrics dt{font-size:11px}
- #metrics dd{font-size:12px}
- .skyline{mask-image:linear-gradient(to right,transparent 25%,#000 60%)}
- .metric{background:linear-gradient(90deg,var(--mist) 18%,transparent 67%)}
-}
-@container(max-width:350px){
- #metrics{grid-template-columns:1fr 1fr;gap:10px}
- #metrics dd{font-size:14px}
-}
-.trend{padding-bottom:14px}
-.key{display:flex;justify-content:flex-start;gap:16px;margin:10px 0 14px;font-size:12px}
-.key span:before{content:'';display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:6px;border-radius:2px;background:var(--heat)}
-.key span+span:before{background:var(--rain);width:9px;height:9px}
-#graph{position:relative;cursor:crosshair;outline-offset:5px;user-select:none;touch-action:pan-y}
-#chart{display:block;width:100%;height:clamp(240px,45cqw,354px);overflow:visible;font-size:12px;fill:var(--grey)}
-#graph:has(#tooltip:not([hidden])):after{
- content:"";position:absolute;inset:5px auto 28px var(--cursor);
- border-left:1px dashed var(--grey);pointer-events:none
-}
-#tooltip{position:absolute;background:var(--panel);border:1px solid var(--line);pointer-events:none;top:3%;padding:10px 13px;border-radius:10px;box-shadow:0 4px 16px #0c264918;font-size:13px;line-height:1.7;z-index:1}
-#tooltip small{font-size:12px;color:var(--grey)}
-#tooltip b{font-size:18px;letter-spacing:-.03em;color:var(--heat)}
-.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pair section{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.pair .row span{font-size:12px;white-space:nowrap}.pair h3 svg{color:var(--blue)}.pair section:first-child h3 svg{color:var(--sun)}
-#solarNow{white-space:nowrap;gap:6px}
-#solarNow.afterDark svg{color:var(--blue)}
-#sun svg{display:block;width:100%;height:84px;fill:var(--grey);font-size:12px}
-#wind{display:flex;justify-content:space-between;align-items:stretch}
-#wind button{flex-direction:column;justify-content:space-between;flex:1;padding:4px 0;gap:4px;font-size:11px;min-width:0;color:var(--grey);border-radius:5px}
-#wind button[aria-pressed=true]{background:var(--focus);color:var(--blue)}
-#wind svg,.calm{height:15px;width:15px;line-height:15px}#wind i{display:flex;height:30px;align-items:flex-end}
-#wind em{background:color-mix(in srgb,var(--rain) 38%,var(--line));width:6px;border-radius:3px}
-#wind [aria-pressed=true] em{background:var(--rain)}
-@container(max-width:600px){
- .pair section{padding:12px}.pair .row{gap:4px}.pair h3{font-size:16px}.pair h3 .glyph{display:none}
- #wind button{font-size:10px}
-}
-@container(max-width:510px){
- .pair{grid-template-columns:1fr}
- .pair h3 .glyph{display:block}
- #wind button{font-size:11px}
- .key{justify-content:flex-start;gap:10px;font-size:11px}
- #chart{height:224px}
- #period{font-size:11px}
- .trend h2{font-size:18px}
-}
-/* Resizable map */
-#grip{align-self:stretch;display:grid;place-items:center;cursor:col-resize;touch-action:none}
-#grip:before{content:"";width:4px;height:48px;border-radius:4px;background:var(--track)}
-#grip:hover:before,.dragging #grip:before{background:var(--blue)}
-.dragging{cursor:col-resize;user-select:none}
-.atlas{display:flex;flex-direction:column;gap:16px;padding:16px;container-type:inline-size}
-.controls{flex-wrap:wrap}
-#tabs{padding:3px;background:var(--sub);border-radius:10px;gap:2px}
-#tabs button{padding:6px 10px;gap:6px;color:var(--grey)}
-#tabs svg{width:15px}
-#tabs [aria-pressed=true],#tabs [aria-pressed=true]:hover{background:var(--accent);color:white;box-shadow:0 1px 3px #145fce33}
-.region{position:relative}
-.region select,#expand,#download,.dates button{border:1px solid var(--line)}
-.region select{appearance:none;padding-right:30px}
-.region span{position:absolute;right:9px;pointer-events:none}
-.viewport{overflow:hidden;border-radius:12px;position:relative;width:100%;aspect-ratio:1.24;background:var(--sub)}
-[data-area="1"] .viewport{aspect-ratio:1.34}
-[data-area="2"] .viewport{aspect-ratio:2}
-#map{position:absolute;width:100%;height:100%;inset:0;cursor:grab;user-select:none;touch-action:pan-y;outline-offset:-3px}
-#map:active{cursor:grabbing}
-.map-tools{position:absolute;bottom:10px;right:10px;display:grid;gap:7px}
-.map-tools.on-left{left:10px;right:auto}
-.map-tools.horizontal,.map-tools.horizontal>div{display:flex}
-.map-tools.horizontal #zoomOut{border-top:none;border-left:1px solid var(--line);border-radius:0 10px 10px 0}
-.map-tools>button,.map-tools>div{background:var(--panel);box-shadow:0 1px 5px #0e23433d;border-radius:10px}
-.map-tools button{width:37px;height:37px;padding:0;touch-action:manipulation;outline-offset:-3px}
-.map-tools svg{width:19px;height:19px;stroke-width:2}
-#centerMap{color:var(--blue)}
-#zoomOut{border-top:1px solid var(--line);border-radius:0 0 10px 10px}
-.wide #map{touch-action:none}
-.legend{padding:0 3px}
-#scale{color:var(--ink);font-weight:550}
-#bar{height:9px;border-radius:6px;margin:10px 0 6px}
-#ticks{display:flex;justify-content:space-between;font-size:12px}
-#expand{color:var(--ink)}
-.layout.wide{display:flex;flex-direction:column;align-items:stretch;gap:var(--gap)}
-.wide .atlas{order:-1}
-.wide #grip{display:none}
-.wide .viewport{max-height:73dvh}
-@container(max-width:940px){
- #tabs{width:100%}#tabs button{flex:1;padding:6px 4px}
- .map-actions{width:100%}.region{flex:1}.region select{width:100%}
-}
-@container(max-width:700px){#tabs button svg{display:none}#tabs button{padding:6px 3px}}
-@container(max-width:590px){
- #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- #tabs button{font-size:12px;padding:6px 2px}
- .caption{font-size:12px;flex-wrap:wrap}
-}
-@container(max-width:355px){#expand svg{display:none}#tabs button,.caption{font-size:11px}}
-/* Time intervals and daily ledger */
-.notice{margin:16px 3px;color:var(--grey);gap:9px}
-.short,.ledger{margin-bottom:var(--gap)}
-.dates b{text-align:center;min-width:122px;font-size:14px;font-weight:550}
-.dates button{padding:6px}
-#hours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 15px;gap:var(--gap)}
-article{--wash:#79c3ff40;padding:18px;border:1px solid var(--line);border-radius:15px;background:radial-gradient(ellipse 90% 50% at 100% 0%,var(--wash),transparent),linear-gradient(160deg,var(--sub),transparent 55%)}
-article:nth-child(2){--wash:#ffbe5045}article:nth-child(3){--wash:#ed886646}article:nth-child(4){--wash:#8783f046}
-article time{font-weight:600;font-size:16px}
-article small,dt{color:var(--grey);font-size:13px}
-article .weather{width:46px;color:var(--ink)}
-.reading{font-weight:550;font-size:36px;letter-spacing:-1.3px;line-height:1.25}
-.water{display:inline-flex;font-size:13px;font-weight:600;color:var(--blue);margin:13px 0;background:var(--focus);border-radius:6px;padding:4px 7px;gap:5px}
-.water svg{width:14px}
-article dl{border-top:1px solid var(--line);padding-top:6px}
-article dl div{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-top:7px}
-article dd{font-size:14px;font-weight:500;text-align:right}
-.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:right;white-space:nowrap;margin:14px 0}
-th,td{padding:11px 12px;border-bottom:1px solid var(--line)}
-th{font-size:12px;color:var(--grey);font-weight:550}
-td:first-child,th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
-td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
-td .weather{display:inline-block;width:26px;vertical-align:middle;margin-right:9px}
-#days tr{cursor:pointer}
-#days tr:hover td{background:var(--sub)}
-#days tr.selected td{background:var(--focus)}
-#days tr.selected td:first-child{box-shadow:inset 3px 0 var(--blue);color:var(--blue)}
-#days button{padding:0;min-height:24px;font-weight:600;font-size:14px}
-.range{width:22%;min-width:136px}
-.range div{background:var(--line);height:5px;border-radius:10px;display:flex;align-items:center}
-.range i{background:linear-gradient(90deg,#4289ec,#82c6f5 35%,#ffb87d 68%,#ef7748);height:8px;border-radius:10px}
-th:nth-child(4){text-align:center}
-.wind-dir{justify-content:flex-end}
-.wind-dir svg{width:15px;color:var(--grey)}
-.secondary-icon{display:none}
-td.wet{color:var(--blue);font-weight:550}
-footer{display:flex;justify-content:space-between;gap:14px;margin:24px 0 32px;line-height:1.8}
-footer div+div{text-align:right}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--blue)}
-@media(min-width:851px){
- .layout:not(.wide) .left{align-self:stretch;grid-template-rows:auto 1fr auto}
- .layout:not(.wide) .trend{display:flex;flex-direction:column}
- .layout:not(.wide) #graph{flex:1;min-height:clamp(215px,39cqw,320px)}
- .layout:not(.wide) #chart{position:absolute;height:100%}
- .atlas{position:sticky;top:8px}
- .wide .atlas{position:static}
- .wide .left{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
- .wide #summary{grid-column:1/-1}
- .wide .pair{grid-template-columns:minmax(0,1fr)}
- .wide #chart{height:310px}
-}
-@media(max-width:1050px){
+@media(max-width:1180px){
+ .layout{gap:1.36vw;grid-template-columns:21% minmax(0,1fr) 24%;max-height:870px}
+ #tabs button{grid-template-columns:1.1fr 24% .9fr;font-size:clamp(12px,5.35cqw,20px)}
+ #daylist span:nth-child(2){font-size:11px}
+ #daylist span:first-child{font-size:11px}
+ #daylist button>span:first-child{width:25%}
+ #date{font-size:11px}
+ #trace{width:33%}
+ .axis{grid-template-columns:27% 33% 40%}
+ .atlasFoot{padding:1.8vh 4px;gap:1.5vw}
+ .globeTools button{width:27px}
+ .globeTools svg{width:18px}
+ .caption{font-size:11px}
+ .caption b{font-size:12px}
  #hours{grid-template-columns:repeat(2,1fr)}
- th,td{padding:10px 9px}
+ .pair{grid-template-columns:1fr 1.5fr}
 }
-@media(max-width:850px){
- .layout{display:flex;flex-direction:column;align-items:stretch;gap:var(--gap);container-type:inline-size}
- .left{display:contents;container-type:normal}
- .pair{order:1}
- .navigation button,.dates button,#tabs button,.region select,#expand,#download{min-height:40px}
- #grip{display:none}
- .viewport{max-height:65dvh}
- .wide .atlas{margin-inline:calc(-1 * var(--pad));padding-inline:6px}
- .wide .viewport{height:min(65dvh,130vw);max-height:none}
- .wide[data-area="2"] .viewport{height:auto;max-height:65dvh}
- .intro{flex-wrap:wrap;gap:6px;margin-block:16px}
- #date{order:3;width:100%;font-size:14px}
- header .row{gap:10px;height:58px}.brand{font-size:18px;gap:6px}.brand img{width:25px}#run{font-size:11px}
- .atlas{padding:12px;gap:12px}
- footer{display:block}footer div+div{text-align:left;margin-top:10px}
+@media(max-width:999px){
+ :root{--gutter:20px}
+ header{gap:16px}
+ .brand{font-size:25px}
+ .meta{font-size:10px}
+ nav{gap:23px;left:46%}
+ .layout{display:grid;grid-template-columns:1fr 32%;grid-template-rows:minmax(520px,1fr) auto;grid-template-areas:'atlas summary' 'time time';gap:18px;height:auto;max-height:none;padding:0 0 18px}
+ .atlas{grid-area:atlas}
+ .timeplot{grid-area:time;display:flex;padding:0}
+ #summary{grid-area:summary;padding:20px 0 0}
+ #tabs button{height:39px;font-size:clamp(12px,5.25cqw,19px)}
+ #signal{padding:14px 0 12px}
+ #reading{font-size:43cqw;height:39cqw}
+ #extra{padding:14px 0}
+ .month,.axis{display:none}
+ #spine{height:125px;flex:none;cursor:ew-resize}
+ #daylist{display:flex}
+ #daylist button{flex:1;min-width:0;align-items:flex-end;justify-content:center;padding-bottom:4px;border:0;border-top:1px solid var(--rule)}
+ #daylist button[aria-pressed=true]{color:var(--accent);background:var(--focus);border-top:2px solid currentColor}
+ #daylist button[aria-pressed=true]:before,#daylist span:nth-child(2){display:none}
+ #daylist button>span:first-child{width:auto;display:grid;justify-items:center;gap:2px}
+ #trace{width:100%;left:0;height:calc(100% - 40px)}
+ .transport{padding:10px 0 0;gap:20px}
+ #mobileDate{display:inline;font-size:14px;color:var(--ink)}
+ #play{width:42px}
+ .wide{grid-template-columns:1fr;grid-template-areas:'atlas' 'time'}
+ .wide .timeplot{display:flex}
+ .analysisTitle{padding:16px 0}
+ .heading{flex-wrap:wrap;gap:12px}
+ .legendLine{order:3;flex-basis:100%}
+ .pair{grid-template-columns:1fr}
+ #suntext,#windtext{font-size:12px}
+ body.detail footer{display:grid}
 }
-@media(max-width:560px){
- #theme i{padding:6px}#theme .glyph{width:14px}
- #run span{display:block}
- #run span::before{content:none}
- .short>.row{flex-wrap:wrap}
- .short h2{font-size:18px}
- .dates b{min-width:95px;font-size:12px}
- #hours{gap:8px;margin-top:14px}
- article{padding:10px}
- article time{font-size:14px}article .weather{width:28px}
- article small,article dt{font-size:11px}article dd{font-size:12px}
- .reading{font-size:26px}
- .notice,p,footer{font-size:12px}
- #play{min-width:70px}
- td,th,#days button{font-size:12px}
- .scroll{margin-inline:-8px}
+@media(max-width:740px){
+ :root{--gutter:16px;--head:auto}
+ header{flex-wrap:wrap;height:auto;padding-top:10px;gap:5px 12px}
+ .brand{font-size:24px;gap:8px}
+ .meta{display:none}
+ .actions{margin-left:auto;gap:3px;border:0}
+ .actions svg{width:20px}
+ nav{width:100%;position:static;transform:none;justify-content:center;order:4;gap:9vw}
+ nav button{height:36px;font-size:15px}
+ .layout{display:flex;flex-direction:column;gap:0;position:relative}
+ #summary{display:contents}
+ .where{order:1;padding:14px 0 4px;display:flex;align-items:baseline;gap:4vw}
+ h1{width:50%;min-width:0}
+ #choose{font-size:clamp(25px,7vw,39px);width:100%;justify-content:flex-start;gap:5px}
+ #choose span:last-child{font-size:15px}
+ #coords{margin:0;font-size:clamp(10px,2.85vw,15px);margin-left:auto;white-space:nowrap}
+ .atlas{order:2}
+ .space{flex:none;height:clamp(288px,92vw,480px)}
+ .viewport{flex:none;height:94vw;max-height:460px}
+ #map{touch-action:pan-y}
+ #earth{touch-action:pan-y}
+ .atlasFoot{padding:4px 0 14px;gap:12px}
+ .globeTools{padding-left:6px;gap:1px}
+ .globeTools button{width:30px}
+ .legend{min-width:0}
+ .caption,.caption b{font-size:clamp(10px,2.65vw,14px)}
+ .caption{margin-bottom:6px;gap:2px}
+ #bar{height:8px}
+ #ticks{font-size:10px;margin-top:5px}
+ .timeplot{order:4;flex-direction:column-reverse;border-bottom:1px solid var(--rule);padding-bottom:8px}
+ .transport{padding:7px 0;gap:15px}
+ #play{width:36px}
+ #mobileDate{font-size:13px}
+ #spine{height:96px}
+ #daylist button>span:first-child{font-size:0}
+ #daylist button>span:first-child b{font-size:12px}
+ #trace{height:calc(100% - 22px)}
+ #signal{order:3;display:grid;grid-template-columns:43% 1fr;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}
+ #condition{font-size:clamp(18px,5.3vw,27px);align-self:end;margin:0;text-align:right}
+ #date{font-size:clamp(10px,2.75vw,15px);text-align:right;margin:4px 0 0;align-self:start;letter-spacing:-.055em}
+ #reading{grid-row:span 2;font-size:17vw;height:15.5vw}
+ .fields{order:5;container-type:inline-size}
+ #tabs button{grid-template-columns:1.2fr 32% .9fr;height:50px;font-size:16px}
+ #tabs b{font-size:16px}
+ #extra{font-size:13px}
+ #more{font-size:16px;margin-bottom:14px}
+ .layout[data-mode=region] .atlas{padding-top:10px}
+ .layout[data-mode=region] .atlasFoot{padding:12px 0}
+ .wide .viewport{height:60svh;flex:none}
+ .wide #summary{display:none}
+ #periodText{display:none}
+ #change{font-size:38px;overflow-wrap:anywhere}
+ h2{font-size:21px}
+ .heading{padding:14px 0;gap:9px}
+ .titleDay{display:grid}
+ #dateDetail{font-size:18px}
+ .trend h2{font-size:17px}
+ .nav button,.dates button{min-width:24px}
+ #snowChart{font-size:0;width:30px}
+ #snowChart svg{font-size:14px}
+ .legendLine{justify-content:space-between;font-size:10px}
+ #graph{height:200px}
+ #graph svg text,#sun svg text,#wind button{font-size:10px}
+ #hours{gap:12px}
+ article dl div{font-size:clamp(10px,3vw,14px)}
+ article time{font-size:17px}
+ article time small{font-size:10px}
+ article .weather{width:20px}
+ .condition,.water{font-size:14px}
+ #environment{display:grid;gap:12px}
+ #detail,#download{font-size:12px}
+ summary{gap:10px;font-size:12px}
+ p,footer{font-size:13px}
+ dialog{padding:16px}
 }
-@media(max-width:375px){
- #hours{grid-template-columns:1fr}
- #tabs button{font-size:10px}
- .brand{font-size:16px}
- header .row{gap:6px}
- #run{font-size:10px}
- #theme i{padding:4px}
- .ledger h2{font-size:17px}
- .ledger button{font-size:12px;padding:5px}
- .key{flex-wrap:wrap;gap:6px}
- #tabs{gap:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.analysis .transport{padding:0;gap:4px}
+.analysis .transport #mobileDate{display:none}
+.analysis .transport button{width:37px;min-width:32px;height:37px}
+.analysis .transport #play{min-width:35px;width:35px;height:35px}
+#choose{font-size:19.1cqw}
+.month h2{font-size:clamp(29px,min(3vw,5.7vh),71px)}
+#condition{font-weight:515}
+@media(min-width:1181px){
+ .layout{grid-template-columns:20.55% minmax(0,1fr) 22.65%;gap:1.04vw}
+ .atlasFoot{padding-inline:3.55vw}
+ #summary{padding-left:.2vw}
+ #coords{font-size:4.7cqw}
+}
+@media(max-width:740px){
+ #choose{font-size:clamp(25px,7vw,39px)}
+ .analysis .transport button{width:30px;min-width:25px;height:33px}
+ .analysis .transport #play{min-width:30px;width:30px;height:30px}
+ .analysis .transport{gap:0}
+ .analysis .transport button:not(#play) svg{width:19px}
+ #tabs button{padding-inline:0}
  .caption{flex-wrap:wrap}
- .trend>.row{flex-wrap:wrap}
- .navigation button{padding:4px 7px}
-}
-/* Fit each day and its secondary readings on two lines. */
-@media(max-width:850px){
- .scroll{overflow:visible}
- table,tbody{display:block}
- thead,td:nth-child(2) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #days tr{
-  display:flex;flex-wrap:wrap;align-items:center;padding:11px 6px;row-gap:7px;
-  border-bottom:1px solid var(--line);font-size:14px
- }
- #days tr:hover{background:var(--sub)}
- #days tr.selected{background:var(--focus);border-radius:11px;border-color:transparent}
- #days tr td,#days tr.selected td:first-child{padding:0;position:static;background:none;border:0;box-shadow:none}
- #days button{display:block;text-align:left;font-size:inherit;line-height:1.25}
- #days button span{display:block;color:var(--grey);font-size:12px;font-weight:450}
- #days td:first-child{width:15%}
- #days td:nth-child(2){width:10%}
- #days td:nth-child(3),#days td:nth-child(5){width:14%}
- #days td:nth-child(3){color:var(--grey)}
- #days td:nth-child(5){text-align:left;font-weight:600}
- #days .range{width:24%;min-width:0;padding:0 7px}
- #days td:nth-child(6){width:23%}
- #days td:nth-child(n+7){width:23%;color:var(--grey);font-size:12px}
- #days td:nth-child(7){width:31%;text-align:left}
- .wind-dir{justify-content:flex-start;gap:3px}
- .secondary-icon{display:inline}
- #days .glyph{width:14px;margin-right:3px}
- td .weather{margin:0}
-}
-@media(max-width:450px){
- #days tr{font-size:12px}
- #days td:nth-child(n+7),#days button span{font-size:11px}
- #days .glyph{width:12px}
- .wind-dir{gap:0}
- #days .range{padding:0 4px}
- .range i{height:6px}
 }
 @media(max-width:360px){
- #days tr{font-size:11px;padding-inline:2px}
- #days td:nth-child(n+7){font-size:10px}
- #days .wind-dir svg{display:none}
-}
-/* Location switcher */
-.intro h1{min-width:0}
-#choose{font:inherit;letter-spacing:inherit;padding:0;max-width:100%;text-align:left}
-#choose .glyph{color:var(--blue);width:20px;height:20px}
-#choose span:last-child{display:flex}
-#locationName{overflow:hidden;text-overflow:ellipsis}
-#date,.navigation{flex:none}
-.away .skyline use[href="#parliament"],.away .skyline use[href="#pier"]{display:none}
-.away .skyline>g:last-of-type{display:none}
-.mapHint{font-size:12px;margin-top:8px}
-#picker{
- color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:21px;
- padding:20px;width:min(450px,94vw);max-height:90dvh;box-shadow:0 20px 70px #0003
-}
-#picker::backdrop{background:#0e1c385e;backdrop-filter:blur(5px)}
-#closePicker{font-size:25px;line-height:1;color:var(--grey)}
-#search{
- display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;
- background:var(--sub);color:inherit;font:inherit;font-size:16px;margin-block:14px
-}
-.pickerActions{margin-bottom:12px;flex-wrap:wrap}
-.pickerActions button{background:var(--focus);color:var(--blue);flex:1;min-height:42px}
-#locate{background:var(--accent);color:white}
-#message{color:var(--blue);margin-top:8px}
-#results{margin-top:12px;overflow:auto;max-height:42dvh;overscroll-behavior:contain}
-#results button{width:100%;justify-content:space-between;font-size:15px;min-height:46px;white-space:normal;text-align:left;border-top:1px solid var(--line);border-radius:0}
-#results small{color:var(--grey);font-size:12px;font-weight:450;text-align:right}
-@media(max-width:850px){
- .intro h1{flex:1}
- #date{width:100%}
- #picker{padding:16px}
- #results small{font-size:11px;max-width:52%}
+ .trend .heading{gap:2px 6px}
+ .trend h2{font-size:16px}
+ .legendLine{margin-top:8px;font-size:9.5px}
+ .globeTools button{width:26px}
+ #ticks{font-size:9px}
 }
 
-.resort-links{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:13px;flex-wrap:wrap}
-.resort-links strong{margin-right:auto;font-weight:600}
-.resort-links button{color:var(--blue);background:var(--sub);padding-inline:9px;min-height:40px;transition:none;-webkit-tap-highlight-color:transparent}
-#picker .resort-links button[aria-pressed=true]{background:var(--accent);color:white}
-#alpineNote{border-top:1px solid var(--line);padding:10px var(--pad);font-size:12px}
+/*Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
-/* Snow estimates */
-#snowInfo{border-top:1px solid var(--line);background:var(--sub)}
-#snowInfo summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:13px;color:var(--grey);flex-wrap:wrap;outline-offset:-3px}
-#snowInfo summary::-webkit-details-marker{display:none}
-#snowInfo summary span{display:inline-flex;align-items:center;gap:6px}
-#snowInfo summary b{color:var(--ink);font-weight:600}
-#snowInfo summary small{margin-left:auto;font-size:12px}
-#snowInfo .glyph,#snowInfo summary small{color:var(--blue)}
-#snowInfo p{padding:0 var(--pad) 10px;font-size:12px}
-#snowChart{border:1px solid var(--line);color:var(--blue);gap:5px}
-#snowChart[aria-pressed=true]{background:var(--focus);border-color:var(--blue)}
-#period{margin-left:auto}
-.snow-mode{--heat:#6151bc;--rain:#2698c9}
-.dark .snow-mode{--heat:#c3acff;--rain:#59cde9}
-.key{flex-wrap:wrap}
-#snowLegend{margin-top:7px;font-size:12px}
-.snowCell span{display:none}
-#days td.snowCell{font-weight:550}
-@container(max-width:480px){
- #period{display:none}
- #snowInfo summary{gap:7px;padding:10px 12px;font-size:12px}
- #snowInfo summary span{gap:4px}
-}
-@container(max-width:355px){
- #snowInfo .glyph,#snowChart svg{display:none}
- #snowInfo summary small{font-size:11px}
-}
-@media(min-width:851px) and (max-width:1450px){
- th,td{padding-inline:7px}
- .range{width:16%}
-}
-@media(max-width:850px){
- #days tr td.snowCell{width:50%;text-align:right;color:var(--ink)}
- #days tr td.snowCell:nth-child(11){text-align:left}
- .snowCell span{display:inline;color:var(--grey);font-weight:450}
-}
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
 
-#environment{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sub);padding:12px 16px;border-radius:12px;margin-top:16px;font-size:14px}
-#environment p{font-size:12px;margin-top:3px}
-#environment a,#envToggle{color:var(--blue)}
-#envToggle{background:var(--panel);border:1px solid var(--line)}
-article dl div:not(.envFact)+.envFact{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
-@media(max-width:600px){
- #environment{align-items:flex-start;font-size:13px;padding:10px;gap:6px}
- #envToggle{font-size:12px;padding:4px 8px}
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+/*Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-family:Orbit;src:url(fonts/extended.woff2);font-weight:200 900;unicode-range:U+0100-024F,U+0300-036F,U+1E00-1EFF}
+@font-face{font-family:Orbit;src:url(fonts/unbounded.woff2);font-weight:200 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+/*Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+:root{--display:Orbit,Inter,sans-serif;--paper:#050609;--accent:#deff2b;--muted:#a9b0c1;--rule:#393e48}
+.brand{font:650 clamp(17px,1.5vw,36px)/1 var(--display);text-transform:uppercase;letter-spacing:-.043em;gap:.55em}
+.brand em{font-weight:320;font-style:normal}
+#orbitMark{width:2.1em;height:1.4em}
+nav{gap:2.35vw}
+nav button{font:500 clamp(12px,.95vw,18px)/1 var(--display);text-transform:uppercase;letter-spacing:.015em;gap:.58em}
+nav sup{font:500 .78em/1 var(--mono);position:relative;top:-.37em}
+nav [aria-pressed=true] sup{color:var(--accent)}
+nav button:after{bottom:1px;height:2px}
+.meta{font-size:clamp(10px,.82vw,15px);letter-spacing:.015em}
+.meta span{text-transform:uppercase}
+.meta strong{font-size:.94em}
+#choose,.month h2,#condition,#reading,.analysis h2,#change,.face strong,#hours time,#hours .reading,dialog h2{font-family:var(--display);font-variant-numeric:normal}
+#choose{font-size:14.8cqw;letter-spacing:-.058em;line-height:1.2;font-weight:510}
+#choose span:last-child{font-size:5.7cqw}
+#coords{font-size:clamp(11px,4cqw,20px);letter-spacing:.028em}
+.month h2{font-size:clamp(24px,2.38vw,60px);letter-spacing:-.054em;font-weight:495}
+#reading{font-size:min(45cqw,18vh);letter-spacing:-.078em;font-weight:380}
+#big sup{font-size:.285em;font-weight:480;line-height:1.7;margin-left:.23em}
+#condition{font-weight:410;letter-spacing:-.04em;font-size:min(7.5cqw,3.8vh);line-height:1.25}
+#date{margin-top:1.6vh;letter-spacing:0;font-size:clamp(10px,3.85cqw,18px)}
+#tabs button{font-weight:490;letter-spacing:-.012em}
+#tabs b{font:440 clamp(10px,4.2cqw,22px) var(--display);letter-spacing:-.035em}
+#tabs small{font:500 .9em var(--mono);letter-spacing:-.03em}
+#daylist button>span:first-child{font-family:var(--mono)}
+#daylist span:first-child b{font:470 1.07em var(--display);letter-spacing:-.03em}
+#daylist button[aria-pressed=true]:before{height:5px;width:5px;transform:rotate(45deg)}
+#daylist span:nth-child(2){font-weight:500;letter-spacing:-.035em}
+#more,.eyebrow,.axis,.lineControls,.caption,.sourceRow,.maphead{font-family:var(--mono);text-transform:uppercase;letter-spacing:.035em}
+#more{font-size:clamp(11px,4cqw,16px);gap:.8em}
+#more span{color:var(--accent)}
+.caption b{font:500 clamp(11px,.83vw,17px) var(--mono);letter-spacing:.02em}
+#bar{border-radius:0;height:9px}
+#extra{letter-spacing:.015em}
+#tabs button:hover,nav button:hover,.maphead button:hover{color:var(--accent)}
+#tabs button{transition:color .15s,background .15s}
+#tabs button[aria-pressed=true] svg{filter:none}
+@media(min-width:1000px) and (max-width:1180px){
+ .month h2{font-size:2.2vw}.month span{font-size:10px}
+ #tabs button{grid-template-columns:1.05fr 24% .95fr}
+ #daylist span:nth-child(2){font-size:10px}
+ .axis{font-size:9px}
+}
+@media(max-width:999px){
+ nav{left:47%;gap:2.3vw}
+ nav button{font-size:11px}
+ .meta{font-size:9px;letter-spacing:0}
+ #tabs b{font-size:11px}
+ .brand{font-size:16px}
+}
+@media(max-width:855px){.meta{display:none}.actions{margin-left:auto}nav{left:57%}}
+@media(max-width:740px){
+ .brand{font-size:17px}
+ .actions{gap:1px}
+ nav{gap:7vw}nav button{font-size:11px}
+ .where{gap:2vw}
+ #choose{font-size:6.25vw;gap:4px}#choose span:last-child{font-size:14px}
+ #coords{font-size:clamp(9px,2.68vw,13px);letter-spacing:-.025em}
+ #reading{font-size:15vw}#condition{font-size:4.7vw}#date{font-size:clamp(10px,2.8vw,15px);margin-top:5px}
+ .caption b,.caption{font-size:clamp(9px,2.45vw,13px);letter-spacing:0}
+ #tabs b{font-size:14px}
+ #daylist button>span:first-child b{font-size:10px}
+ #extra{font-size:12px}
+ #more{font-size:13px}
+}
+#reading{letter-spacing:-.03em}
+#choose,.month h2{letter-spacing:-.045em}
+#tabs b{white-space:nowrap}
+#tabs button>span{white-space:nowrap}
+.maphead,#mapCursor{display:none}
+.layout[data-mode=region]{display:grid;position:relative;grid-template-columns:minmax(0,1fr) var(--station,23%);grid-template-areas:'atlas summary' 'time summary';grid-template-rows:minmax(0,1fr) clamp(88px,12vh,154px);gap:2.2vh 2.45vw;padding-top:1.55vh}
+.layout[data-mode=region] .atlas{grid-area:atlas;padding:0}
+.layout[data-mode=region] #summary{grid-area:summary;padding-top:1.8vh}
+.layout[data-mode=region] .maphead{display:flex;align-items:center;gap:1.1vw;height:clamp(35px,5vh,58px);font-size:clamp(11px,.84vw,16px);color:var(--ink);padding-bottom:10px}
+.maphead .region{position:relative;inset:auto;color:var(--ink);background:none;width:auto;height:32px;display:inline-flex;font:460 clamp(13px,1.05vw,19px) var(--display);text-transform:none;letter-spacing:-.02em}
+.maphead select{width:auto;padding:0 12px 0 0;background:none;color:var(--ink);border:0}
+.maphead option{color:#111;background:white}
+.maphead .region span{right:0;font-size:12px}
+#probe{flex:1;font-size:inherit;color:var(--muted);white-space:nowrap;letter-spacing:0;padding-left:1.1vw;border-left:1px solid var(--rule)}
+#probe b{color:var(--ink);font-weight:500}
+.maphead button{font:inherit;text-transform:uppercase;letter-spacing:.04em;height:32px;padding:0 .2em;align-items:center;color:var(--muted);gap:.6em}
+.maphead [aria-pressed=true]{color:var(--accent)}
+#names:before{content:'';display:block;width:6px;height:6px;background:currentColor;border-radius:50%}
+.layout[data-mode=region] #mapCursor{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map{cursor:crosshair}
+.map-tools{top:auto;bottom:15px;right:15px;display:grid;gap:5px}
+.map-tools button{border:none;background:#070a15ed;color:white;display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+.map-tools button:hover{background:#dfff2b;color:#070a15}
+.map-tools button:disabled{opacity:.68}
+.map-tools button svg{width:17px}
+#zoomOut{border-color:#404551}
+.layout[data-mode=region] .atlasFoot{padding:1.7vh 0 1.45vh;border-bottom:1px solid var(--rule)}
+.layout[data-mode=region] .legend{display:grid;grid-template-columns:auto 1fr;gap:2.35vw;align-items:center}
+.layout[data-mode=region] .caption{display:grid;gap:3px;margin:0}
+.layout[data-mode=region] .timeplot{grid-area:time;display:grid;grid-template-columns:clamp(137px,13vw,230px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 18px;padding:0}
+.layout[data-mode=region] .month{justify-content:center;align-items:center;gap:8px;margin:0}
+.layout[data-mode=region] .month h2{font-size:clamp(14px,1.2vw,24px)}
+.layout[data-mode=region] .month span{font-size:clamp(10px,.8vw,15px)}
+.layout[data-mode=region] .axis{display:none}
+.layout[data-mode=region] #spine{height:100%;grid-row:1/3;grid-column:2;cursor:ew-resize}
+.layout[data-mode=region] #daylist{display:flex}
+.layout[data-mode=region] #daylist button{flex:1;align-items:end;justify-content:center;min-width:0;border-bottom:none;border-top:1px solid var(--line);padding-bottom:2px}
+.layout[data-mode=region] #daylist button[aria-pressed=true]{background:var(--focus);border-top:2px solid currentColor}
+.layout[data-mode=region] #daylist button:before,.layout[data-mode=region] #daylist button>span:nth-child(2){display:none}
+.layout[data-mode=region] #daylist button>span:first-child{width:auto;display:flex;align-items:baseline;gap:4px;font-size:clamp(10px,.82vw,15px)}
+.layout[data-mode=region] #trace{left:0;top:3px;width:100%;height:calc(100% - 32px)}
+.layout[data-mode=region] .transport{padding:0;gap:1vw}
+.layout[data-mode=region] #play{width:clamp(35px,5vh,50px)}
+.layout[data-mode=region].wide{grid-template-columns:1fr;grid-template-areas:'atlas' 'time'}
+.layout[data-mode=region].wide #summary{display:none}
+@media(min-width:741px) and (max-width:999px){
+ .layout[data-mode=region]{grid-template-columns:1fr 31%;grid-template-rows:minmax(545px,68vh) 106px;grid-template-areas:'atlas summary' 'time time'}
+ .layout[data-mode=region] .legend{display:block}
+ .layout[data-mode=region] .caption{display:flex;margin-bottom:8px}
+ .layout[data-mode=region] #mobileDate{display:none}
+ #probe{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+ .layout[data-mode=region] #daylist button>span:first-child{font-size:0}
+ .layout[data-mode=region] #daylist button>span:first-child b{font-size:12px}
+}
+@media(max-width:740px){
+ .layout[data-mode=region]{display:flex;gap:0;padding-top:0}
+ .layout[data-mode=region] .maphead{padding:0;height:40px;gap:14px}
+ .maphead .region{margin-right:auto;font-size:13px}
+ #probe{display:none}
+ .layout[data-mode=region] .legend{display:block}
+ .layout[data-mode=region] .caption{display:flex;margin-bottom:6px;font-size:10px}
+ .layout[data-mode=region] .atlasFoot{border:0;padding:12px 0}
+ .layout[data-mode=region] .timeplot{display:flex;flex-direction:column-reverse}
+ .layout[data-mode=region] .month{display:none}
+ .layout[data-mode=region] #spine{height:94px}
+ .layout[data-mode=region] .transport{padding:6px 0;gap:12px}
+ .layout[data-mode=region] #daylist button>span:first-child{font-size:0;display:grid}
+ .layout[data-mode=region] #daylist button>span:first-child b{font-size:10px}
+ .layout[data-mode=region] .viewport{height:95vw;flex:none}
+ .layout[data-mode=region].wide .viewport{height:60svh}
+ .map-tools{bottom:8px;right:8px}
+ .map-tools button{width:31px;height:31px}
+}
+#freeze[hidden]{display:none}
+#freeze[aria-pressed=true]{color:#55f6ff}
+.light #freeze[aria-pressed=true]{color:#006886}
+#freeze:before{content:'';display:block;width:1em;border-top:2px solid currentColor}
+@media(min-width:1000px) and (max-width:1210px){
+ .layout[data-mode=region] #daylist button>span:first-child{display:grid;gap:0;justify-content:center;text-align:center;font-size:9px}
+ .layout[data-mode=region] #trace{height:calc(100% - 38px)}
+}
+@media(max-width:740px){
+ .layout[data-mode=region] .maphead{gap:9px;font-size:10px}
+ .maphead .region{font-size:11px}
+ .maphead button{gap:4px;padding:0}
+ #freeze:before{width:7px}
+}
+@media(max-width:370px){.maphead button svg,#names:before{display:none}.layout[data-mode=region] .maphead{font-size:9px}}
+.board{display:grid;grid-template-columns:27.5% minmax(0,1fr);gap:3.5vw;padding:3.4vh 0;border-bottom:1px solid var(--rule)}
+.dial,.trend{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:0;border:0}
+.dial{container-type:inline-size}
+.fp,.forecastHead,.lineControls,.sourceRow,#solarRow,#hourTabs{display:flex;align-items:center;justify-content:space-between}
+.fp{justify-content:flex-start;gap:12px;position:relative}
+.fp span{pointer-events:none}
+.fp span svg{width:18px;height:18px}
+#change,#dateDetail{white-space:nowrap;letter-spacing:-.062em;font-size:clamp(23px,2.95vw,78px);font-weight:490;line-height:1.2}
+#change{flex-shrink:0;max-width:none;overflow:visible}
+#change:after{content:'';position:absolute;inset:0}
+#change:hover,.fp:hover{color:var(--accent)}
+#stationPos,#subDate,.sourceRow,#periodText,#solarRow,#hourTabs button,.face{font:500 clamp(11px,.88vw,19px)/1.4 var(--mono);letter-spacing:.015em;text-transform:uppercase;color:var(--muted)}
+#stationPos,#subDate{margin-top:7px;display:block;white-space:pre}
+#clockFace{width:min(100%,43vh);aspect-ratio:1;margin:1.6vh auto;position:relative;container-type:inline-size}
+#clock,.face{position:absolute;inset:0;width:100%;height:100%}
+#clock{cursor:pointer}
+.face{pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.35;font-size:max(10px,3.8cqw);gap:1cqw}
+#dialTime{color:var(--accent)}
+#dialNum{display:block;color:var(--ink);font:365 20cqw/1.17 var(--display);letter-spacing:-.03em;white-space:nowrap}
+#dialNum sup{font-size:.315em;vertical-align:top;line-height:2;margin-left:.32em;letter-spacing:-.07em}
+#dialSky{font:450 max(10px,4cqw)/1.4 var(--display);color:var(--ink);letter-spacing:-.035em;text-transform:none;text-align:center;max-width:60%}
+#localTime{font-weight:460;font-size:.92em}
+#hourTabs{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#hourTabs button{flex:1;height:clamp(37px,5vh,58px);font:460 clamp(12px,1vw,22px) var(--display);letter-spacing:0}
+#hourTabs button[aria-pressed=true]{color:var(--paper);background:var(--accent)}
+#hourTabs button:not([aria-pressed=true]):hover{color:var(--accent)}
+#solarRow{margin-top:2vh;gap:.5em}
+#solarRow span:nth-child(2){text-align:center}
+#solarRow span:last-child{text-align:right}
+#solarRow b{display:block;color:var(--ink);font:440 clamp(12px,1.08vw,24px) var(--display);letter-spacing:-.035em;margin-top:4px;text-transform:none}
+.lineControls{padding:1.55vh 0 1.45vh;margin-top:2vh;border-top:1px solid var(--line)}
+.lineControls .legendLine{order:0;flex-basis:auto;color:var(--ink);font-size:clamp(11px,.86vw,17px);margin:0;letter-spacing:0}
+.lineControls #snowChart{border:none;margin:0;padding:0;font:500 clamp(11px,.86vw,17px) var(--mono);text-transform:uppercase}
+.lineControls #snowChart[aria-pressed=true]{color:var(--accent)}
+#snowChart svg{width:18px;height:18px}
+.board #graph{flex:1;min-height:clamp(370px,46vh,900px);height:auto}
+#chart{position:absolute;inset:0;width:100%;height:100%}
+#graph #chart text{font:500 clamp(11px,.85vw,17px) var(--mono);letter-spacing:0}
+#graph #chart .week{font-size:clamp(10px,.77vw,14px)}
+#graph #chart .dayNum{font:460 clamp(12px,1vw,19px) var(--display);letter-spacing:-.03em}
+.sourceRow{margin-top:1.7vh;border-top:1px solid var(--rule);padding-top:1.35vh}
+#graph:has(#tooltip:not([hidden])):after{bottom:0}
+#tooltip{font:500 12px/1.65 var(--mono);letter-spacing:-.02em}
+#tooltip b{font:490 18px var(--display);letter-spacing:-.05em}
+.short,.ledger{border-bottom:1px solid var(--rule)}
+.analysis .heading{padding:2.8vh 0}
+.analysis .heading h2{font-size:clamp(18px,1.85vw,46px);letter-spacing:-.052em;font-weight:470}
+#hours{gap:2.6vw}
+#hours article{border-top:1px solid var(--rule);padding:16px 0 0}
+#hours .selected{border-color:var(--accent);box-shadow:inset 0 1px var(--accent)}
+#hours .selected time,#hours .selected .reading{color:var(--accent)}
+#hours time{font-weight:450;font-size:clamp(18px,1.48vw,35px)}
+#hours time small{font:500 .68em var(--mono);letter-spacing:0}
+#hours .reading{font-size:clamp(28px,3vw,75px);font-weight:370;letter-spacing:-.032em;margin:12px 0 4px}
+#hours dl div{font-size:clamp(12px,1vw,19px)}
+#hours dd,td{font-variant-numeric:tabular-nums}
+#hours dd{font-weight:530}
+#days .range i{border-radius:0;background-image:linear-gradient(90deg,var(--blue),var(--accent))}
+#days td:first-child button span{font:445 .92em var(--display);letter-spacing:-.035em}
+#days tr.selected{color:var(--accent)}
+@media(max-width:999px){
+ .board{grid-template-columns:31% minmax(0,1fr);gap:2.8vw}
+ #dateDetail,#change{font-size:2.6vw}
+ #subDate,#stationPos,#periodText,.sourceRow,#solarRow,.lineControls .legendLine{font-size:10px;letter-spacing:-.028em}
+ .lineControls .legendLine{gap:1.1vw}
+ #graph #chart text,#graph #chart .week{font-size:10px}
+ #graph #chart .dayNum{font-size:11px}
+ .board #graph{min-height:340px}
+ #solarRow b{font-size:11px}
+ #clockFace{width:100%}
+ #hours{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:740px){
+ .board{display:block;padding:18px 0}
+ .dial{display:grid;grid-template-columns:54% 46%;grid-template-rows:auto auto 1fr auto;align-items:center;padding-bottom:19px;border-bottom:1px solid var(--rule)}
+ .fp{grid-area:1/1;gap:4px}
+ #change{font-size:5.7vw}
+ #stationPos{grid-area:2/1;font-size:clamp(9px,2.48vw,13px)}
+ #clockFace{grid-area:1/2/5/3;margin:0;width:100%}
+ .face{font-size:max(8px,4cqw)}
+ #dialSky{font-size:max(8px,4.2cqw)}
+ #hourTabs{grid-area:4/1;margin-right:3vw}
+ #hourTabs button{font-size:11px;height:34px}
+ #solarRow{grid-area:3/1;display:grid;gap:1px;margin:9px 3vw 9px 0;font-size:10px}
+ #solarRow span{display:flex;align-items:baseline;justify-content:space-between}
+ #solarRow b{margin:0;font:500 11px var(--mono)}
+ .forecastHead{margin:16px 0 10px}
+ #dateDetail{font-size:clamp(14px,4.15vw,25px)}
+ #subDate{margin-top:5px;font-size:clamp(9px,2.5vw,13px)}
+ .lineControls{margin:0;padding:6px 0 10px}
+ .lineControls #snowChart{font-size:0;gap:0;min-height:30px}
+ .lineControls .legendLine{font-size:clamp(9px,2.35vw,13px);gap:2vw;letter-spacing:-.025em}
+ #graph #chart .dayNum{font:500 clamp(9px,2.5vw,12px) var(--mono)}
+ #graph #chart text{font-size:9px}
+ .board #graph{height:clamp(350px,48vh,460px);flex:none}
+ .sourceRow,#periodText{font-size:clamp(9px,2.45vw,12px);letter-spacing:-.045em}
+ #hours{gap:18px 4vw}
+ #hours .reading{font-size:7.7vw}
+ #hours dl div{font-size:clamp(10px,2.85vw,14px)}
+ .analysis .heading h2{font-size:clamp(14px,3.9vw,22px)}
+ .analysis .heading{gap:4px;padding:17px 0}
+ .dates{gap:3px}
+ #detail{font-size:10px}
+}
+#dateDetail,.analysis .heading h2{word-spacing:.11em;letter-spacing:-.043em}
+#clockFace{margin: auto}
+.dial{justify-content:flex-start}
+#stationPos{margin-bottom:0}
+#hourTabs{margin-top:1.55vh}
+#solarRow b{white-space:nowrap}
+#solarRow{letter-spacing:0}
+#solarRow small{font-size:.92em;color:var(--muted)}
+#hours .hourPick{width:100%;display:flex;align-items:center;justify-content:space-between}
+#hours .hourPick:hover{color:var(--accent)}
+#hours dl dd{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#hours dl dd svg{width:1.1em;height:1.1em}
+#hours .micro{display:inline-block;width:4.7vw;height:8px;background:var(--line);mask-image:repeating-linear-gradient(90deg,black 0 7.8%,transparent 7.8% 10%)}
+#hours .micro i{height:100%;display:block}
+#hours .condition,#hours .water{font-size:clamp(13px,1.14vw,22px)}
+#hours .weather{height:1.9em;width:1.9em}
+#hours article{display:grid;grid-template-rows:auto auto auto auto auto 1fr}
+#hours .condition{margin-bottom:4px}
+#hours .water{font:500 clamp(12px,.97vw,21px) var(--mono);letter-spacing:-.035em}
+@media(min-width:1000px){
+ #hours{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #clockFace{margin:1.25vh auto}
+ .dial{justify-content:space-between}
+ #stationPos{margin-bottom:auto}
+ .fp{margin-bottom:0}
+ #hourTabs{margin-top:auto}
+ #solarRow{margin-top:2.1vh}
+}
+@media(max-width:999px){#dateDetail{letter-spacing:-.05em;word-spacing:.05em}.board #graph{min-height:370px}}
+@media(max-width:740px){
+ #clockFace{margin:0}
+ #solarRow{justify-content:stretch;gap:2px}
+ #hourTabs{margin-top:0}
+ #hours .micro{display:none}
+ #hours .weather{width:21px;height:21px}
+ #hours time small{font-size:10px}
+ #hours .condition,#hours .water{font-size:clamp(11px,3vw,16px)}
+ .sourceRow #periodText{display:block}
+ #dateDetail{font-size:4vw}
+ .face{font-size:max(8px,4.85cqw)}
+ #dialSky{font-size:max(8px,4.7cqw)}
+}
+@media(max-width:375px){
+ #dateDetail{font-size:3.72vw}
+ #hours dl dd{gap:1px}
+ #hours dl dd svg{display:none}
+}
+body{--cloud:#c5adff}body.light{--cloud:#7359aa}
+
+.pair{display:grid;grid-template-columns:1fr 1.65fr;gap:3vw;padding:26px 0;border-bottom:1px solid var(--rule)}
+.pair h3{display:flex;align-items:center;gap:8px;font:450 16px var(--display)}
+.pair section{min-width:0}
+#sun svg{max-height:135px}
+#wind{display:flex;gap:0}
+#wind button{flex:1;min-width:0}
+#wind button[aria-pressed=true]{color:var(--accent)}
+@media(max-width:740px){.pair{grid-template-columns:1fr;gap:20px}.pair h3{font-size:13px}}
+@media(min-width:1000px) and (max-width:1320px){.layout[data-mode=region] #daylist button>span:first-child{font-size:0}.layout[data-mode=region] #daylist button>span:first-child b{font-size:12px}}
+
+#grip{display:none}
+@media(min-width:1000px){
+ .layout[data-mode=region]:not(.wide) #grip{display:block;position:absolute;top:44%;right:calc(var(--station,23%) + 1.225vw);transform:translateX(50%);width:18px;height:70px;appearance:none;background:transparent;cursor:col-resize;touch-action:none;padding:0;border:0}
+ #grip::-webkit-slider-thumb{appearance:none;width:2px;height:44px;background:var(--rule)}
+ #grip::-moz-range-thumb{width:2px;height:44px;background:var(--rule);border:0}
 }

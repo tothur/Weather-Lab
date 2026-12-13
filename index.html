@@ -7,141 +7,80 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Weather Lab">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#050609">
   <title>Weather Lab · Budapest</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="icon.svg">
   <link rel="manifest" href="manifest.webmanifest">
 </head>
-<body>
-<header><div class="wrap row">
-  <div class="brand"><img src="icon-180.png" width="32" alt="">Weather Lab</div>
-  <span id="run">Loading ECMWF forecast…</span>
-  <button id="theme" aria-label="Dark mode" title="Switch appearance"></button>
-</div></header>
-<main class="wrap">
-  <div class="intro row">
-    <h1><button id="choose" aria-label="Choose location" aria-haspopup="dialog" disabled><span id="locationName">Budapest</span><span data-icon="down"></span></button></h1><span id="date" aria-live="polite"></span>
-    <div class="navigation">
-      <button id="back" disabled aria-label="Previous forecast day" data-icon="left"></button>
-      <button id="play" disabled>Play</button>
-      <button id="forward" disabled aria-label="Next forecast day" data-icon="right"></button>
-    </div>
-  </div>
-  <div class="layout" data-area="0">
-    <div class="left">
-      <section id="summary" aria-label="Forecast summary">
-        <div class="panorama">
-          <svg class="skyline" aria-hidden="true" viewBox="0 0 540 140" preserveAspectRatio="xMaxYMax meet">
-            <defs>
-              <linearGradient id="river" x2="0" y2="1">
-                <stop stop-color="var(--far)"/><stop offset="1" stop-color="var(--mist)"/>
-              </linearGradient>
-              <pattern id="arches" width="5" height="10" patternUnits="userSpaceOnUse">
-                <path d="M1 9V4l1.5-2L4 4v5" fill="var(--window)"/>
-              </pattern>
-              <pattern id="quay" width="70" height="32" y="13" patternUnits="userSpaceOnUse">
-                <path fill="var(--mid)" d="M0 32V13h6V8h3V6h9v4h6v5h5V5l6-3 6 3v10h2V8h14v4h3V9h8v4h2v19"/>
-              </pattern>
-              <g id="spire">
-                <path fill="var(--stone)" d="M-4 0v-30h1v-5l2-5 1-13 1 13 2 5v5h1V0Z"/>
-                <path fill="var(--window)" d="M-1-26l1-3 1 3v5h-2Z"/>
-              </g>
-              <g id="wing">
-                <path d="M0 0v-20l9-7h14l4-6 4 6h25l5-6 6 6h9l5 8v19Z"/>
-                <path fill="var(--facade)" d="M0 0v-21h80V0Z"/>
-                <path fill="url(#arches)" d="M0 0v-20h80V0Z"/>
-                <use href="#spire" x="22"/><use href="#spire" x="33"/>
-                <use href="#spire" x="57"/><use href="#spire" x="69"/>
-                <path d="M40 0v-24l5-7 5 7V0Z"/>
-                <path fill="url(#arches)" d="M40 0v-20h10V0Z"/>
-              </g>
-              <g id="parliament" fill="var(--stone)">
-                <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
-                <path d="M-17 0v-33l3-4v-9h28v9l3 4V0Z"/>
-                <path fill="var(--roof)" d="M-15-46Q-14-61-3-66l2-5 1-10 1 10 2 5Q14-61 15-46Z"/>
-                <path d="M-9-46Q-8-60 0-67Q8-60 9-46M0-46V-67" stroke="var(--facade)" fill="none"/>
-                <path fill="url(#arches)" d="M-12-30v-10h24v10Zm-3 30v-26h30V0Z"/>
-                <path d="M-8 0v-22l8-10 8 10V0Z" fill="var(--facade)"/>
-                <path d="M-4 0v-14l4-6 4 6V0Z" fill="var(--window)"/>
-                <use href="#spire" transform="translate(-16 0) scale(.8 1.13)"/>
-                <use href="#spire" transform="translate(16 0) scale(.8 1.13)"/>
-              </g>
-              <g id="pier">
-                <path fill-rule="evenodd" d="M-8 0v-4h3v-22h-1v-3h12v3H5v22h3v4ZM-2-7h4v-13q-2-4-4 0Z"/>
-              </g>
-            </defs>
-            <path fill="var(--far)" d="M0 88Q93 50 131 68T231 65Q263 51 310 65T400 70Q478 30 540 56v61H0Z"/>
-            <g fill="var(--mid)">
-              <path d="M0 99q86-39 170-18t140 0q42-21 100 0t130-14v50H0Z"/>
-              <path d="M0 80H540V109H0Z" fill="url(#quay)"/>
-            </g>
-            <path fill="url(#river)" d="M0 109h540v31H0z"/>
-            <use href="#parliament" x="404" y="110"/>
-            <use href="#parliament" transform="translate(404 115) scale(1 -.42)" opacity=".21"/>
-            <g fill="var(--stone)">
-              <path d="M0 108h540v4H0Z"/>
-              <use href="#pier" x="175" y="117"/><use href="#pier" x="276" y="117"/>
-              <path d="M75 110q55 0 100-20 50 34 101 0 27 17 61 19M60 110h279" fill="none" stroke="var(--stone)" stroke-width="2"/>
-              <path d="M185 96v13m10-8v8m10-5v5m40-5v5m10-8v8m10-13v13" stroke="var(--stone)"/>
-            </g>
-            <path stroke="var(--mist)" stroke-linecap="round" opacity=".8" d="M106 119h94m24 7h65m40-8h36m12 7h47m-30-10h24m-56 16h52m24-10h59m-73 7h50m16-13h34"/>
-          </svg>
-          <div class="metric" id="reading"></div>
-        </div>
-        <dl id="metrics"></dl>
-        <details id="snowInfo">
-          <summary><span data-icon="snow">Snowfall <b id="newSnow"></b></span><span>Depth <b id="snowDepth"></b></span><small>Est. ⓘ</small></summary>
-          <p>Snowfall totals cover the UTC day. Snow depth is the snowpack at 12 UTC. Both are rough estimates using densities of 100 kg/m³ for fresh snow and 300 kg/m³ for settled snow. Actual depths vary.</p>
-          <p id="snowWater"></p>
-        </details>
-        <p id="alpineNote" hidden>Regional forecast for the resort village. Conditions on the slopes can differ.</p>
-      </section>
-      <section class="trend">
-        <div class="row"><h2>Forecast</h2><span id="period"></span><button id="snowChart" aria-pressed="false" aria-label="Show snow chart" data-icon="snow">Snow</button></div>
-        <div class="key"><span id="lineKey">Temperature (°C)</span><span id="barKey">Precipitation (mm / 6 h)</span></div>
-        <div id="graph" tabindex="0" role="slider" aria-label="Forecast day" aria-valuemin="1">
-          <svg id="chart" aria-hidden="true"></svg><div id="tooltip" hidden></div>
-        </div>
-      </section>
-      <div class="pair">
-        <section><div class="row"><h3 id="solarNow">Daylight</h3><span id="suntext"></span></div><div id="sun" role="img"></div></section>
-        <section><div class="row"><h3 data-icon="wind">Wind</h3><span id="windtext"></span></div><div id="wind" aria-label="Daily wind at 12 UTC"></div></section>
-      </div>
-    </div>
-    <div id="grip" title="Drag to resize map · Double-click to reset" aria-hidden="true"></div>
-    <section class="atlas" aria-label="Forecast maps">
-      <div class="row controls">
-        <div id="tabs" role="group" aria-label="Map layer">
-          <button data-icon="temp">Temperature</button><button data-icon="drop">Precipitation</button><button data-icon="wind">Wind</button><button data-icon="cloud">Cloud</button>
-          <button data-icon="snow">Snowfall</button><button data-icon="depth">Snow depth</button>
-        </div>
-        <div class="row map-actions"><label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option><option selected>Local view</option><option disabled>Custom view</option></select><span data-icon="down"></span></label><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
-      </div>
-      <div class="viewport">
-        <canvas id="map" role="img" aria-label="Forecast map" aria-describedby="mapHint" tabindex="0"></canvas>
-        <div class="map-tools">
-          <button id="centerMap" data-icon="target" aria-label="Center on selected location" title="Center on selected location (Home)"></button>
-          <div>
-            <button id="zoomIn" data-icon="plus" aria-label="Zoom in" title="Zoom in (+)"></button>
-            <button id="zoomOut" data-icon="minus" aria-label="Zoom out" title="Zoom out (−)"></button>
-          </div>
-        </div>
-      </div>
-      <div class="legend">
-        <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
-        <div id="bar"></div><div id="ticks"></div>
-        <p id="snowLegend" hidden></p>
-        <p id="mapHint" class="mapHint">Drag to pan. Tap a city or a point in Central Europe to select it.</p>
-      </div>
-    </section>
-  </div>
-  <p class="notice" data-icon="info">For personal, experimental use only. This is not an official forecast. Never rely on it for your safety.</p>
-  <section class="short">
-    <div class="row"><h2>Six-hour forecast</h2>
-      <div class="dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div>
-    </div>
-    <aside id="environment" aria-label="Environmental forecasts">
+</head>
+<body class="orbit">
+<header>
+<div class="brand"><canvas id="orbitMark" width="216" height="144" aria-hidden="true"></canvas><span>Weather<em>Lab</em></span></div>
+<nav aria-label="View"><button id="orb" aria-pressed="true"><sup>01</sup>Globe</button><button id="region" aria-pressed="false"><sup>02</sup>Region</button><button id="report" aria-pressed="false"><sup>03</sup>Forecast</button></nav>
+<div class="meta"><span>ECMWF AIFS Single 2.0</span><strong id="run">Loading forecast…</strong></div>
+<div class="actions"><button id="info" aria-label="About this forecast" title="About this forecast" data-icon="info"></button><button id="theme" aria-label="Light mode" title="Switch appearance"></button></div>
+</header>
+<main>
+<div class="layout" data-mode="orb">
+<section class="timeplot" aria-label="Forecast navigator">
+<div class="month"><h2></h2><span></span></div>
+<div class="axis"><span>Date</span><span id="domain"></span><span>Low / High °C</span></div>
+<div id="spine"><div id="daylist"></div><canvas id="trace" role="img" aria-label="Temperature curve, each row covers one UTC day"></canvas></div>
+<div class="transport"><button id="back" aria-label="Previous forecast day" data-icon="left"></button><button id="play" aria-label="Play forecast" disabled></button><button id="forward" data-icon="right" aria-label="Next forecast day"></button></div>
+</section>
+<section class="atlas" aria-label="Forecast maps">
+<div class="space">
+<canvas id="earth" tabindex="0" role="img" aria-label="Drag to rotate the globe, select a location or use the arrow keys"></canvas><canvas id="current" aria-hidden="true"></canvas><canvas id="geo" aria-hidden="true"></canvas>
+</div>
+<div class="maphead"><div class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option><option selected>Local view</option><option disabled>Custom view</option></select><span data-icon="down"></span></div>
+<div id="probe"></div><button id="freeze" title="Freezing contour · 2 m temperature" aria-pressed="true">0 °C</button><button id="streams" aria-pressed="true" data-icon="wind" title="12 UTC · 10 m wind streamlines">Flow</button><button id="names" aria-pressed="true">Cities</button></div>
+<div class="viewport">
+<canvas id="map" role="img" aria-label="Forecast map" aria-describedby="mapHint" tabindex="0"></canvas>
+<canvas id="mapCursor" aria-hidden="true"></canvas>
+<div class="map-tools"><button id="expand" data-icon="expand" aria-label="Expand map" aria-pressed="false" title="Expand map"></button><button data-icon="target" id="centerMap" aria-label="Recenter map" title="Recenter map"></button><div><button id="zoomIn" data-icon="plus" aria-label="Zoom in"></button><button data-icon="minus" id="zoomOut" aria-label="Zoom out"></button></div></div>
+</div>
+<div class="atlasFoot">
+<div class="legend"><div class="caption"><b id="scale"></b><span id="valid"></span></div><div class="key"><div id="bar"></div><div id="ticks"></div></div></div>
+<div class="globeTools"><button id="flow" aria-pressed="true" aria-label="Toggle 10 metre wind flow" title="10 m wind flow · 12 UTC" data-icon="wind"></button><button id="focus" aria-label="Center globe" title="Center globe on selected station" data-icon="target"></button><button id="closer" aria-label="Zoom to regional map" title="Zoom to regional map" data-icon="plus"></button></div>
+</div>
+<p id="snowLegend" hidden></p><p id="mapHint" class="sr"></p>
+</section>
+<input type="range" id="grip" min="66" max="79" value="77" aria-label="Regional map width" title="Drag to resize · Double-click to reset">
+<section id="summary" aria-label="Location forecast">
+<div class="where"><h1><button id="choose" aria-label="Choose location" aria-haspopup="dialog" disabled><span id="locationName">Budapest</span><span data-icon="down"></span></button></h1>
+<div id="coords"></div></div>
+<div id="signal"><div id="reading"></div><div id="condition"></div><div id="date" aria-live="polite"></div></div>
+<div class="fields">
+<div id="tabs" role="group" aria-label="Select map variable"><button>Temperature</button><button>Precipitation</button><button>Wind</button><button>Cloud</button><button>Snowfall</button><button>Depth</button></div>
+<div id="extra"></div><button id="more">Six-hour readings <span data-icon="arrow"></span></button>
+</div>
+</section>
+</div>
+<div class="analysis">
+<div class="board">
+<section class="dial">
+ <div class="fp"><button id="change" aria-label="Change forecast location"></button><span data-icon="down"></span></div>
+ <div id="stationPos"></div>
+ <div id="clockFace" role="group" aria-label="UTC day and selected forecast sample">
+  <canvas id="clock" aria-hidden="true"></canvas>
+  <div class="face"><span id="dialTime"></span><strong id="dialNum"></strong><span id="dialSky"></span><b id="localTime"></b></div>
+ </div>
+ <div id="hourTabs" aria-label="UTC sample ending at"><button>06</button><button>12</button><button>18</button><button>24</button></div>
+ <div id="solarRow"></div>
+</section>
+<section class="trend">
+ <div class="forecastHead"><div><h2 id="dateDetail"></h2><span id="subDate"></span></div><div class="row nav"></div></div>
+ <div class="lineControls"><div class="legendLine"><span id="lineKey">Temperature (°C)</span><span id="barKey">Precipitation (mm / 6 h)</span></div><button id="snowChart" aria-pressed="false" aria-label="Show snow chart" data-icon="snow">Snow</button></div>
+ <div id="graph" tabindex="0" role="slider" aria-label="Six-hour forecast sample" aria-valuemin="1"><svg id="chart" aria-hidden="true"></svg><div id="tooltip" hidden></div></div>
+ <div class="sourceRow"><span id="periodText"></span><span id="sampleCount"> &nbsp; / &nbsp; 6 h &nbsp; / &nbsp; UTC</span></div>
+</section>
+</div>
+<section class="short">
+<div class="heading row"><h2>Six-hour readings</h2><div class="row dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div></div>
+<div id="hours"></div>
+<p><b id="placeTime"></b> Local times relative to the selected UTC date. Precipitation, snowfall and solar energy cover the preceding six hours. Snow depths are estimates.</p>
+<aside id="environment" aria-label="Environmental forecasts">
       <div>
         <strong id="envTitle">UV, visibility &amp; air quality</strong>
         <p id="envParticles"></p>
@@ -149,21 +88,21 @@
       </div>
       <button id="envToggle">Enable</button>
     </aside>
-    <div id="hours"></div>
-    <p><span id="placeTime"></span> Local times relative to the selected UTC date. Precipitation, snowfall and solar energy cover the preceding six hours. Snow depths are estimates at the times shown.</p>
-  </section>
-  <section class="ledger">
-    <div class="row"><h2>Daily forecast</h2><button id="download" data-icon="download">Download CSV</button></div>
-    <div class="scroll" tabindex="0" role="region" aria-label="Daily forecasts">
-      <table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th><th>Snowfall</th><th>Snow depth</th></tr></thead><tbody id="days"></tbody></table>
-    </div>
-    <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Precipitation and snowfall cover 00–00 UTC. Snowfall and snow depth are estimated in cm. Depth and other readings are at 12 UTC. A dash means unavailable.</p>
-  </section>
-  <footer>
-    <div>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference<br><span id="gridInfo"></span> · Natural Earth boundaries · Cities from <a href="https://www.geonames.org/">GeoNames</a></div>
-    <div>One deterministic run. Uncertainty increases with lead time.<br><a href="https://creativecommons.org/licenses/by/4.0/">ECMWF data CC BY 4.0</a> · <a href="https://github.com/tothur/Weather-Lab">Source</a></div>
-  </footer>
-</main>
+</section>
+<div class="pair"><section><div class="row"><h3 id="solarNow">Daylight</h3><span id="suntext"></span></div><div id="sun" role="img"></div></section>
+        <section><div class="row"><h3 data-icon="wind">Wind</h3><span id="windtext"></span></div><div id="wind" aria-label="Daily wind at 12 UTC"></div></section></div>
+<section class="ledger">
+<div class="heading row"><h2>Daily ranges</h2><button id="download" data-icon="download">Download CSV</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Daily forecasts">
+<table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th><th>Snowfall</th><th>Snow depth</th></tr></thead><tbody id="days"></tbody></table>
+</div><p>Choose a day to move the map and timeline. Highs and lows use four six-hourly samples. Precipitation and snowfall cover 00–00 UTC. Other meteorological readings are at 12 UTC. Snow values are estimates. Dashes indicate missing data.</p>
+</section><details id="snowInfo">
+<summary><span data-icon="snow">Snowfall <b id="newSnow"></b></span><span>Depth <b id="snowDepth"></b></span><small>Est.</small><span data-icon="down"></span></summary>
+<div class="snowNotes"><p id="snowWater"></p>Snowfall covers the UTC day. Snowpack depth is sampled at noon UTC. The estimates use 100 kg/m³ for fresh snow and 300 kg/m³ for settled snow. Actual densities vary.</div>
+</details>
+<p id="alpineNote" hidden>Village forecast without elevation correction. Conditions on the slopes may differ.</p>
+</div></main>
+<footer><div><strong>Weather Lab</strong><br>Experimental forecast. Unsuitable for safety decisions.<br>One deterministic run. Uncertainty increases with lead time.</div><div>ECMWF AIFS Single 2.0 · Local Apple Metal inference<br><span id="gridInfo"></span><br><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF Open Data</a> and <a href="https://www.geonames.org/">GeoNames</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Natural Earth boundaries</div></footer>
 <dialog id="picker" aria-labelledby="pickTitle">
   <div class="row"><h2 id="pickTitle">Choose location</h2><button id="closePicker" aria-label="Close">×</button></div>
   <input id="search" type="search" placeholder="City, ski resort or coordinates" aria-label="City, ski resort or coordinates" autocomplete="off" autofocus>
@@ -180,8 +119,20 @@
   <p id="message" role="status"></p>
   <div id="results"></div>
 </dialog>
+<dialog id="about"><div class="row"><h2>Weather Lab</h2><button id="closeAbout" aria-label="Close">×</button></div>
+<h3>Orbital 03</h3><p>Experimental ECMWF AIFS Single 2.0 forecast initialized <span id="cycle"></span>. It is unsuitable for safety decisions. Uncertainty grows with lead time.</p>
+<h3>Reading the forecast</h3>
+<p>Drag the planet to rotate it. On Region, move the pointer over the map to read the interpolated field. City readings come directly from model nodes. Regional and globe temperature scales have different labeled ranges. Pick a point, or search for a place using the location name. Region opens the zoomable map. Forecast gives the full six-hour series, daylight, snow details and export.</p>
+<p>Select a date or drag along the time axis to move through the run. The navigation line traces six-hourly temperature. In Forecast the dial shows the local daylight interval in UTC, with midnight at the top. Choose one of the four sample times to inspect the point forecast. Instantaneous maps stay at noon UTC. The final time of each day is labeled 24 UTC and corresponds to 00 UTC the next day. Violet intensity on the cloud strip increases from 0% to 100%. The layer selectors chart the full run of noon values or daily totals on independent scales. The dot marks the selected day.</p>
+<p>White streamlines follow 10 m wind at 12 UTC on the selected day. Motion indicates direction, with speed compressed for visibility. These are instantaneous flow lines, not trajectories. The globe uses orthographic projection and latitude marks at the limb. Regional maps include the nearest model node for each city.</p><p>Temperature, wind, cloud and depth use 12 UTC. Precipitation and snowfall cover the UTC day. Snow values in cm are density-based estimates. Daily totals add the four intervals ending at 06, 12, 18 and 00 UTC the next day. Precipitation includes snow as water equivalent. Wind labels indicate where the wind comes from. Arrows point downwind.</p>
+<p id="node"></p>
+<p>City labels use nearest model nodes. The globe uses 0.5° interpolated temperature and wind components. Regional wind traces use the same components. The cyan 0 °C line follows the interpolated 2 m air temperature. Wind arrows on the forecast chart point downwind at 12 UTC. Sunrise and sunset are in local time. The scale bar applies along the central parallel. Other globe fields use the 1° export. Regional resolution varies with coverage. Grey on the depth map indicates missing data. A fixed scale per layer keeps days comparable. The outer colors include values beyond the scale.</p>
+<p>Use the map controls to recenter, resize or expand. Drag to pan, pinch to zoom. With the map focused, use the arrow keys, +, − and Home.</p>
+<p>Optional UV, visibility and air quality feeds require an internet connection and are off by default.</p></dialog>
 <script src="locations.js"></script>
 <script src="map.js"></script>
 <script src="environment.js"></script>
+<script src="globe.js"></script>
+<script src="forecast.js"></script>
 <script src="app.js"></script>
 </body></html>
