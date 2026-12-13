@@ -1,7 +1,7 @@
 const name='weather-lab-1'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- await c.addAll(['./','style.css','app.js','icon.svg','manifest.webmanifest','lines.json','forecast.gz'])
+ await c.addAll(['./','style.css','app.js','icon.svg','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','lines.json','forecast.gz'])
  await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil(clients.claim())
