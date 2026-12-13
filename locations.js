@@ -26,7 +26,7 @@ function formatCoords(x,y){
 }
 
 // Interpolate the dot product of the local zenith and Earth-fixed solar direction.
-function solarDay(day,x,y,clock,offset){
+function solarDay(day,x,y,clock,offset,minute=720){
  const zenith=[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]
  const dot=v=>v[0]*zenith[0]+v[1]*zenith[1]+v[2]*zenith[2]
  function altitude(minute){
@@ -37,6 +37,9 @@ function solarDay(day,x,y,clock,offset){
  }
  let noon=720-4*x
  noon-=1440*Math.floor((noon+offset)/1440)
+ // Allow for the noon search and a full 12 hours on either side.
+ const center=(day+1)*1440+noon
+ if(center-745<10||center+745>=(F.directions.length-1)*10)return null
  let peak=-91
  for(let m=round(noon)-25,end=m+50;m<=end;m++){
   const h=altitude(m)
@@ -55,7 +58,8 @@ function solarDay(day,x,y,clock,offset){
  const rise=edge(-1),set=edge(1)+1
  const minutes=peak<=-.833?0:Math.min(1440,set-rise)
  const arc=Array.from({length:81},(_,j)=>altitude(rise+(set-rise)*j/80))
- const position=(720-rise)/(set-rise)
+ const fraction=(minute-rise)/(set-rise)
+ const position=minutes===1440?(fraction+1)%1:fraction
  return [minutes&&minutes<1440?clock(rise):'—',clock(noon),minutes&&minutes<1440?clock(set):'—',minutes,arc,position,light]
 }
 function forecastAt(city){
@@ -109,6 +113,7 @@ function selectPlace(city,keepMap=false){
   viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
  }
  buildDays()
+ updateSolarClock()
  pick(i)
  if($('picker').open)$('picker').close()
 }

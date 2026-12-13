@@ -51,7 +51,7 @@ async function init(){
  $('scope').onchange=()=>{layout.dataset.area=$('scope').selectedIndex;draw()}
  new ResizeObserver(draw).observe($('map'))
  new ResizeObserver(plot).observe($('graph'))
- new ResizeObserver(()=>sunPlot(D[i].sun)).observe($('sun'))
+ new ResizeObserver(updateSolarClock).observe($('sun'))
  $('play').disabled=false
  stop()
  $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
@@ -87,7 +87,7 @@ function pick(k){if(!D)return;stop();show(k)}
 function show(k){
  hideReading()
  i=k%14
- const d=D[i],p=d.points[1],sun=d.sun
+ const d=D[i],p=d.points[1]
  $('date').textContent=local({date:d.localDate},{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
  $('summary').style.setProperty('--clouds',p[5]/100)
  $('reading').innerHTML=`<strong>${p[1].toFixed(1)}<sup>°C</sup></strong><small>${icon(p)}${sky(p)}</small>`
@@ -107,24 +107,61 @@ function show(k){
   el.classList.toggle('selected',j===i)
   el.querySelector('button').setAttribute('aria-pressed',j===i)
  })
- sunPlot(sun);windPlot(p)
+ windPlot(p)
  plot();draw()
 }
 function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
-function sunPlot(sun){
- $('suntext').textContent=duration(D[i])
+// The daylight panel follows the location's civil day, independent of forecast playback.
+let solarTimer
+function updateSolarClock(){
+ clearTimeout(solarTimer)
+ if(!place||document.hidden)return
+ const now=Date.now(),[,x,y,timeZone]=place
+ solarTimer=setTimeout(updateSolarClock,60000-now%60000+20)
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'2-digit',
+  day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
+ const parts=Object.fromEntries(fmt.formatToParts(now).map(p=>[p.type,p.value]))
+ // Origin is 00 UTC on the local calendar date, not local midnight.
+ const origin=Date.UTC(+parts.year,parts.month-1,+parts.day)
+ const day=(origin-Date.parse(F.days[0].date+'T00:00Z'))/86400000
+ const elapsed=(now-origin)/60000
+ const offset=parts.hour*60+Number(parts.minute)-Math.floor(elapsed)
+ const label='Now '+parts.hour+':'+parts.minute
+ $('solarNow').textContent=label
+ $('suntext').textContent=new Date(now).toLocaleDateString('en-GB',{timeZone,day:'numeric',month:'short'})
+ const clock=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
+ const sun=solarDay(day,x,y,m=>clock.format(origin+m*60000),offset,elapsed)
+ if(!sun){
+  $('sun').textContent='Daylight data unavailable for today.'
+  $('sun').title=''
+  $('sun').removeAttribute('aria-label')
+  return
+ }
+ const daylight=sun[3]>0&&(sun[3]===1440||(sun[5]>=0&&sun[5]<1))
+ $('solarNow').innerHTML=glyph(daylight?'sun':'moon')+label
+ $('solarNow').classList.toggle('afterDark',!daylight)
+ $('suntext').textContent+=' · '+Math.floor(sun[3]/60)+'h '+sun[3]%60+'m'
+ sunPlot(sun,daylight)
+}
+document.addEventListener('visibilitychange',updateSolarClock)
+window.addEventListener('pageshow',updateSolarClock)
+function sunPlot(sun,daylight){
  const w=$('sun').clientWidth
  const xy=j=>[26+(w-52)*j/80,60-49*Math.max(0,sun[4][j])/Math.max(1,...sun[4])]
  const points=sun[4].map((_,j)=>xy(j)).join(' ')
- const [x,y]=xy(round(Math.max(0,Math.min(1,sun[5]))*80))
+ const pos=Math.max(0,Math.min(1,sun[5]))*80
+ const j=Math.min(79,Math.floor(pos))
+ const x=26+(w-52)*pos/80
+ const y=xy(j)[1]+(pos-j)*(xy(j+1)[1]-xy(j)[1])
  $('sun').innerHTML=make(`<defs><linearGradient id="sunlight" x2="0" y2="100%"><stop stop-color="#ffbf3e" stop-opacity=".32"/><stop offset="1" stop-color="#ffbf3e" stop-opacity=".02"/></linearGradient></defs>
  <path stroke="var(--line)" d="M0 60H${w}"/>
  <polygon fill="url(#sunlight)" points="${points}"/>
  <path stroke="var(--track)" stroke-dasharray="3 3" d="M${w/2} 11V60"/>
  <polyline fill="none" stroke="var(--sun)" stroke-width="1.8" points="${points}"/>
- <g opacity="${sun[3]&&sun[5]>=0&&sun[5]<=1?1:0}"><circle fill="var(--sun)" opacity=".18" cx="${x}" cy="${y}" r="11"/><circle fill="var(--sun)" cx="${x}" cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/></g>
+ <g opacity="${daylight?1:0}"><circle fill="var(--sun)" opacity=".18" cx="${x}" cy="${y}" r="11"/><circle fill="var(--sun)" cx="${x}" cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/></g>
  ${sun.slice(0,3).map((v,j)=>`<text x="${26+(w-52)*j/2}" y="80" text-anchor="middle">${v}</text>`).join('')}`,'0 0 '+w+' 84')
- $('sun').title='Sunrise '+sun[0]+' · Solar noon '+sun[1]+' · Sunset '+sun[2]
+ $('sun').title=sun[3]===0?'Polar night':sun[3]===1440?'Midnight sun':
+  'Sunrise '+sun[0]+' · Solar noon '+sun[1]+' · Sunset '+sun[2]
  $('sun').setAttribute('aria-label',$('sun').title)
 }
 function windPlot(p){
