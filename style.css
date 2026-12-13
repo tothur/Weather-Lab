@@ -6,3 +6,86 @@ header{border-bottom:1px solid var(--line)}main,header>div{max-width:1530px;marg
 @media(max-width:850px){.layout{display:flex;flex-direction:column}.pair{grid-template-columns:1fr 1fr}.canvas{min-height:0;flex:auto;aspect-ratio:1.12}.intro{flex-wrap:wrap;gap:6px}.intro span{order:3;width:100%;font-size:15px}.metric{width:100%}#run{font-size:11px;text-align:right}strong{font-size:17px;gap:6px;white-space:nowrap}#theme{padding:5px}.row{gap:6px}#summary{padding-block:16px}.key,#period{font-size:11px}h2{font-size:19px}.notice{font-size:12px}.pair section{padding:12px}}
 @media(max-width:570px){.pair{grid-template-columns:1fr}#summary>div:not(.metric){width:46%}#tabs{width:100%;justify-content:space-between}#tabs button{padding:7px 5px;font-size:12px}#graph svg text{font-size:20px}.caption{font-size:11px}header img{width:23px}#run{max-width:130px}.controls select{width:100%}.atlas{padding:12px}.ledger .row{flex-wrap:wrap}}
 @media(min-width:851px) and (max-width:1100px){.pair{grid-template-columns:1fr 1fr}.pair .row{flex-wrap:wrap}#wind button{font-size:10px;padding:0}#wind i{font-size:12px}.pair section{padding:9px}.pair .row span{font-size:11px}}
+
+/* Flexible forecast and atlas columns */
+.layout{grid-template-columns:minmax(0,1fr) 20px var(--share,53%);gap:0;align-items:start}
+.left{container-type:inline-size;grid-template-rows:auto auto auto}
+#grip{align-self:stretch;display:grid;place-items:center;cursor:col-resize;touch-action:none}
+#grip:before{content:"";width:5px;height:60px;border-radius:4px;background:var(--line)}
+#grip:hover:before,.dragging #grip:before{background:var(--blue)}
+.dragging{cursor:col-resize;user-select:none}
+.viewport{overflow:auto;border-radius:10px;overscroll-behavior:contain}
+.canvas{min-height:0;width:var(--zoom,100%);aspect-ratio:1.24}
+[data-area="1"] .canvas{aspect-ratio:1.34}
+[data-area="2"] .canvas{aspect-ratio:2}
+.sizing{font-size:13px;color:var(--grey);gap:8px}
+.sizing input{min-width:50px;flex:1;accent-color:var(--blue);cursor:pointer}
+.sizing button{padding:5px 8px}
+#expand{border:1px solid var(--line);color:var(--ink)}
+.layout.wide{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.wide .atlas{order:-1}
+.wide #grip{display:none}
+.wide .viewport{max-height:76vh}
+@container(max-width:645px){
+ #summary{flex-wrap:wrap;padding:16px}
+ .metric{width:100%;border:0}
+ .pair{grid-template-columns:1fr}
+ .pair section{padding:13px}
+ .pair svg{max-height:86px}
+ #wind button{font-size:12px}
+ #wind i{font-size:18px}
+}
+@container(max-width:485px){
+ #summary>div:not(.metric){width:46%}
+ #graph svg text{font-size:20px}
+ .key,#period{font-size:11px}
+ h2{font-size:19px}
+}
+@media(min-width:851px){
+ .atlas{position:sticky;top:8px}
+ .wide .atlas{position:static}
+ .wide .left{grid-template-columns:1.5fr 1fr}
+ .wide #summary{grid-column:1/-1}
+ .wide .pair{grid-template-columns:1fr}
+ .wide .pair svg{max-height:110px}
+}
+@media(max-width:850px){
+ .layout{align-items:stretch;gap:14px}
+ #grip{display:none}
+ .viewport{max-height:65vh}
+ .wide .atlas{margin-inline:-2.5vw;padding-inline:5px}
+ .wide .viewport{max-height:78vh}
+ .viewport{touch-action:pan-x pan-y pinch-zoom}
+
+}
+/* Four local forecast intervals */
+.short{margin-bottom:16px}
+.dates{display:flex;align-items:center;gap:8px;font-size:14px}
+.dates button{line-height:1;font-size:22px;border:1px solid var(--line)}
+.dates button:disabled{opacity:.35;cursor:default}
+#hours{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:12px}
+#hours article{padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,var(--focus),var(--panel) 48%)}
+#hours article:nth-child(2){background:linear-gradient(160deg,#ffb04623,var(--panel) 48%)}
+#hours article:nth-child(3){background:linear-gradient(160deg,#de806728,var(--panel) 48%)}
+#hours article:nth-child(4){background:linear-gradient(160deg,#7666dc21,var(--panel) 48%)}
+#hours time{font-weight:600;font-size:16px}
+#hours small,.condition,dt{color:var(--grey);font-size:13px}
+#hours svg{width:36px}
+.reading{font-weight:600;font-size:32px;letter-spacing:-1px;line-height:1.2;margin:8px 0 3px}
+.water{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:14px;font-weight:600;margin:12px 0}
+#hours .water svg{width:11px}
+dl{margin:0;border-top:1px solid var(--line);padding-top:6px}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-top:5px}
+dd{margin:0;font-size:14px;font-weight:500;text-align:right}
+@media(max-width:1010px){#hours{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){
+ .short>.row{align-items:flex-start;flex-direction:column}
+ #hours{gap:7px}
+ #hours article{padding:10px}
+ #hours time{font-size:14px}
+ #hours svg{width:24px}
+ #hours small,dt,dd{font-size:11px}
+ .reading{font-size:25px}
+ .sizing{font-size:12px;gap:3px}
+ .sizing button{padding:5px}
+}

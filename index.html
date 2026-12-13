@@ -8,13 +8,18 @@
 <div class="key">━　Temperature (°C)　 <b>▮</b>　Precipitation (mm / 6 h)</div>
 <div id="graph"><svg viewBox="0 0 720 278" id="chart"></svg><div id="tooltip" hidden></div></div></section>
 <div class="pair"><section><div class="row"><h3>Sun</h3><span id="suntext"></span></div><div id="sun"></div></section><section><div class="row"><h3>Wind</h3><span id="windtext"></span></div><div id="wind"></div></section></div></div>
+<div id="grip" title="Drag to resize map · Double-click to reset" aria-hidden="true"></div>
 <section class="atlas"><div class="row controls"><div id="tabs"><button>Temperature</button><button>Precipitation</button><button>Wind</button><button>Cloud</button></div><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select></div>
-<div class="canvas"><canvas id="map" aria-label="Forecast map"></canvas></div>
+<div class="viewport"><div class="canvas"><canvas id="map" aria-label="Forecast map"></canvas></div></div>
+<div class="row sizing"><label for="size">Map size</label><input id="size" type="range" min="0" max="100" step="1" value="0"><button id="reset">Reset</button><button id="expand" aria-pressed="false">⤢ Expand</button></div>
 <div class="row caption"><span id="scale"></span><span id="valid"></span></div><div id="bar"></div><div id="ticks"></div></section></div>
 <p class="notice">ⓘ　For personal, experimental use only. This is not an official forecast. Never rely on it for your safety.</p>
+<section class="short">
+<div class="row"><h2>Six-hour forecast</h2><div class="dates"><button id="prev" aria-label="Previous day">‹</button><b id="detail"></b><button id="next" aria-label="Next day">›</button></div></div>
+<div id="hours"></div>
+<p>Budapest local time · Precipitation and solar energy cover the preceding six hours.</p></section>
 <section class="ledger"><div class="row"><h2>Daily forecast</h2><button id="download">Download CSV ↓</button></div>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th></tr></thead><tbody id="days"></tbody></table></div>
 <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Precipitation is the daily water equivalent from 00 to 00 UTC. Other weather readings are at 12 UTC.</p></section>
-<section><div class="row"><h2 id="detail"></h2><span>Budapest local time</span></div><div class="scroll"><table><thead><tr><th>Time</th><th>Temp.</th><th>Precip. / 6 h</th><th>Wind</th><th>Cloud</th><th>Humidity</th><th>Dew point</th><th>Pressure</th><th>Solar energy / 6 h</th></tr></thead><tbody id="hours"></tbody></table></div></section>
 <footer>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference · Budapest grid 47.635° N, 19.200° E · Solar position calculated for Budapest · Natural Earth boundaries<br>One deterministic run. Uncertainty increases with lead time. <a href="https://creativecommons.org/licenses/by/4.0/">ECMWF data CC BY 4.0</a> · <a href="https://github.com/tothur/Weather-Lab">Source</a></footer>
 </main><script src="app.js"></script></html>
