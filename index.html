@@ -1,25 +1,78 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weather Lab · Budapest</title>
-<link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest">
-<header><div class="row"><strong><img src="icon.svg" width="32" alt=""> Weather Lab</strong><span id="run">Loading ECMWF forecast…</span><button id="theme" aria-label="Toggle light and dark modes">☀　☾</button></div></header>
-<main><div class="intro"><h1>Budapest</h1><span id="date"></span><button id="play">▶　Play</button></div>
-<div class="layout"><div class="left">
-<section id="summary"></section>
-<section class="trend"><div class="row"><h2>14-day forecast</h2><span id="period"></span></div>
-<div class="key">━　Temperature (°C)　 <b>▮</b>　Precipitation (mm / 6 h)</div>
-<div id="graph"><svg viewBox="0 0 720 278" id="chart"></svg><div id="tooltip" hidden></div></div></section>
-<div class="pair"><section><div class="row"><h3>Sun</h3><span id="suntext"></span></div><div id="sun"></div></section><section><div class="row"><h3>Wind</h3><span id="windtext"></span></div><div id="wind"></div></section></div></div>
-<div id="grip" title="Drag to resize map · Double-click to reset" aria-hidden="true"></div>
-<section class="atlas"><div class="row controls"><div id="tabs"><button>Temperature</button><button>Precipitation</button><button>Wind</button><button>Cloud</button></div><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select></div>
-<div class="viewport"><div class="canvas"><canvas id="map" aria-label="Forecast map"></canvas></div></div>
-<div class="row sizing"><label for="size">Map size</label><input id="size" type="range" min="0" max="100" step="1" value="0"><button id="reset">Reset</button><button id="expand" aria-pressed="false">⤢ Expand</button></div>
-<div class="row caption"><span id="scale"></span><span id="valid"></span></div><div id="bar"></div><div id="ticks"></div></section></div>
-<p class="notice">ⓘ　For personal, experimental use only. This is not an official forecast. Never rely on it for your safety.</p>
-<section class="short">
-<div class="row"><h2>Six-hour forecast</h2><div class="dates"><button id="prev" aria-label="Previous day">‹</button><b id="detail"></b><button id="next" aria-label="Next day">›</button></div></div>
-<div id="hours"></div>
-<p>Budapest local time · Precipitation and solar energy cover the preceding six hours.</p></section>
-<section class="ledger"><div class="row"><h2>Daily forecast</h2><button id="download">Download CSV ↓</button></div>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th></tr></thead><tbody id="days"></tbody></table></div>
-<p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Precipitation is the daily water equivalent from 00 to 00 UTC. Other weather readings are at 12 UTC.</p></section>
-<footer>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference · Budapest grid 47.635° N, 19.200° E · Solar position calculated for Budapest · Natural Earth boundaries<br>One deterministic run. Uncertainty increases with lead time. <a href="https://creativecommons.org/licenses/by/4.0/">ECMWF data CC BY 4.0</a> · <a href="https://github.com/tothur/Weather-Lab">Source</a></footer>
-</main><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Lab · Budapest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><img src="icon.svg" width="32" alt="">Weather Lab</div>
+  <span id="run">Loading ECMWF forecast…</span>
+  <button id="theme" aria-label="Dark mode" title="Switch appearance"></button>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <h1>Budapest</h1><span id="date" aria-live="polite"></span>
+    <div class="navigation">
+      <button id="back" disabled aria-label="Previous forecast day" data-icon="left"></button>
+      <button id="play" disabled>Play</button>
+      <button id="forward" disabled aria-label="Next forecast day" data-icon="right"></button>
+    </div>
+  </div>
+  <div class="layout" data-area="0">
+    <div class="left">
+      <section id="summary" aria-label="Forecast summary"></section>
+      <section class="trend">
+        <div class="row"><h2>14-day forecast</h2><span id="period"></span></div>
+        <div class="key"><span>Temperature (°C)</span><span>Precipitation (mm / 6 h)</span></div>
+        <div id="graph" tabindex="0" role="slider" aria-label="Forecast day" aria-valuemin="1" aria-valuemax="14">
+          <svg id="chart" aria-hidden="true"></svg><div id="tooltip" hidden></div>
+        </div>
+      </section>
+      <div class="pair">
+        <section><div class="row"><h3 data-icon="sun">Sun</h3><span id="suntext"></span></div><div id="sun" role="img"></div></section>
+        <section><div class="row"><h3 data-icon="wind">Wind</h3><span id="windtext"></span></div><div id="wind" aria-label="Daily wind at 12 UTC"></div></section>
+      </div>
+    </div>
+    <div id="grip" title="Drag to resize map · Double-click to reset" aria-hidden="true"></div>
+    <section class="atlas" aria-label="Forecast maps">
+      <div class="row controls">
+        <div id="tabs" role="group" aria-label="Map layer">
+          <button data-icon="temp">Temperature</button><button data-icon="drop">Precipitation</button><button data-icon="wind">Wind</button><button data-icon="cloud">Cloud</button>
+        </div>
+        <label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select><span data-icon="down"></span></label>
+      </div>
+      <div class="viewport"><div class="canvas"><canvas id="map" role="img" aria-label="Forecast map"></canvas></div></div>
+      <div class="legend">
+        <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
+        <div id="bar"></div><div id="ticks"></div>
+      </div>
+      <div class="row sizing"><label for="size">Map size</label><input id="size" type="range" min="0" max="100" step="1" value="0"><button id="reset" data-icon="reset">Reset</button><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
+    </section>
+  </div>
+  <p class="notice" data-icon="info">For personal, experimental use only. This is not an official forecast. Never rely on it for your safety.</p>
+  <section class="short">
+    <div class="row"><h2>Six-hour forecast</h2>
+      <div class="dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div>
+    </div>
+    <div id="hours"></div>
+    <p>Budapest local time. Precipitation and solar energy cover the preceding six hours.</p>
+  </section>
+  <section class="ledger">
+    <div class="row"><h2>Daily forecast</h2><button id="download" data-icon="download">Download CSV</button></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Daily forecasts">
+      <table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th></tr></thead><tbody id="days"></tbody></table>
+    </div>
+    <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Daily precipitation runs from 00 to 00 UTC. Other weather readings are at 12 UTC.</p>
+  </section>
+  <footer>
+    <div>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference<br>Budapest grid 47.635° N, 19.200° E · Solar position calculated for Budapest · Natural Earth boundaries</div>
+    <div>One deterministic run. Uncertainty increases with lead time.<br><a href="https://creativecommons.org/licenses/by/4.0/">ECMWF data CC BY 4.0</a> · <a href="https://github.com/tothur/Weather-Lab">Source</a></div>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body></html>

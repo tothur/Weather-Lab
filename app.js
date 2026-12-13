@@ -1,11 +1,42 @@
 const $=id=>document.getElementById(id),round=Math.round,deg=x=>x.toFixed(1)+'°',mm=x=>x>0&&x<.01?'&lt;0.01 mm':x.toFixed(2)+' mm'
 const dir=p=>p[3]<.5?'Calm':['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round(p[4]/22.5)%16]+' '+round(p[3])+' km/h'
+const paths={
+ left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',
+ play:'M6 4L20 12 6 20Z',pause:'M8 5v14M16 5v14',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+ wind:'M2 8h11a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2-4M5 16h9a3 3 0 1 1-3 3',
+ arrow:'M12 21V3M5 10l7-7 7 7',drop:'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z',
+ cloud:'M6 19a4.5 4.5 0 1 1 0-9 6.5 6.5 0 0 1 12.5 0 4.5 4.5 0 1 1 0 9Z',
+ temp:'M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 9v9',
+ expand:'M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5',
+ restore:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6m0-10v.4'
+}
+const glyph=(name,angle=0)=>`<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(${angle} 12 12)" d="${paths[name]}"/></svg>`
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',glyph(el.dataset.icon)))
 const sky=p=>p[5]>87?'Overcast':p[5]>60?'Cloudy':p[5]>20?'Partly cloudy':'Clear'
-const icon=p=>'<svg viewBox="0 0 32 28" fill="none" style="fill:none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">'+(p[5]<61?'<circle cx="12" cy="11" r="6" stroke="#de9514"/>':'')+(p[5]>20?'<path fill="var(--panel)" d="M8 22a6 6 0 1 1 0-12 8 8 0 0 1 15 1 5.5 5.5 0 1 1 0 11Z"/>':'')+'</svg>'
+function icon(p,day=true){
+ const cloud=p[5]>20,light=p[5]<=60
+ return `<svg class="weather" viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+ ${light?`<g transform="translate(${cloud?'1 0':'5 3'}) scale(1.25)" stroke="${day?'var(--sun)':'var(--blue)'}"><path d="${paths[day?'sun':'moon']}"/></g>`:''}
+ ${cloud?`<g transform="translate(2 ${light?3:0}) scale(1.47)" stroke="currentColor">${p[5]>87?'<path d="M10 6a5.6 5.6 0 0 1 10.2 1.4 4 4 0 0 1 2.4 6.7"/>':''}<path fill="var(--panel)" d="${paths.cloud}"/></g>`:''}
+ </svg>`
+}
+const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
+const duration=d=>Math.floor(d.sun[3]/60)+' h '+d.sun[3]%60+' m'
+const timeLabel=d=>d.points[1][0]+' '+(d.points[1][0]==='13:00'?'CET':'CEST')
+
 const local=(d,opt={day:'numeric',month:'short'})=>new Date(d.date+'T12:00Z').toLocaleDateString('en-GB',{...opt,timeZone:'UTC'})
 const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>'
 let F,D,lines,all,i=0,L=1,timer,lo,hi,rmax,night=localStorage.theme?localStorage.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches
-function theme(){document.body.classList.toggle('dark',night);$('theme').textContent=night?'☼　☾':'☀　☾';if(D)draw()}
+function theme(){
+ document.body.classList.toggle('dark',night)
+ $('theme').setAttribute('aria-pressed',night)
+ $('theme').innerHTML=['sun','moon'].map((name,k)=>`<i class="${k===Number(night)?'active':''}">${glyph(name)}</i>`).join('')
+ if(D)draw()
+}
 theme()
 $('theme').onclick=()=>{night=!night;localStorage.theme=night?'dark':'light';theme()}
 async function init(){
@@ -15,73 +46,144 @@ async function init(){
  F=JSON.parse(await new Response(new Uint8Array(buf)[0]===31?new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')):buf).text())
  lines=await (await fetch('lines.json')).json()
  D=F.days;all=D.flatMap(d=>d.points)
- lo=Math.floor((Math.min(...all.map(p=>p[1]))-1)/2)*2
- hi=Math.ceil((Math.max(...all.map(p=>p[1]))+1)/2)*2
+ const minimum=Math.min(...all.map(p=>p[1])),maximum=Math.max(...all.map(p=>p[1]))
+ const step=Math.ceil((maximum-minimum+2)/4)
+ lo=round((maximum+minimum)/2)-2*step
+ hi=lo+4*step
  rmax=Math.max(1,Math.ceil(Math.max(...all.map(p=>p[2]))))
- $('run').textContent='ECMWF AIFS Single 2.0 · '+local(D[0])+' 00 UTC'
+ $('run').innerHTML='ECMWF AIFS Single 2.0<span>'+local(D[0])+' 00 UTC</span>'
  if(Date.now()-Date.parse(D[0].date+'T00:00Z')>36*3600000)$('run').prepend('Older run · ')
  $('period').textContent=local(D[0])+' – '+local(D[13])
  $('days').innerHTML=D.map((d,k)=>{
  const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
  d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
- const width=100/(hi-lo)
- return '<tr><td><button>'+local(d,{weekday:'short',day:'numeric',month:'short'})+'</button></td><td>'+icon(p)+sky(p)+'</td><td>'+deg(a)+'</td><td class="range"><div style="margin-left:'+(a-lo)*width+'%;width:'+Math.max(1,(b-a)*width)+'%;background:linear-gradient(90deg,hsl('+(210-(a-lo)*width*1.95)+' 75% 73%),hsl('+(210-(b-lo)*width*1.95)+' 80% 66%))"></div></td><td>'+deg(b)+'</td><td>'+mm(d.rain)+'</td><td>'+dir(p)+'</td><td>'+round(p[5])+'%</td><td>'+round(p[6])+' hPa</td><td>'+Math.floor(d.sun[3]/60)+' h '+d.sun[3]%60+' m</td></tr>'
+ const offset=(a-lo)*100/(hi-lo),width=Math.max(1,(b-a)*100/(hi-lo))
+ return `<tr>
+  <td><button>${local(d,{weekday:'short',day:'numeric',month:'short'})}</button></td>
+  <td>${icon(p)}${sky(p)}</td><td>${deg(a)}</td>
+  <td class="range"><div><i style="margin-left:${offset}%;width:${width}%;background-size:${10000/width}% 100%;background-position:${offset*100/(100-width)}% 0"></i></div></td>
+  <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
+  <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td>${round(p[5])}%</td>
+  <td>${round(p[6])} hPa</td><td>${duration(d)}</td></tr>`
  }).join('')
- Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:'smooth'})})
+ Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
  Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
  $('scope').onchange=()=>{layout.dataset.area=$('scope').selectedIndex;draw()}
  new ResizeObserver(draw).observe($('map'))
- $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').textContent='Ⅱ　Pause';show(i+1)}}
+ new ResizeObserver(plot).observe($('graph'))
+ new ResizeObserver(()=>sunPlot(D[i].sun)).observe($('sun'))
+ $('play').disabled=false
+ stop()
+ $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
  $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2\n'+all.map((p,j)=>[new Date(Date.parse(D[0].date+'T00:00Z')+21600000*(j+1)).toISOString(),...p.slice(1)].join(',')).join('\n')],{type:'text/csv'}));a.download='Budapest-'+F.cycle+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  show(0)
 }
-function stop(){clearInterval(timer);timer=null;$('play').textContent='▶　Play'}
-function pick(k){stop();show(k)}
+function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play')+'Play';$('play').setAttribute('aria-pressed',false)}
+function pick(k){if(!D)return;stop();show(k)}
 function show(k){
  i=k%14
  const d=D[i],p=d.points[1],sun=d.sun
- $('date').textContent=local(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+p[0]+' Budapest time'
+ $('date').textContent=local(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
  $('summary').innerHTML='<div class="metric">'+icon(p)+'<div><strong>'+deg(p[1])+'C</strong><small>'+sky(p)+'</small></div></div>'+['Wind','Pressure','Humidity','Daily precip.'].map((l,j)=>'<div><label>'+l+'</label><b>'+[dir(p),round(p[6])+' hPa',humidity(p),mm(d.rain)][j]+'</b></div>').join('')
  $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
- $('prev').disabled=i===0
- $('next').disabled=i===13
+ $('back').disabled=$('prev').disabled=i===0
+ $('forward').disabled=$('next').disabled=i===13
  $('hours').innerHTML=d.points.map((q,j)=>{
   const facts=[['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
-  return `<article><div class="row"><time>${q[0]}${j===3?' <small>+1 day</small>':''}</time>${icon(q)}</div>
+  return `<article><div class="row"><time>${q[0]}${j===3?' <small>+1 day</small>':''}</time>${icon(q,q[0]>=sun[0]&&q[0]<sun[2])}</div>
   <div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
-  <div class="water"><svg viewBox="0 0 20 24"><path d="M10 1C8 6 2 11 2 15a8 8 0 0 0 16 0c0-4-6-9-8-14Z"/></svg>${mm(q[2])}</div>
+  <div class="water">${glyph("drop")}${mm(q[2])}</div>
   <dl>${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
  }).join('')
- Array.from($('days').children).forEach((el,j)=>el.classList.toggle('selected',j===i))
- $('suntext').textContent='Sunrise '+sun[0]+' · Sunset '+sun[2]
- const xy=j=>[20+3.5*j,61-52*Math.max(0,sun[4][j])/Math.max(...sun[4])]
- const [x,y]=xy(round(sun[5]*80))
- $('sun').innerHTML=make('<path stroke="var(--line)" d="M20 61H300"/><polyline fill="none" stroke="#eeaa1f" stroke-width="2" points="'+sun[4].map((_,j)=>xy(j)).join(' ')+'"/><circle fill="#eeaa1f" cx="'+x+'" cy="'+y+'" r="5"/>'+sun.slice(0,3).map((v,j)=>'<text font-size="12" x="'+(20+140*j)+'" y="81" text-anchor="middle">'+v+'</text>').join(''))
- $('windtext').textContent=dir(p)+' · 12 UTC'
- $('wind').innerHTML=D.map((v,j)=>'<button aria-label="'+local(v)+' '+dir(v.points[1])+'" title="'+dir(v.points[1])+'" style="'+(i===j?'background:var(--focus)':'')+'"><i style="transform:rotate('+(v.points[1][4]+180)+'deg)">↑</i>'+v.date.slice(8)+'</button>').join('')
- Array.from($('wind').children).forEach((el,j)=>el.onclick=()=>pick(j))
+ Array.from($('days').children).forEach((el,j)=>{
+  el.classList.toggle('selected',j===i)
+  el.querySelector('button').setAttribute('aria-pressed',j===i)
+ })
+ sunPlot(sun);windPlot(p)
  plot();draw()
 }
 function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
-function plot(){
- const X=j=>43+(j+.5)*11.25,Y=t=>236-215*(t-lo)/(hi-lo)
- let a='<rect fill="var(--focus)" x="'+(43+i*45)+'" y="8" width="45" height="232" rx="6"/>'
- for(let j=0;j<=4;j++){let y=236-215*j/4;a+='<path stroke="var(--line)" d="M43 '+y+'H673"/><text x="35" y="'+(y+5)+'" text-anchor="end">'+ +(lo+j*(hi-lo)/4).toFixed(1)+'</text><text x="684" y="'+(y+5)+'">'+ +(j*rmax/4).toFixed(2)+'</text>'}
- all.forEach((p,j)=>{let h=215*p[2]/rmax;a+='<rect fill="#4689ed" x="'+(X(j)-4)+'" y="'+(236-h)+'" width="8" height="'+h+'"/>'})
- a+='<polyline stroke="currentColor" stroke-width="2" fill="none" points="'+all.map((p,j)=>[X(j),Y(p[1])]).join(' ')+'"/><circle cx="'+X(i*4+1)+'" cy="'+Y(D[i].points[1][1])+'" r="5"/>'
- $('chart').innerHTML=a+D.map((d,j)=>'<text text-anchor="middle" x="'+(65+j*45)+'" y="263" font-weight="'+(i===j?750:400)+'">'+d.date.slice(8)+'</text>').join('')
+function sunPlot(sun){
+ $('suntext').textContent=duration(D[i])+' daylight'
+ const w=$('sun').clientWidth
+ const xy=j=>[26+(w-52)*j/80,60-49*Math.max(0,sun[4][j])/Math.max(...sun[4])]
+ const points=sun[4].map((_,j)=>xy(j)).join(' ')
+ const [x,y]=xy(round(sun[5]*80))
+ $('sun').innerHTML=make(`<defs><linearGradient id="sunlight" x2="0" y2="100%"><stop stop-color="#ffbf3e" stop-opacity=".32"/><stop offset="1" stop-color="#ffbf3e" stop-opacity=".02"/></linearGradient></defs>
+ <path stroke="var(--line)" d="M0 60H${w}"/>
+ <polygon fill="url(#sunlight)" points="${points}"/>
+ <path stroke="var(--track)" stroke-dasharray="3 3" d="M${w/2} 11V60"/>
+ <polyline fill="none" stroke="var(--sun)" stroke-width="1.8" points="${points}"/>
+ <circle fill="var(--sun)" cx="${x}" cy="${y}" r="5" stroke="var(--panel)" stroke-width="2"/>
+ ${sun.slice(0,3).map((v,j)=>`<text x="${26+(w-52)*j/2}" y="80" text-anchor="middle">${v}</text>`).join('')}`,'0 0 '+w+' 84')
+ $('sun').title='Sunrise '+sun[0]+' · Solar noon '+sun[1]+' · Sunset '+sun[2]
+ $('sun').setAttribute('aria-label',$('sun').title)
 }
-function index(e){let r=$('chart').getBoundingClientRect();return Math.max(0,Math.min(55,Math.floor(((e.clientX-r.left)*720/r.width-43)/11.25)))}
-$('graph').onclick=e=>pick(Math.floor(index(e)/4))
-$('graph').onpointermove=e=>{if(!D)return;let j=index(e),p=all[j],tip=$('tooltip');tip.hidden=false;tip.style.left=Math.min(62,j*100/56)+'%';tip.innerHTML=local(D[Math.floor(j/4)])+' · '+p[0]+(j%4===3?' (+1)':'')+'<br><b>'+deg(p[1])+'C</b><br>'+mm(p[2])+' / 6 h'}
+function windPlot(p){
+ $('windtext').textContent=dir(p)+' · 12 UTC'
+ const peak=Math.max(1,...D.map(v=>v.points[1][3]))
+ if(!$('wind').childElementCount){
+  D.forEach((v,j)=>{
+   const q=v.points[1],button=document.createElement('button')
+   button.title=local(v)+' · '+dir(q)+' · arrow shows flow'
+   button.setAttribute('aria-label',button.title)
+   button.innerHTML=(arrow(q)||'<span class="calm">–</span>')+'<i><em style="height:'+round(100*q[3]/peak)+'%"></em></i>'+v.date.slice(8)
+   button.onclick=()=>pick(j)
+   $('wind').append(button)
+  })
+ }
+ Array.from($('wind').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
+}
+const margin=32
+function plot(){
+ const graph=$('graph'),w=graph.clientWidth,h=graph.clientHeight
+ if(!w||!h)return
+ $('chart').setAttribute('viewBox',`0 0 ${w} ${h}`)
+ graph.setAttribute('aria-valuenow',i+1)
+ graph.setAttribute('aria-valuetext',local(D[i]))
+ const step=(w-margin*2)/56,base=h-29,zero=round(h*.58)
+ const X=j=>margin+(j+.5)*step,Y=t=>12+(zero-12)*(hi-t)/(hi-lo)
+ let a=`<rect fill="var(--focus)" x="${margin+i*4*step}" y="1" width="${step*4}" height="${base+4}" rx="5"/>`
+ function guide(y,text,rain){
+  a+=`<path stroke="var(--line)" d="M${margin} ${y}H${w-margin}"/><text x="${rain?w-margin+6:margin-6}" y="${y+4}" text-anchor="${rain?'start':'end'}" fill="${rain?'var(--blue)':'var(--grey)'}">${text}</text>`
+ }
+ for(let j=0;j<=4;j++){const v=lo+j*(hi-lo)/4;guide(Y(v),v+'°',false)}
+ if(lo<0&&hi>0) a+=`<path stroke="var(--grey)" opacity=".42" stroke-dasharray="4 4" d="M${margin} ${Y(0)}H${w-margin}"/>`
+ guide(base,0,true);guide(zero+15,rmax,true)
+ all.forEach((p,j)=>{
+  const bar=(base-zero-15)*p[2]/rmax
+  a+=`<rect fill="var(--rain)" x="${X(j)-step*.39}" y="${base-bar}" rx="1" width="${step*.78}" height="${bar}"/>`
+ })
+ a+=`<polyline stroke="var(--ink)" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" points="${all.map((p,j)=>[X(j),Y(p[1])]).join(' ')}"/><circle cx="${X(i*4+1)}" cy="${Y(D[i].points[1][1])}" r="4.6" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`
+ $('chart').innerHTML=a+D.map((d,j)=>w<300&&j%2!==i%2?'':`<text text-anchor="middle" x="${margin+(j+.5)*step*4}" y="${h-6}" fill="${i===j?'var(--blue)':'var(--grey)'}" font-size="${w<360?10:12}" font-weight="${i===j?750:450}">${d.date.slice(8)}</text>`).join('')
+}
+function index(e){
+ const r=$('chart').getBoundingClientRect()
+ return Math.max(0,Math.min(55,Math.floor((e.clientX-r.left-margin)*56/(r.width-2*margin))))
+}
+$('graph').onclick=e=>{if(D)pick(Math.floor(index(e)/4))}
+$('graph').onkeydown=e=>{
+ const k={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:13}[e.key]
+ if(D&&k!==undefined){e.preventDefault();pick(Math.max(0,Math.min(13,k)))}
+}
+$('graph').onpointermove=e=>{
+ if(!D||e.pointerType==='touch')return
+ const j=index(e),p=all[j],tip=$('tooltip'),box=$('graph').getBoundingClientRect()
+ tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${j%4===3?' (+1)':''}</small><br><b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`
+ tip.hidden=false
+ const x=e.clientX-box.left
+ tip.style.left=(x+tip.offsetWidth+15>box.width?x-tip.offsetWidth-12:x+12)+'px'
+}
 $('graph').onpointerleave=()=>$('tooltip').hidden=true
-$('prev').onclick=()=>pick(i-1)
-$('next').onclick=()=>pick(i+1)
+
+$('back').onclick=$('prev').onclick=()=>pick(i-1)
+$('forward').onclick=$('next').onclick=()=>pick(i+1)
 const layout=document.querySelector('.layout'), viewport=document.querySelector('.viewport')
 const mobile=matchMedia('(max-width: 850px)')
 const size=$('size'),grip=$('grip')
 function resizeMap(){
- const max=Math.min(.70,1-370/layout.clientWidth)
+ const max=Math.min(.70,1-350/layout.clientWidth)
+ size.style.setProperty('--progress',size.value+'%')
  const share=.53+(max-.53)*size.value/100
  layout.style.setProperty('--share',share*100+'%')
  const zoom=mobile.matches||layout.classList.contains('wide')
@@ -103,12 +205,12 @@ grip.onlostpointercapture=()=>document.body.classList.remove('dragging')
 grip.onpointermove=e=>{
  if(!grip.hasPointerCapture(e.pointerId))return
  const r=layout.getBoundingClientRect()
- size.value=100*((r.right-e.clientX-10)/r.width-.53)/(Math.min(.70,1-370/r.width)-.53)
+ size.value=100*((r.right-e.clientX-10)/r.width-.53)/(Math.min(.70,1-350/r.width)-.53)
  resizeMap()
 }
 function expand(on){
  layout.classList.toggle('wide',on)
- $('expand').textContent=on?'↙ Restore':'⤢ Expand'
+ $('expand').innerHTML=on?glyph('restore')+'Restore':glyph('expand')+'Expand'
  $('expand').setAttribute('aria-pressed',on)
  size.value=on?(mobile.matches?60:0):layout.dataset.previous||0
  resizeMap()
@@ -131,12 +233,13 @@ function draw(){
  const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio)
  let h=H,y0=0
  const gx=x=>(x-w)*W/(e-w),gy=y=>y0+(n-y)*h/(n-s)
- const palette=[['#6654ac','#3c88c0','#83d7dd','#d0edcd','#fbe28a','#f59255','#c43749'],['#edf5f5','#beefdf','#72d4ce','#38a6c6','#2769b5','#52319a','#952375'],['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
- const ticks=[area===2?[-60,-40,-20,0,20,40,60]:[-30,-20,-10,0,10,20,30],[0,.1,.5,2,5,20,100],[0,10,20,30,50,80],[0,25,50,75,100]][L]
+ const palette=[['#6654ac','#3c88c0','#83d7dd','#d0edcd','#fbe28a','#f59255','#c43749'],['#eff4f7','#d7f0eb','#a3e3da','#71d2c8','#49b9c3','#369acc','#3473c5','#414ba7','#762b88'],['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
+ const ticks=[area===2?[-60,-40,-20,0,20,40,60]:[-30,-20,-10,0,10,20,30],[0,.1,.5,1,2,5,10,20,50],[0,10,20,30,50,80],[0,25,50,75,100]][L]
  const grad='linear-gradient(to right,'+palette.join(',')+')'
- $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+'</span>').join('')
+ $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+(L===1&&t===50?'+':'')+'</span>').join('')
  $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)'][L]
  $('valid').textContent=local(d)+(L===1?' · 00–00 UTC':' · 12 UTC')
+ canvas.setAttribute('aria-label',[$('scope').value,$('scale').textContent,$('valid').textContent].join(' · '))
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
  const key=[area,i,L].join('/')
  if(key!==cacheKey){
@@ -150,10 +253,20 @@ function draw(){
  return [...colors[k].map((q,m)=>q*(1-f)+colors[k+1][m]*f),255]})
  for(let j=0;j<nx*ny;j++)im.data.set(lut[raw.charCodeAt(j+L*nx*ny)],j*4)
  c.putImageData(im,0,0)
- raster=a;cacheKey=key
+ // Resample the coarse regional image once, keeping borders and labels sharp.
+ if(area===0){
+  raster=document.createElement('canvas')
+  raster.width=nx*6;raster.height=ny*6
+  const enlarged=raster.getContext('2d')
+  enlarged.imageSmoothingQuality='high'
+  enlarged.drawImage(a,0,0,raster.width,raster.height)
+ }else raster=a
+ cacheKey=key
  }
  ctx.beginPath();ctx.rect(0,y0,W,h);ctx.clip()
- ctx.imageSmoothingQuality='high';ctx.drawImage(raster,.5,.5,nx-1,ny-1,0,y0,W,h)
+ const factor=raster.width/nx
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(raster,factor/2,factor/2,raster.width-factor,raster.height-factor,0,y0,W,h)
  if(!outlines[area]){
   const path=new Path2D()
   for(const line of lines){
@@ -172,13 +285,16 @@ function draw(){
  for(let j of (area===0?[0,1,2,3,4,5,6,7]:area===1?[0,8,9,10,11,12,13,14,15,2]:[0,16,17,18,19,20,21,22,23])){
  const [name,x,y]=F.places[j],X=gx(x),Y=gy(y),value=d.cities[j][L]
  const label=name+' '+(L===1?value.toFixed(1):round(value))+['°','','','%'][L]
- ctx.font=(j?'500 ':'bold ')+(W<410?11:j?13:15)+'px Arial'
- let width=ctx.measureText(label).width+10,left=Math.max(2,Math.min(W-width-2,X-width/2)),top=Y<y0+30||!j?Y+7:Y-28
- if(taken.some(([l,t,r])=>Math.abs(t-top)<29&&left<r+3&&left+width>l-3))continue
- taken.push([left,top,left+width])
- ctx.fillStyle=night?'#161c24ed':'#fffffff2';ctx.beginPath();ctx.roundRect(left,top,width,21,5);ctx.fill()
- ctx.fillStyle=night?'white':'#14191e';ctx.fillText(label,left+5,top+15)
- ctx.beginPath();ctx.arc(X,Y,3,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
+ ctx.font=(j?'500 ':'650 ')+(W<410?11:j?13:14)+'px -apple-system, system-ui, sans-serif'
+ const width=ctx.measureText(label).width+14,left=Math.max(3,Math.min(W-width-3,X-width/2))
+ const top=Y<y0+34||!j?Y+8:Y-31
+ const box=[Math.min(left,X-4),Math.min(top,Y-4),Math.max(left+width,X+4),Math.max(top+23,Y+4)]
+ if(taken.some(([l,t,r,b])=>box[1]<b+2&&box[3]>t-2&&box[0]<r+3&&box[2]>l-3))continue
+ taken.push(box)
+ ctx.fillStyle=!j?'#142239':night?'#161c24ed':'#fffffff2'
+ ctx.beginPath();ctx.roundRect(left,top,width,23,6);ctx.fill()
+ ctx.fillStyle=night||!j?'white':'#14191e';ctx.fillText(label,left+7,top+16)
+ ctx.beginPath();ctx.arc(X,Y,j?3:4,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
  }
 }
 init().catch(err=>{console.error(err);$('run').textContent='Forecast unavailable · Reload to retry'})
