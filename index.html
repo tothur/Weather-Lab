@@ -44,14 +44,13 @@
         <div id="tabs" role="group" aria-label="Map layer">
           <button data-icon="temp">Temperature</button><button data-icon="drop">Precipitation</button><button data-icon="wind">Wind</button><button data-icon="cloud">Cloud</button>
         </div>
-        <label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select><span data-icon="down"></span></label>
+        <div class="row map-actions"><label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select><span data-icon="down"></span></label><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
       </div>
       <div class="viewport"><div class="canvas"><canvas id="map" role="img" aria-label="Forecast map"></canvas></div></div>
       <div class="legend">
         <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
         <div id="bar"></div><div id="ticks"></div>
       </div>
-      <div class="row sizing"><label for="size">Map size</label><input id="size" type="range" min="0" max="100" step="1" value="0"><button id="reset" data-icon="reset">Reset</button><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
     </section>
   </div>
   <p class="notice" data-icon="info">For personal, experimental use only. This is not an official forecast. Never rely on it for your safety.</p>

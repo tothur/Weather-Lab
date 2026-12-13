@@ -11,7 +11,7 @@ const paths={
  temp:'M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 9v9',
  expand:'M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5',
  restore:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
- reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6m0-10v.4'
 }
 const glyph=(name,angle=0)=>`<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(${angle} 12 12)" d="${paths[name]}"/></svg>`
@@ -179,51 +179,28 @@ $('graph').onpointerleave=()=>$('tooltip').hidden=true
 $('back').onclick=$('prev').onclick=()=>pick(i-1)
 $('forward').onclick=$('next').onclick=()=>pick(i+1)
 const layout=document.querySelector('.layout'), viewport=document.querySelector('.viewport')
-const mobile=matchMedia('(max-width: 850px)')
-const size=$('size'),grip=$('grip')
-function resizeMap(){
- const max=Math.min(.70,1-350/layout.clientWidth)
- size.style.setProperty('--progress',size.value+'%')
- const share=.53+(max-.53)*size.value/100
- layout.style.setProperty('--share',share*100+'%')
- const zoom=mobile.matches||layout.classList.contains('wide')
- const x=(viewport.scrollLeft+viewport.clientWidth/2)/viewport.scrollWidth
- const y=(viewport.scrollTop+viewport.clientHeight/2)/viewport.scrollHeight
- viewport.style.setProperty('--zoom',zoom?100+Number(size.value)+'%':'100%')
- if(zoom){
-  viewport.scrollLeft=x*viewport.scrollWidth-viewport.clientWidth/2
-  viewport.scrollTop=y*viewport.scrollHeight-viewport.clientHeight/2
- }
- document.querySelector('.sizing label').textContent=zoom?'Map zoom':'Map size'
- size.setAttribute('aria-valuetext',round(zoom?100+Number(size.value):share*100)+'%')
-}
-size.oninput=resizeMap
-mobile.addEventListener('change',()=>{size.value=0;resizeMap()})
-window.addEventListener('resize',resizeMap)
+const grip=$('grip')
+grip.ondblclick=()=>layout.style.removeProperty('--share')
 grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);document.body.classList.add('dragging')}
 grip.onlostpointercapture=()=>document.body.classList.remove('dragging')
 grip.onpointermove=e=>{
  if(!grip.hasPointerCapture(e.pointerId))return
  const r=layout.getBoundingClientRect()
- size.value=100*((r.right-e.clientX-10)/r.width-.53)/(Math.min(.70,1-350/r.width)-.53)
- resizeMap()
+ layout.style.setProperty('--share',100*(r.right-e.clientX-grip.clientWidth/2)/r.width+'%')
 }
 function expand(on){
  layout.classList.toggle('wide',on)
  $('expand').innerHTML=on?glyph('restore')+'Restore':glyph('expand')+'Expand'
  $('expand').setAttribute('aria-pressed',on)
- size.value=on?(mobile.matches?60:0):layout.dataset.previous||0
- resizeMap()
+ viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2
+ viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
 }
 $('expand').onclick=()=>{
  const on=!layout.classList.contains('wide')
- if(on)layout.dataset.previous=size.value
  expand(on)
  document.querySelector('.atlas').scrollIntoView({block:'nearest'})
 }
-$('reset').onclick=grip.ondblclick=()=>{size.value=0;resizeMap()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layout.classList.contains('wide'))expand(false)})
-resizeMap()
 let raster,cacheKey
 const outlines=[]
 function draw(){
