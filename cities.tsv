@@ -1,0 +1,3010 @@
+Budapest	19.04	47.498	Europe/Budapest	HU
+Vienna	16.3721	48.2085	Europe/Vienna	AT	Wien|Bécs
+Berlin	13.4105	52.5244	Europe/Berlin	DE
+Prague	14.4208	50.088	Europe/Prague	CZ	Praha|Prága
+Munich	11.5755	48.1374	Europe/Berlin	DE	München
+Zagreb	15.978	45.8144	Europe/Zagreb	HR	Zágráb
+Warsaw	21.0118	52.2298	Europe/Warsaw	PL	Warszawa|Varsó
+Cluj	23.6	46.7667	Europe/Bucharest	RO	Cluj-Napoca|Kolozsvár
+London	-0.1257	51.5085	Europe/London	GB
+Madrid	-3.7026	40.4165	Europe/Madrid	ES
+Paris	2.3488	48.8534	Europe/Paris	FR	Párizs
+Rome	12.5113	41.8919	Europe/Rome	IT	Roma
+Kyiv	30.5238	50.4547	Europe/Kyiv	UA	Kiev
+Athens	23.7278	37.9838	Europe/Athens	GR	Athína
+Moscow	37.6178	55.752	Europe/Moscow	RU
+Stockholm	18.0687	59.3294	Europe/Stockholm	SE
+Cairo	31.2497	30.0626	Africa/Cairo	EG
+Tokyo	139.6917	35.6895	Asia/Tokyo	JP
+Sydney	151.2073	-33.8678	Australia/Sydney	AU
+New York	-74.006	40.7143	America/New_York	US	New York City|NYC
+Lima	-77.0282	-12.0432	America/Lima	PE
+Cape Town	18.4232	-33.9258	Africa/Johannesburg	ZA
+Delhi	77.2315	28.6519	Asia/Kolkata	IN
+Mexico City	-99.1277	19.4285	America/Mexico_City	MX	Ciudad de México
+Shanghai	121.4581	31.2222	Asia/Shanghai	CN
+Chongqing	106.5577	29.5603	Asia/Shanghai	CN
+Chengdu	104.0667	30.6667	Asia/Shanghai	CN
+Beijing	116.3972	39.9075	Asia/Shanghai	CN
+Guangzhou	113.25	23.1167	Asia/Shanghai	CN
+Shenzhen	114.0683	22.5455	Asia/Shanghai	CN
+Kinshasa	15.3136	-4.3276	Africa/Kinshasa	CD
+Istanbul	28.9497	41.0138	Europe/Istanbul	TR
+Lagos	3.3947	6.4541	Africa/Lagos	NG
+Ho Chi Minh City	106.6296	10.823	Asia/Ho_Chi_Minh	VN
+Tianjin	117.1767	39.1422	Asia/Shanghai	CN
+Wuhan	114.2667	30.5833	Asia/Shanghai	CN
+Lahore	74.3507	31.558	Asia/Karachi	PK
+Xi’an	108.9286	34.2583	Asia/Shanghai	CN	Xi'an
+Mumbai	72.8826	19.0728	Asia/Kolkata	IN
+São Paulo	-46.6361	-23.5475	America/Sao_Paulo	BR	Sao Paulo
+Hangzhou	120.1614	30.2936	Asia/Shanghai	CN
+Karachi	67.0104	24.8608	Asia/Karachi	PK
+Dhaka	90.4074	23.7104	Asia/Dhaka	BD
+Seoul	126.9784	37.566	Asia/Seoul	KR
+Harbin	126.65	45.75	Asia/Shanghai	CN
+Dongguan	113.7487	23.018	Asia/Shanghai	CN
+Hefei	117.2808	31.8639	Asia/Shanghai	CN
+Johannesburg	28.0436	-26.2023	Africa/Johannesburg	ZA
+Weifang	119.1019	36.71	Asia/Shanghai	CN
+Nanjing	118.7778	32.0617	Asia/Shanghai	CN
+Shenyang	123.4328	41.7922	Asia/Shanghai	CN
+Foshan	113.1315	23.0268	Asia/Shanghai	CN
+Jakarta	106.8451	-6.2146	Asia/Jakarta	ID
+Bengaluru	77.5937	12.9719	Asia/Kolkata	IN
+Jinan	116.9972	36.6683	Asia/Shanghai	CN
+Hanoi	105.8412	21.0245	Asia/Bangkok	VN
+Taipei	121.5264	25.0531	Asia/Taipei	TW
+Bogotá	-74.0817	4.6097	America/Bogota	CO	Bogota
+Dalian	121.6022	38.9122	Asia/Shanghai	CN
+Hong Kong	114.1747	22.2783	Asia/Hong_Kong	HK
+Baghdad	44.4009	33.3406	Asia/Baghdad	IQ
+Wuzhong	106.201	37.9867	Asia/Shanghai	CN
+Qingdao	120.3804	36.0649	Asia/Shanghai	CN
+Tehran	51.4215	35.6944	Asia/Tehran	IR
+Yantai	121.4408	37.4765	Asia/Shanghai	CN
+Hyderabad	78.4564	17.384	Asia/Kolkata	IN
+Rio de Janeiro	-43.1822	-22.9064	America/Sao_Paulo	BR
+Suzhou	120.5954	31.3041	Asia/Shanghai	CN
+Zhengzhou	113.6486	34.7578	Asia/Shanghai	CN
+Ahmedabad	72.5873	23.0258	Asia/Kolkata	IN
+Abidjan	-4.0017	5.3544	Africa/Abidjan	CI
+Nanning	108.3167	22.8167	Asia/Shanghai	CN
+Kunming	102.7183	25.0389	Asia/Shanghai	CN
+Shijiazhuang	114.4786	38.0414	Asia/Shanghai	CN
+Changchun	125.3228	43.88	Asia/Shanghai	CN
+Pudong	121.5009	31.24	Asia/Shanghai	CN
+Singapore	103.8501	1.2897	Asia/Singapore	SG
+Melbourne	144.9633	-37.814	Australia/Melbourne	AU
+Dar es Salaam	39.2695	-6.8235	Africa/Dar_es_Salaam	TZ
+Saint Petersburg	30.3141	59.9386	Europe/Moscow	RU
+Taiyuan	112.5603	37.8694	Asia/Shanghai	CN
+Alexandria	29.9158	31.2018	Africa/Cairo	EG
+Bangkok	100.5014	13.754	Asia/Bangkok	TH
+Kano	8.5167	12.0001	Africa/Lagos	NG
+Santiago	-70.6483	-33.4569	America/Santiago	CL
+Peshawar	71.5785	34.008	Asia/Karachi	PK
+Zibo	118.0633	36.7906	Asia/Shanghai	CN
+Jeddah	39.1862	21.4901	Asia/Riyadh	SA
+Chennai	80.2785	13.0878	Asia/Kolkata	IN
+Kolkata	88.363	22.5626	Asia/Kolkata	IN
+Xiamen	118.0819	24.4798	Asia/Shanghai	CN
+Surat	72.8302	21.1959	Asia/Kolkata	IN
+Yangzhou	119.4358	32.3972	Asia/Shanghai	CN
+Huai'an	119.0192	33.5886	Asia/Shanghai	CN
+Guiyang	106.7167	26.5833	Asia/Shanghai	CN
+Yangon	96.1561	16.8053	Asia/Yangon	MM
+Bao'an	113.8829	22.5521	Asia/Shanghai	CN
+Kabul	69.1723	34.5281	Asia/Kabul	AF
+Nairobi	36.8167	-1.2833	Africa/Nairobi	KE
+Wuxi	120.2886	31.5689	Asia/Shanghai	CN
+Giza	31.2086	30.0094	Africa/Cairo	EG
+Lanzhou	103.8399	36.057	Asia/Shanghai	CN
+Bamako	-7.9752	12.6091	Africa/Bamako	ML
+Riyadh	46.7219	24.6877	Asia/Riyadh	SA
+Fuzhou	119.3061	26.0614	Asia/Shanghai	CN
+Ürümqi	87.6005	43.801	Asia/Urumqi	CN	UEruemqi
+New Taipei City	121.457	25.062	Asia/Taipei	TW
+Chattogram	91.8317	22.3384	Asia/Dhaka	BD
+Addis Ababa	38.7469	9.025	Africa/Addis_Ababa	ET
+Zaozhuang	117.5542	34.8647	Asia/Shanghai	CN
+Zhongshan	113.3791	22.5231	Asia/Shanghai	CN
+Shantou	116.6788	23.3549	Asia/Shanghai	CN
+Los Angeles	-118.2437	34.0522	America/Los_Angeles	US	LA
+Faisalabad	73.0897	31.4155	Asia/Karachi	PK
+Dubai	55.3093	25.0772	Asia/Dubai	AE
+Yokohama	139.65	35.4333	Asia/Tokyo	JP
+Ningbo	121.5494	29.8782	Asia/Shanghai	CN
+Casablanca	-7.6114	33.5883	Africa/Casablanca	MA
+Ibadan	3.9059	7.3776	Africa/Lagos	NG
+Puyang	119.8887	29.4568	Asia/Shanghai	CN
+Ankara	32.8543	39.9199	Europe/Istanbul	TR
+Shiyan	110.7781	32.6475	Asia/Shanghai	CN
+Hohhot	111.6522	40.8106	Asia/Shanghai	CN
+Tangshan	118.1832	39.6438	Asia/Shanghai	CN
+Rawalpindi	73.0479	33.5973	Asia/Karachi	PK
+Lüliang	111.1444	37.5192	Asia/Shanghai	CN	Lueliang
+Durban	31.0292	-29.8579	Africa/Johannesburg	ZA
+Anshan	122.99	41.1236	Asia/Shanghai	CN
+Changzhou	119.954	31.7736	Asia/Shanghai	CN
+Busan	129.03	35.1017	Asia/Seoul	KR
+Pyongyang	125.7543	39.0339	Asia/Pyongyang	KP
+Pune	73.8554	18.5196	Asia/Kolkata	IN
+Datong	113.2914	40.0936	Asia/Shanghai	CN
+Bursa	29.0601	40.1956	Europe/Istanbul	TR
+Changsha	112.9709	28.1987	Asia/Shanghai	CN
+Quezon City	121.0509	14.6488	Asia/Manila	PH
+Jaipur	75.7878	26.9196	Asia/Kolkata	IN
+Huainan	116.9969	32.6264	Asia/Shanghai	CN
+Surabaya	112.7508	-7.2492	Asia/Jakarta	ID
+Incheon	126.7052	37.4565	Asia/Seoul	KR
+Haikou	110.3465	20.0342	Asia/Shanghai	CN
+Caracas	-66.8792	10.488	America/Caracas	VE
+İzmir	27.1384	38.4127	Europe/Istanbul	TR	Izmir
+Huizhou	114.4152	23.1115	Asia/Shanghai	CN
+Buenos Aires	-58.3772	-34.6131	America/Argentina/Buenos_Aires	AR
+Yinchuan	106.2731	38.4681	Asia/Shanghai	CN
+Taichung	120.6839	24.1469	Asia/Taipei	TW
+Kanpur	80.3498	26.4652	Asia/Kolkata	IN
+Toronto	-79.3839	43.6533	America/Toronto	CA
+Quito	-78.525	-0.2298	America/Guayaquil	EC
+Brisbane	153.0281	-27.4679	Australia/Brisbane	AU
+Luanda	13.2343	-8.8368	Africa/Luanda	AO
+Baotou	109.8439	40.6516	Asia/Shanghai	CN
+Osaka	135.5011	34.6938	Asia/Tokyo	JP
+Linyi	118.3428	35.0631	Asia/Shanghai	CN
+Baoding	115.4625	38.8729	Asia/Shanghai	CN
+Kaohsiung	120.3133	22.6163	Asia/Taipei	TW
+Brooklyn	-73.9496	40.6501	America/New_York	US
+Guayaquil	-79.8862	-2.1962	America/Guayaquil	EC
+Belo Horizonte	-43.9378	-19.9208	America/Sao_Paulo	BR
+Minhang	121.3747	31.1088	Asia/Shanghai	CN
+Bazhong	106.7443	31.8694	Asia/Shanghai	CN
+Salvador	-38.491	-12.9756	America/Bahia	BR
+Abuja	7.4951	9.0579	Africa/Lagos	NG
+Gazipur	90.4223	23.9984	Asia/Dhaka	BD
+Chicago	-87.65	41.85	America/Chicago	US
+Wenzhou	120.6668	27.9994	Asia/Shanghai	CN
+Bekasi	106.9896	-6.2349	Asia/Jakarta	ID
+Dakar	-17.4441	14.6937	Africa/Dakar	SN
+Haiphong	106.6834	20.8648	Asia/Bangkok	VN
+Yunfu	112.0381	22.9279	Asia/Shanghai	CN
+Mogadishu	45.3438	2.0371	Africa/Mogadishu	SO
+Kumasi	-1.6244	6.6885	Africa/Accra	GH
+Bandung	107.6069	-6.9222	Asia/Jakarta	ID
+Gujranwala	74.187	32.1557	Asia/Karachi	PK
+Medan	98.6667	3.5833	Asia/Jakarta	ID
+Lucknow	80.9231	26.8393	Asia/Kolkata	IN
+Xining	101.7574	36.6255	Asia/Shanghai	CN
+Ouagadougou	-1.5339	12.3657	Africa/Ouagadougou	BF
+Nagpur	79.0849	21.1463	Asia/Kolkata	IN
+Fortaleza	-38.5431	-3.7172	America/Fortaleza	BR
+Cali	-76.5199	3.4305	America/Bogota	CO
+Perth	115.8614	-31.9522	Australia/Perth	AU
+Daegu	128.6012	35.871	Asia/Seoul	KR
+Algiers	3.0875	36.7323	Africa/Algiers	DZ
+Nanchang	115.8531	28.684	Asia/Shanghai	CN
+Baku	49.892	40.3777	Asia/Baku	AZ
+Nagoya	136.9064	35.1815	Asia/Tokyo	JP
+Queens	-73.8365	40.6815	America/New_York	US
+Houston	-95.3633	29.7633	America/Chicago	US
+Mashhad	59.6057	36.2981	Asia/Tehran	IR
+Shaoxing	120.5786	30.0024	Asia/Shanghai	CN
+Nantong	120.8747	32.0303	Asia/Shanghai	CN
+Baoshan	121.4896	31.4084	Asia/Shanghai	CN
+Gaziantep	37.3825	37.0594	Europe/Istanbul	TR
+Lubumbashi	27.4794	-11.6609	Africa/Lubumbashi	CD
+Manaus	-60.025	-3.1019	America/Manaus	BR
+Lusaka	28.2871	-15.4067	Africa/Lusaka	ZM
+Brasília	-47.9297	-15.7797	America/Sao_Paulo	BR	Brasilia
+Zhuhai	113.5678	22.2769	Asia/Shanghai	CN
+Santo Domingo	-69.8923	18.4719	America/Santo_Domingo	DO
+Lomé	1.2215	6.1287	Africa/Lome	TG	Lome
+Multan	71.4782	30.1968	Asia/Karachi	PK
+Havana	-82.383	23.133	America/Havana	CU
+Depok	106.8186	-6.4	Asia/Jakarta	ID
+Ordos	109.7816	39.6086	Asia/Shanghai	CN
+Coimbatore	76.9661	11.0055	Asia/Kolkata	IN
+Qingyang	107.6445	35.7098	Asia/Shanghai	CN
+Port Harcourt	7.0134	4.7774	Africa/Lagos	NG
+Pretoria	28.1878	-25.7449	Africa/Johannesburg	ZA
+Córdoba	-64.1885	-31.4065	America/Argentina/Cordoba	AR	Cordoba
+Mbuji-Mayi	23.5898	-6.136	Africa/Lubumbashi	CD
+Aleppo	37.1612	36.2012	Asia/Damascus	SY
+Kunshan	120.9543	31.3776	Asia/Shanghai	CN
+Zunyi	106.9072	27.6867	Asia/Shanghai	CN
+La Paz	-68.15	-16.5	America/La_Paz	BO
+Lianyungang	119.2156	34.5984	Asia/Shanghai	CN
+Medellín	-75.5715	6.245	America/Bogota	CO	Medellin
+Puning	116.1687	23.3107	Asia/Shanghai	CN
+Indore	75.8333	22.7179	Asia/Kolkata	IN
+Brazzaville	15.2832	-4.2661	Africa/Brazzaville	CG
+Tashkent	69.2163	41.2647	Asia/Tashkent	UZ
+Ganzhou	114.9326	25.8466	Asia/Shanghai	CN
+Almaty	76.9115	43.2525	Asia/Almaty	KZ
+Khartoum	32.5324	15.5518	Africa/Khartoum	SD
+Hamburg	9.993	53.5507	Europe/Berlin	DE
+Sapporo	141.35	43.0667	Asia/Tokyo	JP
+Songjiang	121.2233	31.0344	Asia/Shanghai	CN
+Accra	-0.1969	5.556	Africa/Accra	GH
+Curitiba	-49.2731	-25.4278	America/Sao_Paulo	BR
+Sanaa	44.2065	15.3545	Asia/Aden	YE
+Conakry	-13.6773	9.538	Africa/Conakry	GN
+Tangerang	106.63	-6.1781	Asia/Jakarta	ID
+Tijuana	-117.0037	32.5027	America/Tijuana	MX
+Hyderabad	68.3772	25.3969	Asia/Karachi	PK
+Beirut	35.5016	33.8933	Asia/Beirut	LB
+Jieyang	116.3658	23.5418	Asia/Shanghai	CN
+Jilin	126.5608	43.8465	Asia/Shanghai	CN
+Jiading	121.2446	31.3858	Asia/Shanghai	CN
+Bucharest	26.1063	44.4323	Europe/Bucharest	RO
+Camayenne	-13.6878	9.535	Africa/Conakry	GN
+Kakamega	34.7523	0.2842	Africa/Nairobi	KE
+Shangqiu	115.6561	34.4143	Asia/Shanghai	CN
+Nanchong	106.0847	30.7951	Asia/Shanghai	CN
+Tainan	120.2051	22.9926	Asia/Taipei	TW
+Kaduna	7.4388	10.5264	Africa/Lagos	NG
+Omdurman	32.4777	15.6445	Africa/Khartoum	SD
+Davao	125.6128	7.0731	Asia/Manila	PH
+Thāne	72.9635	19.197	Asia/Kolkata	IN	Thane
+Iztapalapa	-99.0622	19.3553	America/Mexico_City	MX
+Diyarbakır	40.2172	37.9136	Europe/Istanbul	TR	Diyarbakir
+Santa Cruz de la Sierra	-63.1812	-17.7863	America/La_Paz	BO
+Vadodara	73.2081	22.2994	Asia/Kolkata	IN
+Adana	35.3253	36.9862	Europe/Istanbul	TR
+Nanyang	112.5466	33.0052	Asia/Shanghai	CN
+Abu Dhabi	54.397	24.4512	Asia/Dubai	AE
+Palembang	104.7458	-2.9167	Asia/Jakarta	ID
+Sharjah	55.4122	25.3342	Asia/Dubai	AE
+Bhopal	77.4029	23.2547	Asia/Kolkata	IN
+Jiangmen	113.0833	22.5833	Asia/Shanghai	CN
+Benin City	5.6258	6.3381	Africa/Lagos	NG
+Jiangyin	120.263	31.911	Asia/Shanghai	CN
+Fuyang	115.8167	32.9	Asia/Shanghai	CN
+Montréal	-73.5878	45.5088	America/Toronto	CA	Montreal
+Bayan Nur	107.386	40.7414	Asia/Shanghai	CN
+Chengtangcun	117.1907	35.0836	Asia/Shanghai	CN
+Maracaibo	-71.6109	10.6423	America/Caracas	VE
+Chaozhou	116.6226	23.654	Asia/Shanghai	CN
+Minsk	27.5665	53.9002	Europe/Minsk	BY
+Qingyuan	113.0333	23.7	Asia/Shanghai	CN
+Tai’an	117.12	36.1853	Asia/Shanghai	CN	Tai'an
+Rasapūdipalem	83.3162	17.7331	Asia/Kolkata	IN	Rasapudipalem
+Pimpri-Chinchwad	73.8037	18.6187	Asia/Kolkata	IN
+Caloocan	120.9679	14.6495	Asia/Manila	PH
+Soweto	27.8585	-26.2678	Africa/Johannesburg	ZA
+Semarang	110.4208	-6.9931	Asia/Jakarta	ID
+Puebla	-98.2072	19.0478	America/Mexico_City	MX
+Barcelona	2.159	41.3888	Europe/Madrid	ES
+Patna	85.1356	25.5941	Asia/Kolkata	IN
+Mosul	43.1189	36.335	Asia/Baghdad	IQ
+Kallakurichi	78.9592	11.7338	Asia/Kolkata	IN
+Kampala	32.5822	0.3163	Africa/Kampala	UG
+Changshu	120.7422	31.6461	Asia/Shanghai	CN
+Rabat	-6.8326	34.0132	Africa/Casablanca	MA
+Recife	-34.8811	-8.0539	America/Recife	BR
+Phoenix	-112.074	33.4484	America/Phoenix	US
+Suzhou	116.9789	33.6361	Asia/Shanghai	CN
+Ecatepec de Morelos	-99.0486	19.6001	America/Mexico_City	MX
+Lu’an	116.5169	31.7356	Asia/Shanghai	CN	Lu'an
+Valencia	-68.0004	10.1615	America/Caracas	VE
+Ludhiana	75.8538	30.912	Asia/Kolkata	IN
+Yancheng	120.1573	33.3575	Asia/Shanghai	CN
+Novosibirsk	82.9317	55.0226	Asia/Novosibirsk	RU
+Erbil	44.0094	36.1912	Asia/Baghdad	IQ
+Fukuoka	130.4167	33.6	Asia/Tokyo	JP
+Taizhou	119.9081	32.4907	Asia/Shanghai	CN
+Daqing	125.0	46.5833	Asia/Shanghai	CN
+Kisangani	25.191	0.5153	Africa/Lubumbashi	CD
+Manila	120.9822	14.6042	Asia/Manila	PH
+Wuhu	118.4295	31.3526	Asia/Shanghai	CN
+Santiago de Querétaro	-100.3881	20.5881	America/Mexico_City	MX	Santiago de Queretaro
+Dazhou	107.4631	31.2106	Asia/Shanghai	CN
+León de los Aldama	-101.6825	21.1218	America/Mexico_City	MX	Leon de los Aldama
+Makkah	39.8256	21.4266	Asia/Riyadh	SA
+Philadelphia	-75.1636	39.9524	America/New_York	US
+Phnom Penh	104.916	11.5625	Asia/Phnom_Penh	KH
+Guilin	110.2964	25.2802	Asia/Shanghai	CN
+Damascus	36.2913	33.5102	Asia/Damascus	SY
+Quetta	67.0014	30.1841	Asia/Karachi	PK
+Zhaoqing	112.4609	23.0489	Asia/Shanghai	CN
+Onitsha	6.7857	6.1498	Africa/Lagos	NG
+Mianyang	104.6817	31.4678	Asia/Shanghai	CN
+Auckland	174.7635	-36.8485	Pacific/Auckland	NZ
+Isfahan	51.6746	32.6525	Asia/Tehran	IR
+Wanzhou	108.3959	30.7645	Asia/Shanghai	CN
+Astana	71.446	51.1801	Asia/Almaty	KZ
+Harare	31.0534	-17.8277	Africa/Harare	ZW
+Monrovia	-10.7969	6.3005	Africa/Monrovia	LR
+Putian	119.0103	25.4394	Asia/Shanghai	CN
+Kawasaki	139.7172	35.5206	Asia/Tokyo	JP
+Goiânia	-49.2539	-16.6786	America/Sao_Paulo	BR	Goiania
+San Antonio	-98.4936	29.4241	America/Chicago	US
+Kobe	135.183	34.6913	Asia/Tokyo	JP
+Jinzhou	121.1417	41.1078	Asia/Shanghai	CN
+Ciudad Juárez	-106.4608	31.7202	America/Ciudad_Juarez	MX	Ciudad Juarez
+Cần Thơ	105.7883	10.0371	Asia/Ho_Chi_Minh	VN	Can Tho
+Khulna	89.5644	22.8098	Asia/Dhaka	BD
+Belém	-48.5044	-1.4558	America/Belem	BR	Belem
+Yekaterinburg	60.6153	56.8573	Asia/Yekaterinburg	RU
+Porto Alegre	-51.2302	-30.0328	America/Sao_Paulo	BR
+Manhattan	-73.9663	40.7834	America/New_York	US
+Nashik	73.791	19.9973	Asia/Kolkata	IN
+Taizhou	121.4331	28.6627	Asia/Shanghai	CN
+Asunción	-57.647	-25.2865	America/Asuncion	PY	Asuncion
+Yiwu	120.0768	29.3151	Asia/Shanghai	CN
+Zapopan	-103.3874	20.7211	America/Mexico_City	MX
+Makassar	119.4319	-5.1486	Asia/Makassar	ID
+Adelaide	138.5986	-34.9287	Australia/Adelaide	AU
+Quanzhou	118.5858	24.9139	Asia/Shanghai	CN
+Madurai	78.1195	9.919	Asia/Kolkata	IN
+Jinhua	119.6442	29.1068	Asia/Shanghai	CN
+Kyoto	135.7538	35.0211	Asia/Tokyo	JP
+Cixi	121.2457	30.1764	Asia/Shanghai	CN
+Changde	111.6984	29.0321	Asia/Shanghai	CN
+Kuala Lumpur	101.6865	3.1412	Asia/Kuala_Lumpur	MY
+Kayseri	35.4853	38.7322	Europe/Istanbul	TR
+Kaifeng	114.3074	34.7986	Asia/Shanghai	CN
+Karaj	50.9915	35.8327	Asia/Tehran	IR
+Kathmandu	85.3206	27.7017	Asia/Kathmandu	NP
+Daejeon	127.3848	36.3502	Asia/Seoul	KR
+Baoji	107.237	34.3678	Asia/Shanghai	CN
+Suqian	118.2958	33.9492	Asia/Shanghai	CN
+Liuzhou	109.407	24.324	Asia/Shanghai	CN
+Tirunelveli	77.6838	8.7274	Asia/Kolkata	IN
+Konya	32.4846	37.8713	Europe/Istanbul	TR
+Zhangjiagang	120.5389	31.865	Asia/Shanghai	CN
+Agra	78.0167	27.1833	Asia/Kolkata	IN
+South Tangerang	106.7179	-6.2886	Asia/Jakarta	ID
+Tabriz	46.2919	38.08	Asia/Tehran	IR
+Kharkiv	36.2548	49.9818	Europe/Kyiv	UA
+Xinyang	114.0656	32.1228	Asia/Shanghai	CN
+Jinjiang	118.5742	24.8198	Asia/Shanghai	CN
+Faridabad	77.3132	28.4112	Asia/Kolkata	IN
+Bozhou	115.7703	33.8772	Asia/Shanghai	CN
+Qujing	103.7833	25.4833	Asia/Shanghai	CN
+San Diego	-117.1647	32.7157	America/Los_Angeles	US
+Gwangju	126.9156	35.1547	Asia/Seoul	KR
+Zhanjiang	110.3875	21.2339	Asia/Shanghai	CN
+Fushun	123.9436	41.8867	Asia/Shanghai	CN
+Rājkot	70.7932	22.2916	Asia/Kolkata	IN	Rajkot
+Luoyang	112.4368	34.6735	Asia/Shanghai	CN
+Guadalajara	-103.3475	20.6774	America/Mexico_City	MX
+The Bronx	-73.8664	40.8499	America/New_York	US
+Huế	107.5955	16.4619	Asia/Bangkok	VN	Hue
+Guankou	113.6271	28.1586	Asia/Shanghai	CN
+Milan	9.1895	45.4643	Europe/Rome	IT
+Najafgarh	76.9798	28.6092	Asia/Kolkata	IN
+Lianjiang	110.2817	21.6467	Asia/Shanghai	CN
+N'Djamena	15.0444	12.1067	Africa/Ndjamena	TD
+Handan	114.4876	36.61	Asia/Shanghai	CN
+Bannu	70.604	32.9853	Asia/Karachi	PK
+Yichang	111.2847	30.7144	Asia/Shanghai	CN
+Antananarivo	47.5361	-18.9137	Indian/Antananarivo	MG
+Heze	115.4736	35.2393	Asia/Shanghai	CN
+Guarulhos	-46.5333	-23.4628	America/Sao_Paulo	BR
+Abobo	-4.0159	5.4161	Africa/Abidjan	CI
+Jamshedpur	86.1855	22.8028	Asia/Kolkata	IN
+Douala	9.7043	4.0483	Africa/Douala	CM
+Antalya	30.6956	36.9081	Europe/Istanbul	TR
+Tbilisi	44.8341	41.6914	Asia/Tbilisi	GE
+Basrah	47.7804	30.5085	Asia/Baghdad	IQ
+Dallas	-96.8067	32.7831	America/Chicago	US
+Saitama	139.6566	35.9081	Asia/Tokyo	JP
+Niamey	2.1098	13.5137	Africa/Niamey	NE
+Liupanshui	104.8333	26.5944	Asia/Shanghai	CN
+Taguig	121.0792	14.5243	Asia/Manila	PH
+Maoming	110.9136	21.6663	Asia/Shanghai	CN
+Calgary	-114.0853	51.0501	America/Edmonton	CA
+Tripoli	13.1873	32.8874	Africa/Tripoli	LY
+Madinah	39.6142	24.4686	Asia/Riyadh	SA
+Yaoundé	11.5167	3.8667	Africa/Douala	CM	Yaounde
+Batam	104.0249	1.1494	Asia/Jakarta	ID
+Qinzhou	108.6506	21.9825	Asia/Shanghai	CN
+Luohe	114.0326	33.5742	Asia/Shanghai	CN
+Xiangyang	112.1448	32.0422	Asia/Shanghai	CN
+Yangjiang	111.9627	21.8556	Asia/Shanghai	CN
+Yixing	119.8202	31.3606	Asia/Shanghai	CN
+Pimpri	73.807	18.6229	Asia/Kolkata	IN
+Da Nang	108.2208	16.0678	Asia/Ho_Chi_Minh	VN
+Amman	35.945	31.9552	Asia/Amman	JO
+Budta	124.4397	7.2042	Asia/Manila	PH
+Belgrade	20.4651	44.804	Europe/Belgrade	RS
+Biên Hòa	106.8243	10.9447	Asia/Ho_Chi_Minh	VN	Bien Hoa
+Kananga	22.4166	-5.8962	Africa/Lubumbashi	CD
+Qingpu	121.1141	31.1539	Asia/Shanghai	CN
+Montevideo	-56.1882	-34.9033	America/Montevideo	UY
+Xuchang	113.863	34.0319	Asia/Shanghai	CN
+Kalyān	73.1355	19.2437	Asia/Kolkata	IN	Kalyan
+Zigong	104.7769	29.3416	Asia/Shanghai	CN
+Nizhniy Novgorod	44.002	56.3287	Europe/Moscow	RU
+Jepara	110.671	-6.5924	Asia/Jakarta	ID
+Maputo	32.5832	-25.9655	Africa/Maputo	MZ
+Xuzhou	117.2839	34.2044	Asia/Shanghai	CN
+Dammam	50.1033	26.4344	Asia/Riyadh	SA
+Neijiang	105.0622	29.5835	Asia/Shanghai	CN
+Shiraz	52.5311	29.6103	Asia/Tehran	IR
+Heshan	112.3473	28.5694	Asia/Shanghai	CN
+Dombivali	73.0833	19.2167	Asia/Kolkata	IN
+Kazan	49.1221	55.7887	Europe/Moscow	RU
+Jining	116.5814	35.405	Asia/Shanghai	CN
+Barquisimeto	-69.357	10.0647	America/Caracas	VE
+Shubrā al Khaymah	31.2505	30.1251	Africa/Cairo	EG	Shubra al Khaymah
+Putuo	121.3897	31.251	Asia/Shanghai	CN
+Port-au-Prince	-72.3388	18.5435	America/Port-au-Prince	HT
+Suwon	127.0316	37.2782	Asia/Seoul	KR
+Liaocheng	116.0025	36.4506	Asia/Shanghai	CN
+Jinzhong	112.7547	37.684	Asia/Shanghai	CN
+Callao	-77.1345	-12.0516	America/Lima	PE
+Meerut	77.7064	28.98	Asia/Kolkata	IN
+Virār	72.8114	19.4559	Asia/Kolkata	IN	Virar
+Nowrangapur	82.5483	19.2311	Asia/Kolkata	IN
+Karbala	44.0249	32.616	Asia/Baghdad	IQ
+Changzhi	113.1053	36.1839	Asia/Shanghai	CN
+Tianshui	105.7424	34.5795	Asia/Shanghai	CN
+Sadr City	44.4583	33.3889	Asia/Baghdad	IQ
+Yangpu	121.519	31.2619	Asia/Shanghai	CN
+Mombasa	39.6636	-4.0547	Africa/Nairobi	KE
+Mandalay	96.0836	21.9747	Asia/Yangon	MM
+Srinagar	74.8055	34.0857	Asia/Kolkata	IN
+Barranquilla	-74.7813	10.9685	America/Bogota	CO
+Chelyabinsk	61.4288	55.1611	Asia/Yekaterinburg	RU
+Mérida	-89.6232	20.967	America/Merida	MX	Merida
+Hiroshima	132.45	34.4	Asia/Tokyo	JP
+Shymkent	69.6004	42.3099	Asia/Almaty	KZ
+Santiago de los Caballeros	-70.6908	19.4504	America/Santo_Domingo	DO
+Weinan	109.5089	34.5035	Asia/Shanghai	CN
+Ghāziābād	77.4391	28.6654	Asia/Kolkata	IN	Ghaziabad
+Matola	32.4589	-25.9622	Africa/Maputo	MZ
+Dhanbad	86.4299	23.7976	Asia/Kolkata	IN
+Arequipa	-71.5375	-16.399	America/Lima	PE
+Fes	-5.0003	34.0331	Africa/Casablanca	MA
+Gustavo Adolfo Madero	-99.1107	19.4939	America/Mexico_City	MX
+Nouakchott	-15.9785	18.0858	Africa/Nouakchott	MR
+Jiaxing	120.75	30.7522	Asia/Shanghai	CN
+Aurangabad	75.3423	19.8776	Asia/Kolkata	IN
+Zhongwei	105.1907	37.5113	Asia/Shanghai	CN
+Omsk	73.3686	54.9924	Asia/Omsk	RU
+Pikine	-17.3907	14.7646	Africa/Dakar	SN
+Pekanbaru	101.4417	0.5167	Asia/Jakarta	ID
+Panjin	122.0739	41.121	Asia/Shanghai	CN
+Varanasi	83.0104	25.3167	Asia/Kolkata	IN
+Jiujiang	116.0021	29.7048	Asia/Shanghai	CN
+Samara	50.1355	53.2077	Europe/Samara	RU
+Aba	7.3667	5.1066	Africa/Lagos	NG
+Amritsar	74.8753	31.6223	Asia/Kolkata	IN
+Birmingham	-1.8998	52.4814	Europe/London	GB
+Copenhagen	12.5655	55.6759	Europe/Copenhagen	DK	København
+Sofia	23.3241	42.6975	Europe/Sofia	BG
+Anyang	114.3828	36.096	Asia/Shanghai	CN
+Yerevan	44.5126	40.1776	Asia/Yerevan	AM
+Vijayawada	80.6466	16.5074	Asia/Kolkata	IN
+Fengxiang	121.4678	30.8584	Asia/Shanghai	CN
+Bijie	105.2863	27.3019	Asia/Shanghai	CN
+Monterrey	-100.3172	25.6843	America/Monterrey	MX
+Kigali	30.0588	-1.95	Africa/Kigali	RW
+Rostov-on-Don	39.7077	47.22	Europe/Moscow	RU
+Zhuzhou	113.15	27.8333	Asia/Shanghai	CN
+Rui’an	120.6586	27.7761	Asia/Shanghai	CN	Rui'an
+Malingao	124.475	7.1608	Asia/Manila	PH
+Touba	-15.8753	14.8623	Africa/Dakar	SN
+Ufa	55.9678	54.7431	Asia/Yekaterinburg	RU
+Ranchi	85.3094	23.3432	Asia/Kolkata	IN
+Zoucheng	116.9656	35.4006	Asia/Shanghai	CN
+Shangrao	117.9429	28.4518	Asia/Shanghai	CN
+Lilongwe	33.7873	-13.9669	Africa/Blantyre	MW
+Huaibei	116.7917	33.9744	Asia/Shanghai	CN
+Maiduguri	13.1571	11.8469	Africa/Lagos	NG
+Xuhui	121.4471	31.1959	Asia/Shanghai	CN
+Meishan	103.837	30.0439	Asia/Shanghai	CN
+Mwanza	32.9	-2.5167	Africa/Dar_es_Salaam	TZ
+Ulsan	129.3124	35.5392	Asia/Seoul	KR
+Sendai	140.8667	38.2667	Asia/Tokyo	JP
+Krasnoyarsk	92.9314	56.0374	Asia/Krasnoyarsk	RU
+Fuzhou	116.3333	27.96	Asia/Shanghai	CN
+Bandar Lampung	105.2611	-5.4292	Asia/Jakarta	ID
+Guigang	109.5947	23.116	Asia/Shanghai	CN
+Oslo	10.7461	59.9127	Europe/Oslo	NO
+Jabalpur	79.9501	23.167	Asia/Kolkata	IN
+Ilorin	4.5421	8.4966	Africa/Lagos	NG
+Aden	45.0385	12.7796	Asia/Aden	YE
+Bogor	106.7892	-6.5944	Asia/Jakarta	ID
+Ciudad Nezahualcoyotl	-99.0148	19.4006	America/Mexico_City	MX
+Hengyang	112.6189	26.8895	Asia/Shanghai	CN
+Prayagraj	81.8432	25.4448	Asia/Kolkata	IN
+Trujillo	-79.03	-8.116	America/Lima	PE
+Visakhapatnam	83.2016	17.6801	Asia/Kolkata	IN
+Goyang-si	126.835	37.6564	Asia/Seoul	KR
+Yulin	110.1469	22.6305	Asia/Shanghai	CN
+Jodhpur	73.0059	26.2684	Asia/Kolkata	IN
+Gwalior	78.1734	26.2298	Asia/Kolkata	IN
+Jingzhou	112.1903	30.3503	Asia/Shanghai	CN
+Gqeberha	25.6149	-33.9611	Africa/Johannesburg	ZA
+Voronezh	39.192	51.6683	Europe/Moscow	RU
+Xinxiang	113.8015	35.1903	Asia/Shanghai	CN
+Yichun	114.4	27.8333	Asia/Shanghai	CN
+Sokoto	5.2432	13.0627	Africa/Lagos	NG
+Jos	8.8921	9.9285	Africa/Lagos	NG
+Tangier	-5.7998	35.7673	Africa/Casablanca	MA
+Xianyang	108.7026	34.3378	Asia/Shanghai	CN
+Mexicali	-115.4545	32.6278	America/Tijuana	MX
+Pointe-Noire	11.8635	-4.7761	Africa/Brazzaville	CG
+Maceió	-35.7353	-9.6658	America/Maceio	BR	Maceio
+Campinas	-47.0608	-22.9056	America/Sao_Paulo	BR
+Sanya	109.5095	18.2543	Asia/Shanghai	CN
+Rangpur	89.2517	25.7466	Asia/Dhaka	BD
+Kirkuk	44.3922	35.4681	Asia/Baghdad	IQ
+Ashgabat	58.3833	37.95	Asia/Ashgabat	TM
+Shaoguan	113.5833	24.8	Asia/Shanghai	CN
+Howrah	88.3186	22.5769	Asia/Kolkata	IN
+Raipur	81.6333	21.2333	Asia/Kolkata	IN
+Changwon	128.6811	35.2281	Asia/Seoul	KR
+Longyan	117.0178	25.0749	Asia/Shanghai	CN
+Köln	6.95	50.9333	Europe/Berlin	DE	Koeln
+Dublin	-6.2489	53.3331	Europe/Dublin	IE
+Tiruchirappalli	78.6965	10.8155	Asia/Kolkata	IN
+Yongzhou	111.6131	26.4239	Asia/Shanghai	CN
+Brussels	4.3488	50.8505	Europe/Brussels	BE
+Zamboanga	122.0739	6.9103	Asia/Manila	PH
+Ottawa	-75.6981	45.4112	America/Toronto	CA
+Huzhou	120.0933	30.8703	Asia/Shanghai	CN
+Xinyi	110.9475	22.373	Asia/Shanghai	CN
+Volgograd	44.4976	48.7138	Europe/Volgograd	RU
+Khartoum North	32.5346	15.6493	Africa/Khartoum	SD
+Edmonton	-113.4687	53.5501	America/Edmonton	CA
+Wuwei	102.632	37.9267	Asia/Shanghai	CN
+Jacksonville	-81.6556	30.3322	America/New_York	US
+Fort Worth	-97.3208	32.7254	America/Chicago	US
+Yishui	118.6281	35.7847	Asia/Shanghai	CN
+Hanzhong	107.0221	33.0751	Asia/Shanghai	CN
+Hezhou	111.5667	24.4036	Asia/Shanghai	CN
+Kota	75.8391	25.1825	Asia/Kolkata	IN
+Zhu Cheng City	119.4026	35.995	Asia/Shanghai	CN
+Dongying	118.4917	37.4627	Asia/Shanghai	CN
+Luzhou	105.4257	28.8903	Asia/Shanghai	CN
+San Jose	-121.895	37.3394	America/Los_Angeles	US
+Sholapur	75.9104	17.6715	Asia/Kolkata	IN
+Marrakesh	-7.9999	31.6342	Africa/Casablanca	MA
+Guatemala City	-90.5133	14.6407	America/Guatemala	GT
+Meizhou	116.1177	24.2886	Asia/Shanghai	CN
+Yueyang	113.0948	29.3745	Asia/Shanghai	CN
+Laiwu	117.6569	36.1928	Asia/Shanghai	CN
+Lviv	24.0232	49.8383	Europe/Kyiv	UA
+Esenyurt	28.6773	41.027	Europe/Istanbul	TR
+Perm	56.2502	58.0105	Asia/Yekaterinburg	RU
+Zaria	7.7227	11.1113	Africa/Lagos	NG
+Chiba	140.1167	35.6	Asia/Tokyo	JP
+Pingdingshan	113.3155	33.7309	Asia/Shanghai	CN
+Ciudad Guayana	-62.641	8.3512	America/Caracas	VE
+Sargodha	72.6742	32.0859	Asia/Karachi	PK
+Dnipro	35.0407	48.4666	Europe/Kyiv	UA
+Austin	-97.7431	30.2672	America/Chicago	US
+Managua	-86.2504	12.1328	America/Managua	NI
+Bengbu	117.3608	32.9408	Asia/Shanghai	CN
+Salé	-6.7985	34.0531	Africa/Casablanca	MA	Sale
+Jerusalem	35.2163	31.769	Asia/Jerusalem	IL
+Chandigarh	76.7884	30.7363	Asia/Kolkata	IN
+Feicheng	116.7658	36.2486	Asia/Shanghai	CN
+Cebu City	123.8907	10.3167	Asia/Manila	PH
+Sanhe	117.0689	39.9805	Asia/Shanghai	CN
+Guli	120.0331	28.8816	Asia/Shanghai	CN
+Tiruppur	77.3546	11.1154	Asia/Kolkata	IN
+Guwahati	91.7458	26.1844	Asia/Kolkata	IN
+Xiangtan	112.9	27.85	Asia/Shanghai	CN
+Linfen	111.5189	36.0889	Asia/Shanghai	CN
+Victoria	114.1442	22.2875	Asia/Hong_Kong	HK
+Zhenjiang	119.4551	32.2109	Asia/Shanghai	CN
+Enugu	7.4988	6.4413	Africa/Lagos	NG
+Rosario	-60.6393	-32.9468	America/Argentina/Cordoba	AR
+Sulţānah	39.5857	24.4926	Asia/Riyadh	SA	Sultanah
+Huludao	120.8355	40.7524	Asia/Shanghai	CN
+Hubballi	75.1338	15.3478	Asia/Kolkata	IN
+Padang	100.3543	-0.9492	Asia/Jakarta	ID
+Kitakyushu	130.8503	33.8518	Asia/Tokyo	JP
+Taiz	44.0209	13.5795	Asia/Aden	YE
+Kingston	-76.7936	17.997	America/Jamaica	JM
+Baoshan	99.1637	25.1163	Asia/Shanghai	CN
+Chihuahua	-106.0889	28.6353	America/Chihuahua	MX
+Nay Pyi Taw	96.1297	19.745	Asia/Yangon	MM
+Eskişehir	30.5206	39.7767	Europe/Istanbul	TR	Eskisehir
+Mysuru	76.6393	12.2979	Asia/Kolkata	IN
+Chengde	117.9588	40.9519	Asia/Shanghai	CN
+Salem	78.1554	11.6538	Asia/Kolkata	IN
+São Luís	-44.3028	-2.5297	America/Fortaleza	BR	Sao Luis
+Seongnam-si	127.1378	37.4386	Asia/Seoul	KR
+Cartagena	-75.4933	10.3982	America/Bogota	CO
+Antipolo	121.1225	14.6258	Asia/Manila	PH
+Columbus	-82.9988	39.9612	America/New_York	US
+Sialkot	74.5313	32.4927	Asia/Karachi	PK
+Charlotte	-80.8431	35.2271	America/New_York	US
+Laibin	109.2222	23.7474	Asia/Shanghai	CN
+Warri	5.7501	5.5174	Africa/Lagos	NG
+Naples	14.2681	40.8522	Europe/Rome	IT
+Xiaogan	113.9222	30.9269	Asia/Shanghai	CN
+Wuchuan	110.7659	21.4571	Asia/Shanghai	CN
+Odesa	30.7438	46.4857	Europe/Kyiv	UA
+Campo Grande	-54.6464	-20.4428	America/Campo_Grande	BR
+Ziyang	104.6481	30.1211	Asia/Shanghai	CN
+Bobo-Dioulasso	-4.2949	11.1806	Africa/Ouagadougou	BF
+Bahawalpur	71.6752	29.3978	Asia/Karachi	PK
+Quzhou	118.8686	28.9594	Asia/Shanghai	CN
+Blantyre	35.0085	-15.785	Africa/Blantyre	MW
+Donetsk	37.8022	48.023	Europe/Kyiv	UA
+Qom	50.8764	34.6401	Asia/Tehran	IR
+Bishkek	74.59	42.87	Asia/Bishkek	KG
+Abū Ghurayb	44.1848	33.3056	Asia/Baghdad	IQ	Abu Ghurayb
+Krasnodar	38.9818	45.0453	Europe/Moscow	RU
+Natal	-35.2094	-5.795	America/Fortaleza	BR
+Pingxiang	113.8535	27.6167	Asia/Shanghai	CN
+Malang	112.6304	-7.9797	Asia/Jakarta	ID
+Cancún	-86.8466	21.1743	America/Cancun	MX	Cancun
+Indianapolis	-86.158	39.7684	America/Indiana/Indianapolis	US
+Gurugram	77.0263	28.4601	Asia/Kolkata	IN
+Bhubaneswar	85.8338	20.2724	Asia/Kolkata	IN
+El Alto	-68.161	-16.5043	America/La_Paz	BO
+Zhoushan	122.2049	29.9887	Asia/Shanghai	CN
+Qiqihar	123.9615	47.3392	Asia/Shanghai	CN
+Mulenvos	13.3344	-8.8669	Africa/Luanda	AO
+Sulaymaniyah	45.4329	35.565	Asia/Baghdad	IQ
+Marseille	5.3811	43.297	Europe/Paris	FR
+Bhiwandi	73.0588	19.3002	Asia/Kolkata	IN
+Soshanguve	28.0992	-25.4729	Africa/Johannesburg	ZA
+Laiyang	120.7136	36.9758	Asia/Shanghai	CN
+Daye	114.95	30.0833	Asia/Shanghai	CN
+Teresina	-42.8019	-5.0892	America/Fortaleza	BR
+Ankang	109.0172	32.68	Asia/Shanghai	CN
+Jalandhar	75.5792	31.3256	Asia/Kolkata	IN
+Rotterdam	4.4792	51.9225	Europe/Amsterdam	NL
+Langfang	116.7147	39.5208	Asia/Shanghai	CN
+Lhasa	91.1	29.65	Asia/Shanghai	CN
+Duque de Caxias	-43.3117	-22.7856	America/Sao_Paulo	BR
+Viana	13.375	-8.9055	Africa/Luanda	AO
+Jiaozuo	113.2391	35.2392	Asia/Shanghai	CN
+Samarinda	117.1458	-0.4917	Asia/Makassar	ID
+Benxi	123.765	41.2886	Asia/Shanghai	CN
+Wanxian	108.3741	30.816	Asia/Shanghai	CN
+Guang’an	106.637	30.4741	Asia/Shanghai	CN	Guang'an
+Johor Bahru	103.7578	1.4655	Asia/Kuala_Lumpur	MY
+Arifwala	73.0657	30.2906	Asia/Karachi	PK
+Pasig City	121.0614	14.5869	Asia/Manila	PH
+Cheongju-si	127.4897	36.6372	Asia/Seoul	KR
+Kanayannur	76.2667	9.9667	Asia/Kolkata	IN
+Tegucigalpa	-87.2068	14.0818	America/Tegucigalpa	HN
+Bucheon-si	126.7831	37.4989	Asia/Seoul	KR
+Thanh Hóa	105.7667	19.8	Asia/Bangkok	VN	Thanh Hoa
+Turin	7.6868	45.0705	Europe/Rome	IT
+Al Ain City	55.7606	24.1917	Asia/Dubai	AE
+Libreville	9.4536	0.3924	Africa/Libreville	GA
+Saratov	45.9901	51.5405	Europe/Saratov	RU
+Ulan Bator	106.8832	47.9077	Asia/Ulaanbaatar	MN
+Weihai	122.1136	37.5091	Asia/Shanghai	CN
+Takeo	104.785	10.9908	Asia/Phnom_Penh	KH
+Nova Iguaçu	-43.4511	-22.7592	America/Sao_Paulo	BR	Nova Iguacu
+Cochabamba	-66.1599	-17.3819	America/La_Paz	BO
+Ahvaz	48.6842	31.319	Asia/Tehran	IR
+Vientiane	102.6	17.9667	Asia/Vientiane	LA
+São Bernardo do Campo	-46.565	-23.6939	America/Sao_Paulo	BR	Sao Bernardo do Campo
+Shangyu	120.8711	30.0156	Asia/Shanghai	CN
+Xinyu	114.9334	27.8043	Asia/Shanghai	CN
+Pietermaritzburg	30.3928	-29.6168	Africa/Johannesburg	ZA
+Yibin	104.6399	28.7593	Asia/Shanghai	CN
+Naucalpan de Juárez	-99.2396	19.4785	America/Mexico_City	MX	Naucalpan de Juarez
+Kampung Baru Subang	101.5333	3.15	Asia/Kuala_Lumpur	MY
+Bouaké	-5.0303	7.6939	Africa/Abidjan	CI	Bouake
+Taicang	121.0939	31.4478	Asia/Shanghai	CN
+San Francisco	-122.4194	37.7749	America/Los_Angeles	US
+Sakai	135.4665	34.5822	Asia/Tokyo	JP
+Valencia	-0.3797	39.4739	Europe/Madrid	ES
+Jinshan	121.2937	30.8356	Asia/Shanghai	CN
+Chenzhou	113.0333	25.8	Asia/Shanghai	CN
+João Pessoa	-34.8631	-7.115	America/Fortaleza	BR	Joao Pessoa
+Bukavu	28.8428	-2.4908	Africa/Lubumbashi	CD
+Kraków	19.9366	50.0614	Europe/Warsaw	PL	Krakow
+Dandong	124.3947	40.1292	Asia/Shanghai	CN
+Barcelona	-64.6877	10.1384	America/Caracas	VE
+Bangui	18.555	4.3612	Africa/Bangui	CF
+Hermosillo	-110.9668	29.0887	America/Hermosillo	MX
+Bhayandar	72.8511	19.3016	Asia/Kolkata	IN
+Culiacán	-107.3942	24.8021	America/Mazatlan	MX	Culiacan
+Petaling Jaya	101.6067	3.1073	Asia/Kuala_Lumpur	MY
+Anqing	117.0472	30.5136	Asia/Shanghai	CN
+Oran	-0.6359	35.6991	Africa/Algiers	DZ
+Freetown	-13.2356	8.4871	Africa/Freetown	SL
+San Pedro Sula	-88.0259	15.5059	America/Tegucigalpa	HN
+Narela	77.0929	28.8527	Asia/Kolkata	IN
+Xingtai	114.4927	37.0622	Asia/Shanghai	CN
+Niigata	139.0412	37.9226	Asia/Tokyo	JP
+Muscat	58.4078	23.5841	Asia/Muscat	OM
+Zarqa	36.088	32.0727	Asia/Amman	JO
+Çankaya	32.8627	39.9179	Europe/Istanbul	TR	Cankaya
+Küçükçekmece	28.7712	40.991	Europe/Istanbul	TR	Kuecuekcekmece
+Hamamatsu	137.7333	34.7	Asia/Tokyo	JP
+Kolwezi	25.4667	-10.7148	Africa/Lubumbashi	CD
+Vinh	105.6923	18.6734	Asia/Bangkok	VN
+Thiruvananthapuram	76.9492	8.4855	Asia/Kolkata	IN
+Zhaotong	103.7167	27.3167	Asia/Shanghai	CN
+Panzhihua	101.7128	26.5851	Asia/Shanghai	CN
+Chuzhou	118.2978	32.3219	Asia/Shanghai	CN
+Seattle	-122.3321	47.6062	America/Los_Angeles	US
+Port Said	32.3019	31.2653	Africa/Cairo	EG
+Cúcuta	-72.5049	7.9074	America/Bogota	CO	Cucuta
+Homs	36.7256	34.724	Asia/Damascus	SY
+Xuancheng	118.7553	30.9525	Asia/Shanghai	CN
+Ibb	44.1833	13.9667	Asia/Aden	YE
+Tasikmalaya	108.2207	-7.3274	Asia/Jakarta	ID
+Nampula	39.2666	-15.1165	Africa/Maputo	MZ
+Bujumbura	29.3614	-3.3819	Africa/Bujumbura	BI
+Tyumen	65.5272	57.1522	Asia/Yekaterinburg	RU
+Erzurum	41.2769	39.9086	Europe/Istanbul	TR
+Anshun	105.9333	26.25	Asia/Shanghai	CN
+Dodoma	35.7395	-6.1722	Africa/Dar_es_Salaam	TZ
+Rajshahi	88.6011	24.374	Asia/Dhaka	BD
+Dera Ismail Khan	70.9017	31.8313	Asia/Karachi	PK
+Sorocaba	-47.4581	-23.5017	America/Sao_Paulo	BR
+Wuzhou	111.2885	23.4805	Asia/Shanghai	CN
+Ipoh	101.0829	4.5841	Asia/Kuala_Lumpur	MY
+Qinhuangdao	119.5894	39.941	Asia/Shanghai	CN
+Benghazi	20.0686	32.1149	Africa/Tripoli	LY
+Uberlândia	-48.2772	-18.9186	America/Sao_Paulo	BR	Uberlandia
+Alīgarh	78.0746	27.8815	Asia/Kolkata	IN	Aligarh
+Shaoyang	111.4621	27.2382	Asia/Shanghai	CN
+Malatya	38.3167	38.3502	Europe/Istanbul	TR
+Winnipeg	-97.147	49.8844	America/Winnipeg	CA
+Ōta	139.716	35.5613	Asia/Tokyo	JP	Ota
+Andijon	72.3507	40.7834	Asia/Tashkent	UZ
+Bareilly	79.4317	28.3668	Asia/Kolkata	IN
+Buraydah	43.975	26.326	Asia/Riyadh	SA
+Hegang	130.2903	47.3473	Asia/Shanghai	CN
+Morelia	-101.1844	19.7008	America/Mexico_City	MX
+Riga	24.1059	56.946	Europe/Riga	LV
+Zhuanghe	122.9911	39.7008	Asia/Shanghai	CN
+Amsterdam	4.8897	52.374	Europe/Amsterdam	NL
+Cagayan de Oro	124.6472	8.4822	Asia/Manila	PH
+Ma’anshan	118.5101	31.6858	Asia/Shanghai	CN	Ma'anshan
+Shah Alam	101.5328	3.0851	Asia/Kuala_Lumpur	MY
+Bağcılar	28.8567	41.039	Europe/Istanbul	TR	Bagcilar
+Shizuishan	106.3892	38.9808	Asia/Shanghai	CN
+Kumamoto	130.6918	32.8059	Asia/Tokyo	JP
+Oyo	3.9324	7.8537	Africa/Lagos	NG
+Serang	106.1542	-6.1153	Asia/Jakarta	ID
+Torreón	-103.419	25.5439	America/Monterrey	MX	Torreon
+Deyang	104.382	31.1302	Asia/Shanghai	CN
+Abeokuta	3.3451	7.1557	Africa/Lagos	NG
+Al Ḩudaydah	42.9545	14.7978	Asia/Aden	YE	Al Hudaydah
+Yangquan	113.5633	37.8575	Asia/Shanghai	CN
+Akure	5.1931	7.2526	Africa/Lagos	NG
+Denver	-104.9847	39.7392	America/Denver	US
+Osasco	-46.7917	-23.5325	America/Sao_Paulo	BR
+Kikolo	13.3338	-8.7815	Africa/Luanda	AO
+Maianga	13.237	-8.8469	Africa/Luanda	AO
+São José dos Campos	-45.8869	-23.1794	America/Sao_Paulo	BR	Sao Jose dos Campos
+Aihara	139.3167	35.6	Asia/Tokyo	JP
+Evaton	27.85	-26.5333	Africa/Johannesburg	ZA
+Valenzuela	120.9667	14.7	Asia/Manila	PH
+Muzaffarābād	73.4708	34.37	Asia/Karachi	PK	Muzaffarabad
+Okayama	133.9333	34.65	Asia/Tokyo	JP
+San Luis Potosí	-100.9714	22.1523	America/Monterrey	MX	San Luis Potosi
+Aguascalientes	-102.2843	21.8826	America/Mexico_City	MX
+General Santos	125.1717	6.1128	Asia/Manila	PH
+Zhumadian	114.0259	32.9838	Asia/Shanghai	CN
+Morādābād	78.7768	28.8389	Asia/Kolkata	IN	Moradabad
+Sagamihara	139.2417	35.5671	Asia/Tokyo	JP
+Mississauga	-79.6583	43.5789	America/Toronto	CA
+Namangan	71.6726	40.9983	Asia/Tashkent	UZ
+Zaporizhzhya	35.1171	47.8517	Europe/Kyiv	UA
+Zanzibar	39.1979	-6.1639	Africa/Dar_es_Salaam	TZ
+Saltillo	-100.9796	25.426	America/Monterrey	MX
+Latakia	35.7909	35.5312	Asia/Damascus	SY
+Warangal	79.5833	18.0	Asia/Kolkata	IN
+Paranaque City	121.0175	14.4816	Asia/Manila	PH
+Tolyatti	49.3461	53.5303	Europe/Samara	RU
+Santo Domingo Oeste	-70.0	18.5	America/Santo_Domingo	DO
+Santo Domingo Este	-69.8476	18.4851	America/Santo_Domingo	DO
+Battagram	73.0233	34.6772	Asia/Karachi	PK
+Suez	32.5263	29.9737	Africa/Cairo	EG
+Changzhi	111.7386	35.2089	Asia/Shanghai	CN
+Ribeirão Preto	-47.8103	-21.1775	America/Sao_Paulo	BR	Ribeirao Preto
+Agadir	-9.5982	30.4202	Africa/Casablanca	MA
+Sarajevo	18.3564	43.8486	Europe/Sarajevo	BA
+Balikpapan	116.8289	-1.2675	Asia/Makassar	ID
+Changning	121.421	31.2174	Asia/Shanghai	CN
+Bauchi	9.8439	10.3103	Africa/Lagos	NG
+Shizuoka	138.3833	34.9833	Asia/Tokyo	JP
+Tunis	10.1658	36.819	Africa/Tunis	TN
+Zhangjiakou	114.8714	40.7834	Asia/Shanghai	CN
+Washington	-77.0364	38.8951	America/New_York	US
+Nashville	-86.7844	36.1659	America/Chicago	US
+Fuxin	121.6589	42.0156	Asia/Shanghai	CN
+Ta’if	40.4158	21.2703	Asia/Riyadh	SA	Ta'if
+Changsha	112.6849	22.3812	Asia/Shanghai	CN
+Huangshi	115.0481	30.2471	Asia/Shanghai	CN
+Liaoyang	123.1731	41.2719	Asia/Shanghai	CN
+Hlaingthaya	96.0667	16.85	Asia/Yangon	MM
+Beira	34.8389	-19.8436	Africa/Maputo	MZ
+Hongkou	121.4892	31.25	Asia/Shanghai	CN
+Zaragoza	-0.8773	41.6561	Europe/Madrid	ES
+Sevilla	-5.9732	37.3828	Europe/Madrid	ES
+Baise	106.6268	23.8901	Asia/Shanghai	CN
+Pontianak	109.325	-0.0319	Asia/Pontianak	ID
+Situbondo	114.0098	-7.7062	Asia/Jakarta	ID
+Agege	3.3334	6.6156	Africa/Lagos	NG
+Binzhou	118.0167	37.3667	Asia/Shanghai	CN
+Oklahoma City	-97.5164	35.4676	America/Chicago	US
+Yuncheng	110.9928	35.0231	Asia/Shanghai	CN
+Dezhou	116.3671	37.4466	Asia/Shanghai	CN
+Dushanbe	68.779	38.5358	Asia/Dushanbe	TJ
+Cotonou	2.4183	6.3654	Africa/Porto-Novo	BJ
+El Paso	-106.4869	31.7587	America/Denver	US
+Gorakhpur	83.3689	26.7663	Asia/Kolkata	IN
+Guadalupe	-100.2591	25.6766	America/Monterrey	MX
+Wrocław	17.0301	51.1029	Europe/Warsaw	PL	Wroclaw
+Denpasar	115.2167	-8.65	Asia/Makassar	ID
+Guntur	80.4573	16.2997	Asia/Kolkata	IN
+Katsina	7.6018	12.9908	Africa/Lagos	NG
+Sanmenxia	111.1929	34.7808	Asia/Shanghai	CN
+E’zhou	114.8865	30.3961	Asia/Shanghai	CN	E'zhou
+Camama	13.2652	-8.9361	Africa/Luanda	AO
+Tabuk	36.5715	28.3998	Asia/Riyadh	SA
+Kitwe	28.2132	-12.8024	Africa/Lusaka	ZM
+Bulawayo	28.5833	-20.15	Africa/Harare	ZW
+Mudanjiang	129.6259	44.548	Asia/Shanghai	CN
+Aracaju	-37.0717	-10.9111	America/Maceio	BR
+Joinville	-48.8456	-26.3044	America/Sao_Paulo	BR
+Leshan	103.7639	29.5623	Asia/Shanghai	CN
+Santo André	-46.5383	-23.6639	America/Sao_Paulo	BR	Santo Andre
+Vancouver	-123.1193	49.2497	America/Vancouver	CA
+Rizhao	119.5291	35.4141	Asia/Shanghai	CN
+Helsinki	24.9354	60.1695	Europe/Helsinki	FI
+Cheonan	127.1522	36.8065	Asia/Seoul	KR
+Acapulco de Juárez	-99.9089	16.8494	America/Mexico_City	MX	Acapulco de Juarez
+Dongcun	121.1597	36.7767	Asia/Shanghai	CN
+Banjarmasin	114.5907	-3.3199	Asia/Makassar	ID
+Puducherry	79.8298	11.9338	Asia/Kolkata	IN
+Suining	105.5733	30.508	Asia/Shanghai	CN
+Brampton	-79.7663	43.6834	America/Toronto	CA
+Huangpu	121.4781	31.2378	Asia/Shanghai	CN
+Golfe	13.2617	-8.8664	Africa/Luanda	AO
+Puyang	115.0436	35.7564	Asia/Shanghai	CN
+Soacha	-74.2168	4.5794	America/Bogota	CO
+Boston	-71.0598	42.3584	America/New_York	US
+Tlalnepantla	-99.1954	19.5401	America/Mexico_City	MX
+Portland	-122.6762	45.5234	America/Los_Angeles	US
+Calumbo	13.4194	-9.1469	Africa/Luanda	AO
+Tlaquepaque	-103.2934	20.6412	America/Mexico_City	MX
+Frankfurt am Main	8.6842	50.1155	Europe/Berlin	DE
+Macau	113.5461	22.2006	Asia/Macau	MO
+Palermo	13.3636	38.1166	Europe/Rome	IT
+Izhevsk	53.1986	56.8522	Europe/Samara	RU
+Colombo	79.8487	6.9355	Asia/Colombo	LK
+Maturín	-63.1832	9.7457	America/Caracas	VE	Maturin
+Amravati	77.75	20.9333	Asia/Kolkata	IN
+Lingyuan	119.4011	41.24	Asia/Shanghai	CN
+Detroit	-83.0457	42.3314	America/Detroit	US
+Osogbo	4.557	7.771	Africa/Lagos	NG
+Mingguang	117.9638	32.7802	Asia/Shanghai	CN
+Bikaner	73.3149	28.0176	Asia/Kolkata	IN
+Jaboatão dos Guararapes	-35.0147	-8.1128	America/Recife	BR	Jaboatao dos Guararapes
+Hoji ya Henda	13.2897	-8.8052	Africa/Luanda	AO
+Las Vegas	-115.1372	36.175	America/Los_Angeles	US
+Hwaseong-si	126.8169	37.2068	Asia/Seoul	KR
+Gold Coast	153.4309	-28.0003	Australia/Brisbane	AU
+Łódź	19.4739	51.7706	Europe/Warsaw	PL	Lodz
+Jeonju	127.148	35.8248	Asia/Seoul	KR
+Chongming	121.6962	31.6185	Asia/Shanghai	CN
+Al Aḩmadī	48.0839	29.0769	Asia/Kuwait	KW	Al Ahmadi
+Cuenca	-78.9963	-2.8953	America/Guayaquil	EC
+Chisinau	28.8594	47.009	Europe/Chisinau	MD
+Likasi	26.7384	-10.983	Africa/Lubumbashi	CD
+Jambi City	103.6167	-1.6	Asia/Jakarta	ID
+Hebi	114.2862	35.7323	Asia/Shanghai	CN
+Comilla	91.185	23.4619	Asia/Dhaka	BD
+Tshikapa	20.7999	-6.4162	Africa/Lubumbashi	CD
+Chunian	73.9791	30.9662	Asia/Karachi	PK
+Kochi	76.2602	9.9399	Asia/Kolkata	IN
+Memphis	-90.049	35.1495	America/Chicago	US
+Jingmen	112.2047	31.0336	Asia/Shanghai	CN
+Barnaul	83.7279	53.362	Asia/Barnaul	RU
+Piura	-80.6572	-5.1819	America/Lima	PE
+Siping	124.3778	43.1614	Asia/Shanghai	CN
+Bhilai	81.4285	21.2092	Asia/Kolkata	IN
+Ndola	28.6366	-12.9587	Africa/Lusaka	ZM
+Contagem	-44.0536	-19.9317	America/Sao_Paulo	BR
+Ulyanovsk	48.3866	54.3282	Europe/Ulyanovsk	RU
+Djibouti	43.145	11.589	Africa/Djibouti	DJ
+Glasgow	-4.2576	55.8651	Europe/London	GB
+Panshan	122.0494	41.1881	Asia/Shanghai	CN
+Louisville	-85.7594	38.2542	America/Kentucky/Louisville	US
+Irkutsk	104.2908	52.2957	Asia/Irkutsk	RU
+Ansan-si	126.8219	37.3236	Asia/Seoul	KR
+Al Mansurah	31.3807	31.0364	Africa/Cairo	EG
+Kermanshah	47.065	34.3142	Asia/Tehran	IR
+Jiaozhou	120.0033	36.2839	Asia/Shanghai	CN
+Düsseldorf	6.7793	51.2232	Europe/Berlin	DE	Duesseldorf
+Suizhou	113.3631	31.7111	Asia/Shanghai	CN
+Villa Nueva	-90.5854	14.5251	America/Guatemala	GT
+Khabarovsk	135.0971	48.462	Asia/Vladivostok	RU
+Cuiabá	-56.0967	-15.5961	America/Cuiaba	BR	Cuiaba
+Arusha	36.6833	-3.3667	Africa/Dar_es_Salaam	TZ
+Feira de Santana	-38.9667	-12.2667	America/Bahia	BR
+Las Piñas	120.9828	14.4506	Asia/Manila	PH	Las Pinas
+Chizhou	117.4778	30.6613	Asia/Shanghai	CN
+Coyoacán	-99.1617	19.3467	America/Mexico_City	MX	Coyoacan
+Stuttgart	9.177	48.7823	Europe/Berlin	DE
+Ya'an	102.999	29.9852	Asia/Shanghai	CN
+Cuttack	85.8793	20.465	Asia/Kolkata	IN
+Borivli	72.8598	19.235	Asia/Kolkata	IN
+Chiclayo	-79.855	-6.7701	America/Lima	PE
+Yaroslavl	39.8737	57.6299	Europe/Moscow	RU
+Gothenburg	11.9668	57.7072	Europe/Stockholm	SE
+Kawaguchi	139.7107	35.8052	Asia/Tokyo	JP
+Bukit Rahman Putra	101.5608	3.2173	Asia/Kuala_Lumpur	MY
+Jhang Sadr	72.3169	31.2698	Asia/Karachi	PK
+Ha'il	41.6907	27.5219	Asia/Riyadh	SA
+Bhavnagar	72.1533	21.7629	Asia/Kolkata	IN
+Benoni	28.3208	-26.1885	Africa/Johannesburg	ZA
+Vladivostok	131.8735	43.1056	Asia/Vladivostok	RU
+Tuxtla	-93.1158	16.7536	America/Merida	MX
+Kryvyy Rih	33.394	47.9057	Europe/Kyiv	UA
+Sanming	117.6186	26.2486	Asia/Shanghai	CN
+Islamabad	73.0433	33.7215	Asia/Karachi	PK
+Sāngli	74.5642	16.8544	Asia/Kolkata	IN	Sangli
+Jamnagar	70.0667	22.4729	Asia/Kolkata	IN
+Lubango	13.4925	-14.9172	Africa/Luanda	AO
+Pokhara	83.9685	28.2669	Asia/Kathmandu	NP
+Shuangyashan	131.1327	46.6769	Asia/Shanghai	CN
+Borama	43.1828	9.9361	Africa/Mogadishu	SO
+Luancheng	114.6463	37.8845	Asia/Shanghai	CN
+Makhachkala	47.5003	42.9778	Europe/Moscow	RU
+Anyang-si	126.9269	37.3925	Asia/Seoul	KR
+Huambo	15.7392	-12.7761	Africa/Luanda	AO
+Samarkand	66.9644	39.6546	Asia/Samarkand	UZ
+Mengzi	103.3821	23.3678	Asia/Shanghai	CN
+Kagoshima	130.55	31.5667	Asia/Tokyo	JP
+Mukalla	49.1242	14.5425	Asia/Aden	YE
+Rasht	49.5886	37.2761	Asia/Tehran	IR
+Mar del Plata	-57.5562	-38.0004	America/Argentina/Buenos_Aires	AR
+Essen	7.0123	51.4566	Europe/Berlin	DE
+Al Maḩallah al Kubrá	31.1669	30.9706	Africa/Cairo	EG	Al Mahallah al Kubra
+Málaga	-4.4203	36.7202	Europe/Madrid	ES	Malaga
+Shekhupura	73.9856	31.7129	Asia/Karachi	PK
+Yingkou	122.2318	40.6647	Asia/Shanghai	CN
+Zhangzhou	117.6556	24.5133	Asia/Shanghai	CN
+Reynosa	-98.2846	26.08	America/Matamoros	MX
+Thuận An	106.7143	10.9239	Asia/Ho_Chi_Minh	VN	Thuan An
+Dortmund	7.466	51.5149	Europe/Berlin	DE
+Baltimore	-76.6122	39.2904	America/New_York	US
+Pelentong	103.824	1.5243	Asia/Kuala_Lumpur	MY
+Cimahi	107.5425	-6.8722	Asia/Jakarta	ID
+Londrina	-51.1628	-23.3103	America/Sao_Paulo	BR
+Bucaramanga	-73.1189	7.125	America/Bogota	CO
+Genoa	8.9444	44.4048	Europe/Rome	IT
+Hachiōji	139.3239	35.6558	Asia/Tokyo	JP	Hachioji
+Nha Trang	109.1943	12.2451	Asia/Ho_Chi_Minh	VN
+Malacca	102.2405	2.196	Asia/Kuala_Lumpur	MY
+Kerman	57.0788	30.2832	Asia/Tehran	IR
+Orūmīyeh	45.0761	37.5527	Asia/Tehran	IR	Orumiyeh
+Bahçelievler	28.863	41.001	Europe/Istanbul	TR	Bahcelievler
+Tanta	31.0019	30.7885	Africa/Cairo	EG
+Jammu	74.8617	32.7353	Asia/Kolkata	IN
+Iskandar Puteri	103.6232	1.3932	Asia/Kuala_Lumpur	MY
+Calamba	121.1653	14.2117	Asia/Manila	PH
+Tlalpan	-99.1621	19.2951	America/Mexico_City	MX
+Herāt	62.1997	34.3482	Asia/Kabul	AF	Herat
+Dongsheng	109.9776	39.8161	Asia/Shanghai	CN
+Gujrat	74.0754	32.5742	Asia/Karachi	PK
+Tomsk	84.9822	56.5005	Asia/Tomsk	RU
+Ümraniye	29.1248	41.0164	Europe/Istanbul	TR	UEmraniye
+Shihezi	86.0369	44.3023	Asia/Shanghai	CN
+Nakuru	36.0722	-0.3072	Africa/Nairobi	KE
+Hamilton	-79.8496	43.2501	America/Toronto	CA
+Irbid	35.85	32.5556	Asia/Amman	JO
+Manchester	-2.2374	53.4809	Europe/London	GB
+Kota Bharu	102.2433	6.1236	Asia/Kuala_Lumpur	MY
+Surrey	-122.8251	49.1063	America/Vancouver	CA
+Meknes	-5.5473	33.8935	Africa/Casablanca	MA
+Puente Alto	-70.5758	-33.6117	America/Santiago	CL
+Nyala	24.8807	12.0489	Africa/Khartoum	SD
+Xinmin	122.8253	41.9908	Asia/Shanghai	CN
+Dresden	13.7383	51.0509	Europe/Berlin	DE
+Orenburg	55.0988	51.7671	Asia/Yekaterinburg	RU
+Albuquerque	-106.6511	35.0845	America/Denver	US
+Bokāro	86.1516	23.6693	Asia/Kolkata	IN	Bokaro
+Asmara	38.9318	15.3381	Africa/Asmara	ER
+Sukkur	68.8589	27.7032	Asia/Karachi	PK
+Milwaukee	-87.9065	43.0389	America/Chicago	US
+Wenchang	110.8028	19.5516	Asia/Shanghai	CN
+Ile-Ife	4.5603	7.4824	Africa/Lagos	NG
+Gombe	11.1673	10.2897	Africa/Lagos	NG
+Hamhŭng	127.5364	39.9183	Asia/Pyongyang	KP	Hamhung
+Kemerovo	86.1043	55.3542	Asia/Novokuznetsk	RU
+Nasiriyah	46.2573	31.058	Asia/Baghdad	IQ
+Bloemfontein	26.214	-29.1211	Africa/Johannesburg	ZA
+Sheffield	-1.4659	53.383	Europe/London	GB
+Santiago de Cuba	-75.8217	20.0229	America/Havana	CU
+Cuautitlán Izcalli	-99.216	19.6439	America/Mexico_City	MX	Cuautitlan Izcalli
+Benguela	13.4027	-12.5767	Africa/Luanda	AO
+Chuxiong	101.5456	25.0364	Asia/Shanghai	CN
+Balbala	43.1067	11.5619	Africa/Djibouti	DJ
+Huaihua	110.004	27.5634	Asia/Shanghai	CN
+Sishui	117.2758	35.6489	Asia/Shanghai	CN
+Muntinlupa	121.0475	14.3903	Asia/Manila	PH
+Zahedan	60.8629	29.4963	Asia/Tehran	IR
+Banqiao	121.4672	25.0143	Asia/Taipei	TW
+Nanded	77.315	19.1602	Asia/Kolkata	IN
+Kozhikode	75.7804	11.248	Asia/Kolkata	IN
+Ulanqab	113.133	40.993	Asia/Shanghai	CN
+Pristina	21.1669	42.6727	Europe/Belgrade	XK
+Cabinda	12.1948	-5.562	Africa/Luanda	AO
+Ajegunle	3.3312	6.452	Africa/Lagos	NG
+Ogbia	6.3152	4.6884	Africa/Lagos	NG
+Jiamusi	130.3112	46.7971	Asia/Shanghai	CN
+Korla	86.1523	41.7606	Asia/Shanghai	CN
+Kolhāpur	74.2317	16.6956	Asia/Kolkata	IN	Kolhapur
+Porto Velho	-63.9039	-8.7619	America/Porto_Velho	BR
+San Miguel de Tucumán	-65.2105	-26.816	America/Argentina/Tucuman	AR	San Miguel de Tucuman
+Kuantan	103.326	3.8077	Asia/Kuala_Lumpur	MY
+Sevastopol	33.5213	44.608	Europe/Simferopol	UA
+Nellore	79.987	14.4499	Asia/Kolkata	IN
+Bremen	8.8072	53.0758	Europe/Berlin	DE
+Wanning	110.3841	18.7993	Asia/Shanghai	CN
+Owerri	7.0332	5.4836	Africa/Lagos	NG
+Kota Kuala Muda	100.3709	5.5882	Asia/Kuala_Lumpur	MY
+Sungai Petani	100.4877	5.647	Asia/Kuala_Lumpur	MY
+Xinzhou	112.7333	38.4092	Asia/Shanghai	CN
+Kotō	130.7454	32.7786	Asia/Tokyo	JP	Koto
+Kalaburagi	76.8376	17.3358	Asia/Kolkata	IN
+Tucson	-110.9265	32.2217	America/Phoenix	US
+Selayang Baru Utara	101.6668	3.2549	Asia/Kuala_Lumpur	MY
+Vilnius	25.2798	54.6892	Europe/Vilnius	LT
+Ajmer	74.6387	26.4521	Asia/Kolkata	IN
+Pingdu	119.9464	36.7844	Asia/Shanghai	CN
+Fresno	-119.7724	36.7477	America/Los_Angeles	US
+Mbeya	33.45	-8.9	Africa/Dar_es_Salaam	TZ
+Juiz de Fora	-43.3503	-21.7642	America/Sao_Paulo	BR
+Calabar	8.327	4.9589	Africa/Lagos	NG
+Oujda	-1.9086	34.6814	Africa/Casablanca	MA
+Novokuznetsk	87.136	53.7575	Asia/Novokuznetsk	RU
+Ryazan’	39.7041	54.627	Europe/Moscow	RU	Ryazan'
+Ji’an	114.9793	27.1172	Asia/Shanghai	CN	Ji'an
+Sahiwal	73.1019	30.6659	Asia/Karachi	PK
+Mersin	34.6389	36.812	Europe/Istanbul	TR
+Nilüfer	28.9157	40.214	Europe/Istanbul	TR	Niluefer
+Leeds	-1.5478	53.7965	Europe/London	GB
+Poznań	16.9299	52.4069	Europe/Warsaw	PL	Poznan
+Aqsu	80.2792	41.1842	Asia/Shanghai	CN
+Ebute Ikorodu	3.4882	6.6009	Africa/Lagos	NG
+Ananindeua	-48.3722	-1.3656	America/Belem	BR
+Tanggu	117.6469	39.0211	Asia/Shanghai	CN
+Pasir Gudang	103.9053	1.462	Asia/Kuala_Lumpur	MY
+Astrakhan	48.0408	46.3497	Europe/Astrakhan	RU
+Okara	73.4515	30.8103	Asia/Karachi	PK
+Nansana	32.5286	0.3639	Africa/Kampala	UG
+Kimhae	128.8811	35.2342	Asia/Seoul	KR
+Ar Raqqah	39.0079	35.9528	Asia/Damascus	SY
+Québec	-71.2145	46.8123	America/Toronto	CA	Quebec
+Cuauhtémoc	-99.1461	19.4451	America/Mexico_City	MX	Cuauhtemoc
+Shangluo	109.9306	33.8667	Asia/Shanghai	CN
+Himeji	134.7	34.8167	Asia/Tokyo	JP
+Ibagué	-75.2029	4.4357	America/Bogota	CO	Ibague
+Antwerp	4.4003	51.2205	Europe/Brussels	BE
+Assiut	31.1837	27.181	Africa/Cairo	EG
+Hamadān	48.5146	34.7992	Asia/Tehran	IR	Hamadan
+Qionghai	110.4642	19.2425	Asia/Shanghai	CN
+Aparecida de Goiânia	-49.2439	-16.8233	America/Sao_Paulo	BR	Aparecida de Goiania
+Cangzhou	116.8533	38.3112	Asia/Shanghai	CN
+Mohammadpur	88.5284	24.8984	Asia/Dhaka	BD
+Surakarta	110.8317	-7.5561	Asia/Jakarta	ID
+Yuanping	112.7575	38.7153	Asia/Shanghai	CN
+San Salvador	-89.1872	13.6893	America/El_Salvador	SV
+Beihai	109.1155	21.4835	Asia/Shanghai	CN
+Van	43.3832	38.4946	Europe/Istanbul	TR
+Sacramento	-121.4944	38.5816	America/Los_Angeles	US
+Thủ Đức	106.7721	10.8486	Asia/Ho_Chi_Minh	VN	Thu GJuc
+Üsküdar	29.0137	41.0227	Europe/Istanbul	TR	UEskuedar
+Penza	45.0108	53.1957	Europe/Moscow	RU
+Mazār-e Sharīf	67.1109	36.709	Asia/Kabul	AF	Mazar-e Sharif
+Kandahār	65.7101	31.6133	Asia/Kabul	AF	Kandahar
+Hengshui	115.6835	37.7391	Asia/Shanghai	CN
+Dehradun	78.0339	30.3244	Asia/Kolkata	IN
+Erode	77.7274	11.3428	Asia/Kolkata	IN
+Lyon	4.8479	45.7491	Europe/Paris	FR
+Salta	-65.42	-24.8065	America/Argentina/Salta	AR
+Serra	-40.3078	-20.1286	America/Sao_Paulo	BR
+Esenler	28.8762	41.0435	Europe/Istanbul	TR
+Daxing’anling	124.7124	52.3338	Asia/Shanghai	CN	Daxing'anling
+Qui Nhon	109.2237	13.7765	Asia/Ho_Chi_Minh	VN
+Al Fayyum	30.8418	29.31	Africa/Cairo	EG
+Durgapur	87.308	23.5158	Asia/Kolkata	IN
+Utsunomiya	139.8833	36.5667	Asia/Tokyo	JP
+Victoria de Durango	-104.6576	24.0203	America/Monterrey	MX
+Belford Roxo	-43.3994	-22.7642	America/Sao_Paulo	BR
+Lisbon	-9.1498	38.7251	Europe/Lisbon	PT	Lisboa
+Rahim Yar Khan	70.3034	28.4199	Asia/Karachi	PK
+Ulhasnagar	73.15	19.2167	Asia/Kolkata	IN
+Guangyuan	105.823	32.442	Asia/Shanghai	CN
+Loni	77.2902	28.7514	Asia/Kolkata	IN
+Siliguri	88.4285	26.71	Asia/Kolkata	IN
+Nuremberg	11.0775	49.4542	Europe/Berlin	DE
+Niterói	-43.1036	-22.8833	America/Sao_Paulo	BR	Niteroi
+Ujjain	75.7764	23.1824	Asia/Kolkata	IN
+Hannover	9.7332	52.3705	Europe/Berlin	DE
+Edinburgh	-3.1965	55.9521	Europe/London	GB
+Macapá	-51.0664	0.0389	America/Belem	BR	Macapa
+Xianning	114.322	29.8435	Asia/Shanghai	CN
+Toulouse	1.4437	43.6043	Europe/Paris	FR
+Thembisa	28.2268	-25.9964	Africa/Johannesburg	ZA
+Carrefour	-72.4	18.5333	America/Port-au-Prince	HT
+Matsuyama	132.7657	33.8392	Asia/Tokyo	JP
+Bilimora	72.9613	20.7696	Asia/Kolkata	IN
+Kasur	74.4502	31.1187	Asia/Karachi	PK
+Atlanta	-84.388	33.749	America/New_York	US
+Heroica Matamoros	-97.5042	25.8797	America/Matamoros	MX
+Makati City	121.0327	14.5503	Asia/Manila	PH
+Tonghua	125.9264	41.7197	Asia/Shanghai	CN
+Mianzhu, Deyang, Sichuan	104.2206	31.3379	Asia/Shanghai	CN
+Naberezhnyye Chelny	52.4196	55.7372	Europe/Moscow	RU
+Lipetsk	39.5515	52.5876	Europe/Moscow	RU
+Kikwit	18.8162	-5.041	Africa/Kinshasa	CD
+Florianópolis	-48.5492	-27.5967	America/Sao_Paulo	BR	Florianopolis
+Banan	106.54	29.3786	Asia/Shanghai	CN
+Newcastle	151.7801	-32.9295	Australia/Sydney	AU
+Tuen Mun	113.9716	22.3917	Asia/Hong_Kong	HK
+Zhangye	100.4517	38.9342	Asia/Shanghai	CN
+Kirov	49.6578	58.5981	Europe/Kirov	RU
+Kashgar	75.9868	39.4672	Asia/Shanghai	CN
+Mukim Pulai	103.6667	1.5333	Asia/Kuala_Lumpur	MY
+Najrān	44.1277	17.4933	Asia/Riyadh	SA	Najran
+Zhoukou	114.6499	33.6147	Asia/Shanghai	CN
+Leipzig	12.3713	51.3396	Europe/Berlin	DE
+Pingliang	106.6861	35.5392	Asia/Shanghai	CN
+Duisburg	6.7652	51.4325	Europe/Berlin	DE
+Āsansol	86.9833	23.6833	Asia/Kolkata	IN	Asansol
+Arāk	49.6981	34.0949	Asia/Tehran	IR	Arak
+Maipú	-70.7651	-33.5142	America/Santiago	CL	Maipu
+Homyel'	30.9754	52.4345	Europe/Minsk	BY
+Aktobe	57.2072	50.2797	Asia/Aqtobe	KZ
+Kota Kinabalu	116.0724	5.9749	Asia/Kuching	MY
+Talatona	13.1856	-8.9178	Africa/Luanda	AO
+Kota Damansara	101.5802	3.1545	Asia/Kuala_Lumpur	MY
+Kampung Larkin Lama	103.744	1.5024	Asia/Kuala_Lumpur	MY
+Jalalpur Pirwala	71.222	29.5051	Asia/Karachi	PK
+Miami	-80.1937	25.7743	America/New_York	US
+Skopje	21.4314	41.9965	Europe/Skopje	MK
+Juba	31.5825	4.8517	Africa/Juba	SS
+Bissau	-15.5977	11.8636	Africa/Bissau	GW
+Bratislava	17.1067	48.1482	Europe/Bratislava	SK	Pozsony
+Tirana	19.8187	41.3274	Europe/Tirane	AL
+San Juan	-66.1057	18.4663	America/Puerto_Rico	PR
+Zürich	8.55	47.3667	Europe/Zurich	CH	Zurich
+Panama City	-79.5197	8.9936	America/Panama	PA
+Brno	16.608	49.1952	Europe/Prague	CZ
+Szczecin	14.553	53.4289	Europe/Warsaw	PL
+Bologna	11.3387	44.4938	Europe/Rome	IT
+Tallinn	24.7535	59.437	Europe/Tallinn	EE
+Windhoek	17.0832	-22.5594	Africa/Windhoek	NA
+Wellington	174.7756	-41.2866	Pacific/Auckland	NZ
+Canberra	149.1281	-35.2835	Australia/Sydney	AU
+Florence	11.2463	43.7792	Europe/Rome	IT
+Hrodna	23.8289	53.6758	Europe/Minsk	BY
+Maseru	27.4833	-29.3167	Africa/Maseru	LS
+Honolulu	-157.8583	21.3069	Pacific/Honolulu	US
+Brest	23.7175	52.1089	Europe/Minsk	BY
+Doha	51.531	25.2855	Asia/Qatar	QA
+Nice	7.2661	43.7031	Europe/Paris	FR
+Lublin	22.5701	51.2506	Europe/Warsaw	PL
+San José	-84.0849	9.9339	America/Costa_Rica	CR	San Jose
+Bielefeld	8.5333	52.0333	Europe/Berlin	DE
+Bydgoszcz	18.0076	53.1235	Europe/Warsaw	PL
+New Delhi	77.2148	28.6214	Asia/Kolkata	IN
+Mannheim	8.4669	49.4891	Europe/Berlin	DE
+Graz	15.442	47.0673	Europe/Vienna	AT
+Augsburg	10.8985	48.3715	Europe/Berlin	DE
+Białystok	23.1643	53.1333	Europe/Warsaw	PL	Bialystok
+Bergen	5.3242	60.393	Europe/Oslo	NO
+Wiesbaden	8.2444	50.086	Europe/Berlin	DE
+Katowice	19.0217	50.2597	Europe/Warsaw	PL
+Karlsruhe	8.4044	49.0094	Europe/Berlin	DE
+Port Moresby	147.1509	-9.4772	Pacific/Port_Moresby	PG
+Ostrava	18.282	49.8347	Europe/Prague	CZ
+Yamoussoukro	-5.2767	6.8205	Africa/Abidjan	CI
+Ljubljana	14.5051	46.0511	Europe/Ljubljana	SI
+Bordeaux	-0.5805	44.8412	Europe/Paris	FR
+Porto-Novo	2.6036	6.4965	Africa/Porto-Novo	BJ
+Chernivtsi	25.9324	48.2904	Europe/Kyiv	UA
+Verona	10.9938	45.4385	Europe/Rome	IT
+Braşov	25.6061	45.6486	Europe/Bucharest	RO	Brasov
+Porto	-8.611	41.1485	Europe/Lisbon	PT
+Timişoara	21.2257	45.7537	Europe/Bucharest	RO	Timisoara
+Częstochowa	19.1241	50.7965	Europe/Warsaw	PL	Czestochowa
+Chemnitz	12.9292	50.8357	Europe/Berlin	DE
+Gaborone	25.9086	-24.6545	Africa/Gaborone	BW
+Braunschweig	10.5267	52.2659	Europe/Berlin	DE
+Magdeburg	11.6319	52.1313	Europe/Berlin	DE
+Ivano-Frankivsk	24.7125	48.9231	Europe/Kyiv	UA
+Halle (Saale)	11.9795	51.4816	Europe/Berlin	DE
+Podgorica	19.2631	42.4412	Europe/Podgorica	ME
+Georgetown	-58.1553	6.8045	America/Guyana	GY
+Craiova	23.8	44.3167	Europe/Bucharest	RO
+Nassau	-77.3431	25.0582	America/Nassau	BS
+Sosnowiec	19.1039	50.2868	Europe/Warsaw	PL
+Radom	21.1471	51.4025	Europe/Warsaw	PL
+Ternopil	25.5907	49.554	Europe/Kyiv	UA
+Košice	21.258	48.7144	Europe/Bratislava	SK	Kosice
+Sucre	-65.2627	-19.0333	America/La_Paz	BO
+Paramaribo	-55.1668	5.8664	America/Paramaribo	SR
+Mainz	8.2801	49.9819	Europe/Berlin	DE
+Banja Luka	17.2063	44.7788	Europe/Sarajevo	BA
+Erfurt	11.0354	50.9773	Europe/Berlin	DE
+Mokotów	21.0349	52.1934	Europe/Warsaw	PL	Mokotow
+Lutsk	25.3502	50.7578	Europe/Kyiv	UA
+Novi Sad	19.8369	45.2517	Europe/Belgrade	RS
+Linz	14.2861	48.3064	Europe/Vienna	AT
+Târgu Mureş	24.5575	46.5425	Europe/Bucharest	RO	Targu Mures
+Lübeck	10.6873	53.8689	Europe/Berlin	DE	Luebeck
+Novi Beograd	20.4242	44.8056	Europe/Belgrade	RS
+Trieste	13.7768	45.6495	Europe/Rome	IT
+Padua	11.8859	45.408	Europe/Rome	IT
+Debrecen	21.6244	47.5317	Europe/Budapest	HU
+Geneva	6.1457	46.2022	Europe/Zurich	CH
+Nicosia	33.354	35.1728	Asia/Nicosia	CY
+Brescia	10.2147	45.5356	Europe/Rome	IT
+Gliwice	18.6766	50.2976	Europe/Warsaw	PL
+Rzeszów	21.999	50.0413	Europe/Warsaw	PL	Rzeszow
+Parma	10.3262	44.7993	Europe/Rome	IT
+Kassel	9.5	51.3167	Europe/Berlin	DE
+Toruń	18.5981	53.0138	Europe/Warsaw	PL	Torun
+Vancouver	-122.6615	45.6387	America/Los_Angeles	US
+Kielce	20.6275	50.8703	Europe/Warsaw	PL
+Zabrze	18.7858	50.3249	Europe/Warsaw	PL
+Bytom	18.9328	50.348	Europe/Warsaw	PL
+Pilsen	13.3776	49.7475	Europe/Prague	CZ
+Potsdam	13.0657	52.3989	Europe/Berlin	DE
+Modena	10.9254	44.6478	Europe/Rome	IT
+Oradea	21.9183	47.0458	Europe/Bucharest	RO
+Praga Południe	21.0855	52.2442	Europe/Warsaw	PL	Praga Poludnie
+Bielsko-Biala	19.0469	49.8225	Europe/Warsaw	PL
+Reggio nell'Emilia	10.6312	44.6983	Europe/Rome	IT
+Olsztyn	20.4927	53.7838	Europe/Warsaw	PL
+Arad	21.3167	46.1833	Europe/Bucharest	RO
+Darmstadt	8.6503	49.8717	Europe/Berlin	DE
+Osnabrück	8.0506	52.2741	Europe/Berlin	DE	Osnabrueck
+Zenica	17.904	44.2017	Europe/Sarajevo	BA
+Ludwigshafen am Rhein	8.4464	49.4812	Europe/Berlin	DE
+Szeged	20.1482	46.253	Europe/Budapest	HU
+Uzhhorod	22.2947	48.6242	Europe/Kyiv	UA
+Oldenburg	8.2148	53.1404	Europe/Berlin	DE
+Salzburg	13.044	47.7994	Europe/Vienna	AT
+Zemun	20.4012	44.8458	Europe/Belgrade	RS
+Port Louis	57.4989	-20.1619	Indian/Mauritius	MU
+Saint-Denis	55.4504	-20.8823	Indian/Reunion	RE
+Miskolc	20.7781	48.1033	Europe/Budapest	HU
+Regensburg	12.1016	49.0151	Europe/Berlin	DE
+Dili	125.5736	-8.5586	Asia/Dili	TL
+Ursynów	21.0504	52.1505	Europe/Warsaw	PL	Ursynow
+Rimini	12.5653	44.0575	Europe/Rome	IT
+Mestre	12.2454	45.4917	Europe/Rome	IT
+Kragujevac	20.9167	44.0167	Europe/Belgrade	RS
+Manama	50.5857	26.2279	Asia/Bahrain	BH
+Ruda Śląska	18.8563	50.2584	Europe/Warsaw	PL	Ruda Slaska
+Pécs	18.2281	46.0762	Europe/Budapest	HU	Pecs
+Heidelberg	8.6908	49.4077	Europe/Berlin	DE
+Rybnik	18.5418	50.0971	Europe/Warsaw	PL
+Tuzla	18.6671	44.5384	Europe/Sarajevo	BA
+Paderborn	8.7544	51.7191	Europe/Berlin	DE
+Piteşti	24.8667	44.85	Europe/Bucharest	RO	Pitesti
+Wola	20.96	52.2348	Europe/Warsaw	PL
+Praia	-23.5125	14.9315	Atlantic/Cape_Verde	CV
+Sibiu	24.15	45.8	Europe/Bucharest	RO
+Würzburg	9.9512	49.7939	Europe/Berlin	DE	Wuerzburg
+Innsbruck	11.3945	47.2627	Europe/Vienna	AT
+Fürth	10.9886	49.4759	Europe/Berlin	DE	Fuerth
+Ferrara	11.6206	44.838	Europe/Rome	IT
+Bielany	20.9353	52.2924	Europe/Warsaw	PL
+Tychy	18.9664	50.1372	Europe/Warsaw	PL
+Győr	17.6351	47.6833	Europe/Budapest	HU	Gyor
+Białołeka	20.972	52.3213	Europe/Warsaw	PL	Bialoleka
+Opole	17.926	50.6712	Europe/Warsaw	PL
+Płock	19.7064	52.5468	Europe/Warsaw	PL	Plock
+Wałbrzych	16.2843	50.7714	Europe/Warsaw	PL	Walbrzych
+Willemstad	-68.8864	12.1225	America/Curacao	CW
+Monza	9.2725	45.58	Europe/Rome	IT
+Targówek	21.0484	52.2918	Europe/Warsaw	PL	Targowek
+Bemowo	20.9084	52.2546	Europe/Warsaw	PL
+Wolfsburg	10.776	52.4236	Europe/Berlin	DE
+Göttingen	9.9323	51.5344	Europe/Berlin	DE	Goettingen
+Bern	7.4474	46.9481	Europe/Zurich	CH
+Bergamo	9.6672	45.696	Europe/Rome	IT
+Heilbronn	9.2205	49.1399	Europe/Berlin	DE
+Trento	11.1211	46.0679	Europe/Rome	IT
+Ingolstadt	11.4237	48.7651	Europe/Berlin	DE
+Ulm	9.9916	48.3984	Europe/Berlin	DE
+Włocławek	19.0678	52.6482	Europe/Warsaw	PL	Wloclawek
+Pforzheim	8.6989	48.8844	Europe/Berlin	DE
+Offenbach	8.7665	50.1006	Europe/Berlin	DE
+Reykjavík	-21.8954	64.1355	Atlantic/Reykjavik	IS	Reykjavik
+Bremerhaven	8.5755	53.5536	Europe/Berlin	DE
+Zielona Góra	15.5064	51.9355	Europe/Warsaw	PL	Zielona Gora
+Tarnów	20.987	50.0138	Europe/Warsaw	PL	Tarnow
+Nyíregyháza	21.7167	47.9554	Europe/Budapest	HU	Nyiregyhaza
+Dąbrowa Górnicza	19.2048	50.3339	Europe/Warsaw	PL	Dabrowa Gornicza
+Forlì	12.0414	44.2218	Europe/Rome	IT	Forli
+Gorzów Wielkopolski	15.225	52.7337	Europe/Warsaw	PL	Gorzow Wielkopolski
+Chorzów	18.9742	50.3058	Europe/Warsaw	PL	Chorzow
+Reutlingen	9.2043	48.4914	Europe/Berlin	DE
+Satu Mare	22.8625	47.7993	Europe/Bucharest	RO
+Petržalka	17.1287	48.1233	Europe/Bratislava	SK	Petrzalka
+Vicenza	11.5475	45.5467	Europe/Rome	IT
+Winterthur	8.7241	47.5056	Europe/Zurich	CH
+Kecskemét	19.6913	46.9062	Europe/Budapest	HU	Kecskemet
+Kalisz	18.091	51.7611	Europe/Warsaw	PL
+Baia Mare	23.5681	47.6573	Europe/Bucharest	RO
+Rijeka	14.4424	45.3267	Europe/Zagreb	HR
+Bolzano	11.3398	46.4907	Europe/Rome	IT
+Siegen	8.0243	50.8748	Europe/Berlin	DE
+Legnica	16.1619	51.2101	Europe/Warsaw	PL
+Salzgitter	10.4154	52.157	Europe/Berlin	DE
+Jena	11.5899	50.9288	Europe/Berlin	DE
+Gera	12.0819	50.8803	Europe/Berlin	DE
+Male	73.5092	4.1752	Indian/Maldives	MV
+Piacenza	9.6934	45.0524	Europe/Rome	IT
+Lida	25.2997	53.8833	Europe/Minsk	BY
+Hildesheim	9.9511	52.1508	Europe/Berlin	DE
+Liberec	15.0562	50.7671	Europe/Prague	CZ
+Erlangen	11.0078	49.591	Europe/Berlin	DE
+Novara	8.6212	45.4469	Europe/Rome	IT
+Székesfehérvár	18.4103	47.19	Europe/Budapest	HU	Szekesfehervar
+Klagenfurt am Wörthersee	14.3053	46.6247	Europe/Vienna	AT	Klagenfurt am Woerthersee
+Udine	13.2371	46.0693	Europe/Rome	IT
+Subotica	19.6667	46.1	Europe/Belgrade	RS
+Śródmieście	21.0164	52.229	Europe/Warsaw	PL	Srodmiescie
+Olomouc	17.2518	49.5955	Europe/Prague	CZ
+Zwickau	12.4884	50.7272	Europe/Berlin	DE
+Thimphu	89.6419	27.4661	Asia/Thimphu	BT
+Bridgetown	-59.6202	13.1073	America/Barbados	BB
+Cesena	12.2431	44.1391	Europe/Rome	IT
+Schwerin	11.4132	53.6294	Europe/Berlin	DE
+Jaworzno	19.275	50.2053	Europe/Warsaw	PL
+Maribor	15.6459	46.5558	Europe/Ljubljana	SI
+Gütersloh	8.3785	51.9069	Europe/Berlin	DE	Guetersloh
+Jastrzębie Zdrój	18.5748	49.9554	Europe/Warsaw	PL	Jastrzebie Zdroj
+České Budějovice	14.4743	48.9745	Europe/Prague	CZ	Ceske Budejovice
+La Spezia	9.8238	44.103	Europe/Rome	IT
+Praga Północ	21.0347	52.2544	Europe/Warsaw	PL	Praga Polnoc
+Râmnicu Vâlcea	24.3667	45.1	Europe/Bucharest	RO	Ramnicu Valcea
+Nouméa	166.4488	-22.2741	Pacific/Noumea	NC	Noumea
+Grudziądz	18.7537	53.4841	Europe/Warsaw	PL	Grudziadz
+Esslingen	9.3047	48.7396	Europe/Berlin	DE
+Tübingen	9.0522	48.5227	Europe/Berlin	DE	Tuebingen
+Alessandria	8.6101	44.9092	Europe/Rome	IT
+Hradec Králové	15.8328	50.2092	Europe/Prague	CZ	Hradec Kralove
+Ústí nad Labem	14.0323	50.6607	Europe/Prague	CZ	Usti nad Labem
+Fort-de-France	-61.0742	14.6037	America/Martinique	MQ
+Gießen	8.6755	50.5873	Europe/Berlin	DE	Giessen
+Hanau am Main	8.9142	50.1342	Europe/Berlin	DE
+Pardubice	15.7766	50.0408	Europe/Prague	CZ
+Ludwigsburg	9.1916	48.8973	Europe/Berlin	DE
+Brno střed	16.6071	49.1934	Europe/Prague	CZ	Brno stred
+Nitra	18.0845	48.3076	Europe/Bratislava	SK
+Treviso	12.2416	45.6667	Europe/Rome	IT
+Mukachevo	22.718	48.4425	Europe/Kyiv	UA
+Como	9.0832	45.8082	Europe/Rome	IT
+Cottbus	14.3289	51.7577	Europe/Berlin	DE
+Wilhelmshaven	8.1039	53.5476	Europe/Berlin	DE
+Nowy Sącz	20.6971	49.6218	Europe/Warsaw	PL	Nowy Sacz
+Prešov	21.2355	48.9992	Europe/Bratislava	SK	Presov
+Minden	8.9146	52.2895	Europe/Berlin	DE
+Norderstedt	9.9933	53.7018	Europe/Berlin	DE
+Ochota	20.9853	52.221	Europe/Warsaw	PL
+Havířov	18.4369	49.7798	Europe/Prague	CZ	Havirov
+Busto Arsizio	8.8491	45.6113	Europe/Rome	IT
+Sesto San Giovanni	9.2258	45.5333	Europe/Rome	IT
+Villingen-Schwenningen	8.4936	48.0623	Europe/Berlin	DE
+Luzern	8.3064	47.0505	Europe/Zurich	CH
+Konstanz	9.1758	47.6603	Europe/Berlin	DE
+Konin	18.2512	52.2234	Europe/Warsaw	PL
+Reşiţa	21.8892	45.3008	Europe/Bucharest	RO	Resita
+Žilina	18.7394	49.2231	Europe/Bratislava	SK	Zilina
+Worms	8.3592	49.6328	Europe/Berlin	DE
+Ravenna	12.2012	44.4134	Europe/Rome	IT
+Varese	8.8251	45.8206	Europe/Rome	IT
+Piotrków Trybunalski	19.7032	51.4055	Europe/Warsaw	PL	Piotrkow Trybunalski
+Drobeta-Turnu Severin	22.6529	44.6269	Europe/Bucharest	RO
+Zrenjanin	20.3819	45.3836	Europe/Belgrade	RS
+San Francisco	125.95	8.5356	Asia/Manila	PH
+Marburg an der Lahn	8.7707	50.809	Europe/Berlin	DE
+Bistriţa	24.5001	47.1332	Europe/Bucharest	RO	Bistrita
+Szombathely	16.6215	47.2309	Europe/Budapest	HU
+Inowrocław	18.2639	52.7989	Europe/Warsaw	PL	Inowroclaw
+Lubin	16.2015	51.4009	Europe/Warsaw	PL
+Suva	178.4253	-18.1368	Pacific/Fiji	FJ
+Jelenia Góra	15.729	50.8997	Europe/Warsaw	PL	Jelenia Gora
+Wawer	21.1775	52.1966	Europe/Warsaw	PL
+Siedlce	22.2901	52.1677	Europe/Warsaw	PL
+Luxembourg	6.1327	49.6098	Europe/Luxembourg	LU
+Pančevo	20.6417	44.8718	Europe/Belgrade	RS	Pancevo
+Mbabane	31.1333	-26.3167	Africa/Mbabane	SZ
+Cinisello Balsamo	9.2149	45.5582	Europe/Rome	IT
+Delmenhorst	8.6309	53.0511	Europe/Berlin	DE
+Sankt Gallen	9.3748	47.4239	Europe/Zurich	CH
+Bihać	15.8708	44.8169	Europe/Sarajevo	BA	Bihac
+Osijek	18.6942	45.5507	Europe/Zagreb	HR
+Piła	16.7378	53.1514	Europe/Warsaw	PL	Pila
+Arnsberg	8.0833	51.3833	Europe/Berlin	DE
+Moroni	43.2551	-11.7022	Indian/Comoro	KM
+Banská Bystrica	19.1493	48.7395	Europe/Bratislava	SK	Banska Bystrica
+Asti	8.2075	44.9016	Europe/Rome	IT
+Ostrowiec Świętokrzyski	21.3852	50.9294	Europe/Warsaw	PL	Ostrowiec Swietokrzyski
+Drohobych	23.5112	49.352	Europe/Kyiv	UA
+Detmold	8.8732	51.9385	Europe/Berlin	DE
+Târgu Jiu	23.2833	45.05	Europe/Bucharest	RO	Targu Jiu
+Siemianowice Śląskie	19.029	50.3274	Europe/Warsaw	PL	Siemianowice Slaskie
+Zlín	17.6706	49.2264	Europe/Prague	CZ	Zlin
+Bayreuth	11.5789	49.9478	Europe/Berlin	DE
+Ostrów Wielkopolski	17.8069	51.655	Europe/Warsaw	PL	Ostrow Wielkopolski
+Mysłowice	19.1667	50.2075	Europe/Warsaw	PL	Myslowice
+Landshut	12.1618	48.5296	Europe/Berlin	DE
+Szolnok	20.1984	47.1807	Europe/Budapest	HU
+Lüneburg	10.4155	53.2512	Europe/Berlin	DE	Lueneburg
+Stargard	15.0499	53.3367	Europe/Warsaw	PL
+Cremona	10.0213	45.1332	Europe/Rome	IT
+Carpi	10.8777	44.7824	Europe/Rome	IT
+Celle	10.0805	52.6226	Europe/Berlin	DE
+Pabianice	19.3547	51.6645	Europe/Warsaw	PL
+Gniezno	17.5826	52.5348	Europe/Warsaw	PL
+Bamberg	10.9007	49.8987	Europe/Berlin	DE
+Fordon	18.1704	53.1482	Europe/Warsaw	PL
+Imola	11.7132	44.3592	Europe/Rome	IT
+Kladno	14.1029	50.1473	Europe/Prague	CZ
+Hunedoara	22.9	45.75	Europe/Bucharest	RO
+Aschaffenburg	9.1521	49.977	Europe/Berlin	DE
+Neubrandenburg	13.261	53.5573	Europe/Berlin	DE
+Deva	22.9	45.8833	Europe/Bucharest	RO
+Dessau	12.2455	51.8386	Europe/Berlin	DE
+Kovel	24.7008	51.2155	Europe/Kyiv	UA
+Zadar	15.2251	44.1158	Europe/Zagreb	HR
+Lippstadt	8.3448	51.6737	Europe/Berlin	DE
+Tomaszów Mazowiecki	20.0085	51.5313	Europe/Warsaw	PL	Tomaszow Mazowiecki
+Aalen	10.0933	48.8378	Europe/Berlin	DE
+Przemyśl	22.7673	49.785	Europe/Warsaw	PL	Przemysl
+Târgovişte	25.4567	44.9254	Europe/Bucharest	RO	Targoviste
+Stalowa Wola	22.0533	50.5829	Europe/Warsaw	PL
+Plauen	12.1378	50.4973	Europe/Berlin	DE
+Zamość	23.252	50.7231	Europe/Warsaw	PL	Zamosc
+Tatabánya	18.381	47.5925	Europe/Budapest	HU	Tatabanya
+Pavia	9.1592	45.1921	Europe/Rome	IT
+Kędzierzyn-Koźle	18.2261	50.3498	Europe/Warsaw	PL	Kedzierzyn-Kozle
+Głogów	16.0845	51.6636	Europe/Warsaw	PL	Glogow
+Kalush	24.3721	49.024	Europe/Kyiv	UA
+Gitega	29.9246	-3.4271	Africa/Bujumbura	BI
+Herford	8.6734	52.1146	Europe/Berlin	DE
+Massa	10.1393	44.0354	Europe/Rome	IT
+Weimar	11.329	50.9803	Europe/Berlin	DE
+Bandar Seri Begawan	114.9401	4.8903	Asia/Brunei	BN
+Sheptytskyi	24.2394	50.394	Europe/Kyiv	UA
+Kaposvár	17.8	46.3667	Europe/Budapest	HU	Kaposvar
+Alba Iulia	23.5833	46.0667	Europe/Bucharest	RO
+Fulda	9.6752	50.5516	Europe/Berlin	DE
+Leszno	16.5749	51.8403	Europe/Warsaw	PL
+Slatina	24.3667	44.4333	Europe/Bucharest	RO
+Most	13.6362	50.503	Europe/Prague	CZ
+Garbsen	9.6033	52.4196	Europe/Berlin	DE
+Lugano	8.96	46.0101	Europe/Zurich	CH
+Żory	18.7006	50.0452	Europe/Warsaw	PL	Zory
+Bełchatów	19.3567	51.3688	Europe/Warsaw	PL	Belchatow
+Trnava	17.586	48.3777	Europe/Bratislava	SK
+Wellington	-80.2414	26.6587	America/New_York	US
+Érd	18.9136	47.3949	Europe/Budapest	HU	Erd
+Sopron	16.5905	47.685	Europe/Budapest	HU
+Łomża	22.0593	53.1781	Europe/Warsaw	PL	Lomza
+Smederevo	20.9276	44.6644	Europe/Belgrade	RS
+Zalaegerszeg	16.844	46.837	Europe/Budapest	HU
+Cayenne	-52.3346	4.9381	America/Cayenne	GF
+Stryi	23.8484	49.261	Europe/Kyiv	UA
+Kempten (Allgäu)	10.3139	47.7267	Europe/Berlin	DE	Kempten (Allgaeu)
+Savona	8.4771	44.309	Europe/Rome	IT
+Sindelfingen	9.0167	48.7	Europe/Berlin	DE
+Schwäbisch Gmünd	9.7981	48.7995	Europe/Berlin	DE	Schwaebisch Gmuend
+Valjevo	19.8982	44.2751	Europe/Belgrade	RS
+Tarnowskie Góry	18.8615	50.4455	Europe/Warsaw	PL	Tarnowskie Gory
+Kolomyia	25.0371	48.525	Europe/Kyiv	UA
+Stodůlky	14.3167	50.05	Europe/Prague	CZ	Stodulky
+Świdnica	16.4886	50.8438	Europe/Warsaw	PL	Swidnica
+Chełm	23.4716	51.1431	Europe/Warsaw	PL	Chelm
+Rosenheim	12.1225	47.8564	Europe/Berlin	DE
+Kuwait City	47.9743	29.367	Asia/Kuwait	KW
+Brandenburg an der Havel	12.55	52.4167	Europe/Berlin	DE
+Piekary Śląskie	18.9265	50.3802	Europe/Warsaw	PL	Piekary Slaskie
+Békéscsaba	21.1	46.6833	Europe/Budapest	HU	Bekescsaba
+Rüsselsheim am Main	8.4225	49.9896	Europe/Berlin	DE	Ruesselsheim am Main
+Mielec	21.4239	50.2871	Europe/Warsaw	PL
+San Francisco	-62.084	-31.425	America/Argentina/Cordoba	AR
+Villach	13.8558	46.6103	Europe/Vienna	AT
+Hameln	9.3562	52.104	Europe/Berlin	DE
+Carrara	10.0979	44.0793	Europe/Rome	IT
+Racibórz	18.2193	50.0919	Europe/Warsaw	PL	Raciborz
+Friedrichshafen	9.4755	47.6569	Europe/Berlin	DE
+Trenčín	18.0444	48.8945	Europe/Bratislava	SK	Trencin
+Žižkov	14.45	50.0833	Europe/Prague	CZ	Zizkov
+Będzin	19.1257	50.3261	Europe/Warsaw	PL	Bedzin
+Göppingen	9.6521	48.7035	Europe/Berlin	DE	Goeppingen
+Zgierz	19.4062	51.8556	Europe/Warsaw	PL
+Vigevano	8.8544	45.3141	Europe/Rome	IT
+Görlitz	14.9885	51.1552	Europe/Berlin	DE	Goerlitz
+Legnano	8.9151	45.5979	Europe/Rome	IT
+Biała Podlaska	23.1165	52.0324	Europe/Warsaw	PL	Biala Podlaska
+Frankfurt (Oder)	14.5506	52.3471	Europe/Berlin	DE
+Veszprém	17.9115	47.0933	Europe/Budapest	HU	Veszprem
+Baden-Baden	8.2398	48.7606	Europe/Berlin	DE
+Honiara	159.95	-9.4333	Pacific/Guadalcanal	SB
+Ełk	22.3647	53.8282	Europe/Warsaw	PL	Elk
+Świętochłowice	18.9173	50.2964	Europe/Warsaw	PL	Swietochlowice
+Wellington	19.0112	-33.6398	Africa/Johannesburg	ZA
+Pruszków	20.8121	52.1707	Europe/Warsaw	PL	Pruszkow
+Sesvete	16.1164	45.8311	Europe/Zagreb	HR
+Šabac	19.69	44.7467	Europe/Belgrade	RS	Sabac
+Bad Salzuflen	8.7443	52.0862	Europe/Berlin	DE
+Opava	17.9026	49.9387	Europe/Prague	CZ
+Mamoudzou	45.2288	-12.7823	Indian/Mayotte	YT
+Wolfenbüttel	10.541	52.1644	Europe/Berlin	DE	Wolfenbuettel
+Schweinfurt	10.2218	50.0494	Europe/Berlin	DE
+Neustadt an der Weinstraße	8.1389	49.3501	Europe/Berlin	DE	Neustadt an der Weinstrasse
+Eger	20.3733	47.9027	Europe/Budapest	HU
+Ostrołęka	21.5757	53.0862	Europe/Warsaw	PL	Ostroleka
+Starachowice	21.0713	51.0374	Europe/Warsaw	PL
+Frýdek-Místek	18.35	49.6833	Europe/Prague	CZ	Frydek-Mistek
+São Tomé	6.7299	0.3376	Africa/Sao_Tome	ST	Sao Tome
+Zawiercie	19.4168	50.4877	Europe/Warsaw	PL
+Mediaş	24.35	46.1667	Europe/Bucharest	RO	Medias
+Waiblingen	9.3164	48.8324	Europe/Berlin	DE
+Cuxhaven	8.699	53.8683	Europe/Berlin	DE
+Wetzlar	8.5049	50.5611	Europe/Berlin	DE
+Zalău	23.05	47.2	Europe/Bucharest	RO	Zalau
+Dornbirn	9.7419	47.4143	Europe/Vienna	AT
+Kobryn	24.3563	52.2117	Europe/Minsk	BY
+Pula	13.8481	44.8683	Europe/Zagreb	HR
+Bad Homburg vor der Höhe	8.6182	50.2268	Europe/Berlin	DE	Bad Homburg vor der Hoehe
+Saint John’s	-61.8433	17.121	America/Antigua	AG	Saint John's
+Neu-Ulm	10.0111	48.3928	Europe/Berlin	DE
+Venice	12.3326	45.4371	Europe/Rome	IT
+Martin	18.924	49.0665	Europe/Bratislava	SK
+Żoliborz	20.9864	52.269	Europe/Warsaw	PL	Zoliborz
+Teplice	13.8245	50.6404	Europe/Prague	CZ
+Legionowo	20.9266	52.4015	Europe/Warsaw	PL
+Passau	13.4312	48.5665	Europe/Berlin	DE
+Tarnobrzeg	21.6794	50.573	Europe/Warsaw	PL
+Langenhagen	9.7365	52.4422	Europe/Berlin	DE
+Gallarate	8.7916	45.6602	Europe/Rome	IT
+Speyer	8.4311	49.3208	Europe/Berlin	DE
+Rovigo	11.7902	45.0698	Europe/Rome	IT
+Jihlava	15.5912	49.3961	Europe/Prague	CZ
+Dunaújváros	18.9397	46.9648	Europe/Budapest	HU	Dunaujvaros
+Sfântu Gheorghe	25.7833	45.8667	Europe/Bucharest	RO	Sfantu Gheorghe
+Heidenheim an der Brenz	10.1516	48.678	Europe/Berlin	DE
+Chodov	14.5044	50.0367	Europe/Prague	CZ
+Wiener Neustadt	16.232	47.8049	Europe/Vienna	AT
+Peine	10.2352	52.3193	Europe/Berlin	DE
+Pordenone	12.6605	45.9569	Europe/Rome	IT
+Novovolynsk	24.1598	50.7295	Europe/Kyiv	UA
+Puławy	21.9694	51.4166	Europe/Warsaw	PL	Pulawy
+Wodzisław Śląski	18.472	50.0038	Europe/Warsaw	PL	Wodzislaw Slaski
+Bad Oeynhausen	8.8036	52.207	Europe/Berlin	DE
+Leonberg	9.0167	48.8	Europe/Berlin	DE
+Skarżysko-Kamienna	20.8716	51.1131	Europe/Warsaw	PL	Skarzysko-Kamienna
+Hof	11.9126	50.313	Europe/Berlin	DE
+Poprad	20.298	49.0614	Europe/Bratislava	SK
+Skierniewice	20.1584	51.9549	Europe/Warsaw	PL
+Port of Spain	-61.5189	10.6667	America/Port_of_Spain	TT
+Ravensburg	9.6106	47.782	Europe/Berlin	DE
+Královské Vinohrady	14.4437	50.0744	Europe/Prague	CZ	Kralovske Vinohrady
+Elmshorn	9.6618	53.7491	Europe/Berlin	DE
+Karviná	18.5417	49.854	Europe/Prague	CZ	Karvina
+Sombor	19.1122	45.7742	Europe/Belgrade	RS
+Slonim	25.3171	53.0875	Europe/Minsk	BY
+Kutno	19.3641	52.2306	Europe/Warsaw	PL
+Saipan	145.7545	15.2123	Pacific/Saipan	MP
+Soest	8.1062	51.5756	Europe/Berlin	DE
+Rastatt	8.2096	48.8585	Europe/Berlin	DE
+Mladá Boleslav	14.9032	50.4113	Europe/Prague	CZ	Mlada Boleslav
+Krosno	21.7706	49.6887	Europe/Warsaw	PL
+Bruchsal	8.598	49.1243	Europe/Berlin	DE
+Singen	8.8403	47.7593	Europe/Berlin	DE
+Frankenthal	8.3536	49.5341	Europe/Berlin	DE
+Dębica	21.4114	50.0515	Europe/Warsaw	PL	Debica
+Nagykanizsa	16.991	46.4535	Europe/Budapest	HU
+Ursus	20.8842	52.1952	Europe/Warsaw	PL
+Nysa	17.3344	50.4738	Europe/Warsaw	PL
+Starogard Gdański	18.5264	53.964	Europe/Warsaw	PL	Starogard Gdanski
+Rho	9.0402	45.5324	Europe/Rome	IT
+Chioggia	12.2777	45.2186	Europe/Rome	IT
+Albstadt	9.026	48.2164	Europe/Berlin	DE
+Oberursel	8.5775	50.2073	Europe/Berlin	DE
+Gotha	10.7019	50.9482	Europe/Berlin	DE
+Lecco	9.397	45.8559	Europe/Rome	IT
+Chomutov	13.4178	50.4605	Europe/Prague	CZ
+Ciechanów	20.62	52.8814	Europe/Warsaw	PL	Ciechanow
+Melle	8.3383	52.202	Europe/Berlin	DE
+Děčín	14.2148	50.7822	Europe/Prague	CZ	Decin
+Bünde	8.5864	52.1984	Europe/Berlin	DE	Buende
+Böblingen	9.0117	48.6821	Europe/Berlin	DE	Boeblingen
+Paderno Dugnano	9.1648	45.569	Europe/Rome	IT
+Jablonec nad Nisou	15.1711	50.7243	Europe/Prague	CZ
+Rheda-Wiedenbrück	8.3002	51.8497	Europe/Berlin	DE	Rheda-Wiedenbrueck
+Vercelli	8.4199	45.3216	Europe/Rome	IT
+Cologno Monzese	9.278	45.53	Europe/Rome	IT
+Hansestadt Stade	9.473	53.5941	Europe/Berlin	DE
+Karlovy Vary	12.8712	50.2327	Europe/Prague	CZ
+Wismar	11.4556	53.8922	Europe/Berlin	DE
+Slavonski Brod	18.0163	45.1616	Europe/Zagreb	HR
+Amberg	11.8627	49.4429	Europe/Berlin	DE
+Radomsko	19.4448	51.0671	Europe/Warsaw	PL
+Neustadt am Rübenberge	9.4587	52.5046	Europe/Berlin	DE	Neustadt am Ruebenberge
+Straubing	12.5739	48.8813	Europe/Berlin	DE
+Lukavac	18.5262	44.5425	Europe/Sarajevo	BA
+Zduńska Wola	18.9397	51.5992	Europe/Warsaw	PL	Zdunska Wola
+Sieradz	18.7302	51.5958	Europe/Warsaw	PL
+Memmingen	10.1853	47.9837	Europe/Berlin	DE
+Petroşani	23.3667	45.4167	Europe/Bucharest	RO	Petrosani
+Hódmezővásárhely	20.3333	46.4167	Europe/Budapest	HU	Hodmezovasarhely
+Fellbach	9.277	48.8091	Europe/Berlin	DE
+Lehrte	9.9792	52.3719	Europe/Berlin	DE
+Nordhausen	10.7957	51.5018	Europe/Berlin	DE
+Freiberg	13.3388	50.9109	Europe/Berlin	DE
+Prievidza	18.6275	48.7745	Europe/Bratislava	SK
+Goslar	10.4277	51.9042	Europe/Berlin	DE
+Bietigheim-Bissingen	9.1175	48.9441	Europe/Berlin	DE
+Filderstadt	9.2205	48.657	Europe/Berlin	DE
+Suhl	10.694	50.6091	Europe/Berlin	DE
+Otwock	21.2613	52.1058	Europe/Warsaw	PL
+Weinheim	8.667	49.5489	Europe/Berlin	DE
+Turda	23.7833	46.5667	Europe/Bucharest	RO
+Rodgau	8.8859	50.0263	Europe/Berlin	DE
+Lugoj	21.9031	45.6886	Europe/Bucharest	RO
+Prostějov	17.1118	49.4719	Europe/Prague	CZ	Prostejov
+Bellinzona	9.017	46.1928	Europe/Zurich	CH
+Biella	8.058	45.563	Europe/Rome	IT
+Gifhorn	10.5522	52.4794	Europe/Berlin	DE
+Seregno	9.2055	45.65	Europe/Rome	IT
+Rottenburg	8.9353	48.4763	Europe/Berlin	DE
+Bieńczyce	20.0279	50.0881	Europe/Warsaw	PL	Bienczyce
+Freising	11.7488	48.4035	Europe/Berlin	DE
+Weiden	12.1561	49.6768	Europe/Berlin	DE
+Kaufbeuren	10.6219	47.8824	Europe/Berlin	DE
+Varash	25.8555	51.3404	Europe/Kyiv	UA
+Eberswalde	13.8195	52.8349	Europe/Berlin	DE
+Bautzen	14.4349	51.1803	Europe/Berlin	DE
+Desio	9.2025	45.6183	Europe/Rome	IT
+Lemgo	8.899	52.0279	Europe/Berlin	DE
+Kikinda	20.4653	45.8297	Europe/Belgrade	RS
+Coburg	10.9638	50.2594	Europe/Berlin	DE
+Karlovac	15.55	45.4917	Europe/Zagreb	HR
+San Donà di Piave	12.5681	45.6302	Europe/Rome	IT	San Dona di Piave
+Laatzen	9.7974	52.3151	Europe/Berlin	DE
+Požarevac	21.1878	44.6213	Europe/Belgrade	RS	Pozarevac
+Faenza	11.8795	44.2901	Europe/Rome	IT
+Dreieich	8.6961	50.02	Europe/Berlin	DE
+Schorndorf	9.5272	48.8054	Europe/Berlin	DE
+Landau in der Pfalz	8.1169	49.1984	Europe/Berlin	DE
+Câmpina	25.735	45.1262	Europe/Bucharest	RO	Campina
+Bugojno	17.4508	44.0572	Europe/Sarajevo	BA
+Seevetal	9.9667	53.4	Europe/Berlin	DE
+Wunstorf	9.4378	52.4241	Europe/Berlin	DE
+Leinfelden-Echterdingen	9.1681	48.6941	Europe/Berlin	DE
+Żyrardów	20.446	52.0488	Europe/Warsaw	PL	Zyrardow
+Bensheim	8.6184	49.6837	Europe/Berlin	DE
+Merano	11.1595	46.6682	Europe/Rome	IT
+Vaukavysk	24.4513	53.1561	Europe/Minsk	BY
+Świnoujście	14.2471	53.9105	Europe/Warsaw	PL	Swinoujscie
+Germering	11.3765	48.1339	Europe/Berlin	DE
+Buchholz in der Nordheide	9.866	53.3304	Europe/Berlin	DE
+Oranienburg	13.2519	52.748	Europe/Berlin	DE
+Lodi	9.5008	45.3099	Europe/Rome	IT
+Eisenach	10.3152	50.9807	Europe/Berlin	DE
+Bolesławiec	15.5697	51.2642	Europe/Warsaw	PL	Boleslawiec
+Sighetu Marmaţiei	23.886	47.932	Europe/Bucharest	RO	Sighetu Marmatiei
+Pinneberg	9.797	53.6589	Europe/Berlin	DE
+Přerov	17.4509	49.4551	Europe/Prague	CZ	Prerov
+Apia	-171.7667	-13.8333	Pacific/Apia	WS
+Nowa Sól	15.717	51.8033	Europe/Warsaw	PL	Nowa Sol
+Pirna	13.937	50.9584	Europe/Berlin	DE
+Tarawa	172.977	1.3278	Pacific/Tarawa	KI
+Nürtingen	9.342	48.6257	Europe/Berlin	DE	Nurtingen
+Kirchheim unter Teck	9.4538	48.6468	Europe/Berlin	DE
+Świdnik	22.6962	51.219	Europe/Warsaw	PL	Swidnik
+Florence	-87.6773	34.7998	America/Chicago	US
+Chrzanów	19.402	50.1355	Europe/Warsaw	PL	Chrzanow
+Cantù	9.1308	45.741	Europe/Rome	IT	Cantu
+Zvolen	19.1532	48.5744	Europe/Bratislava	SK
+Knurów	18.6507	50.2197	Europe/Warsaw	PL	Knurow
+Dachau	11.434	48.26	Europe/Berlin	DE
+Rozzano	9.1559	45.3819	Europe/Rome	IT
+Halberstadt	11.0562	51.8956	Europe/Berlin	DE
+Sanok	22.2056	49.5557	Europe/Warsaw	PL
+Neumarkt in der Oberpfalz	11.4628	49.2803	Europe/Berlin	DE
+Löhne	8.6922	52.1885	Europe/Berlin	DE	Loehne
+Bor	22.0959	44.0749	Europe/Belgrade	RS
+Cegléd	19.7995	47.1727	Europe/Budapest	HU	Cegled
+Freital	13.6488	51.0017	Europe/Berlin	DE
+Mantua	10.7978	45.1603	Europe/Rome	IT
+Sremska Mitrovica	19.6122	44.9764	Europe/Belgrade	RS
+Maintal	8.8333	50.15	Europe/Berlin	DE
+Brčko	18.8163	44.8716	Europe/Sarajevo	BA	Brcko
+Ilmenau	10.9186	50.6832	Europe/Berlin	DE
+Mikołów	18.9041	50.171	Europe/Warsaw	PL	Mikolow
+Backnang	9.4372	48.9474	Europe/Berlin	DE
+Chojnice	17.557	53.6955	Europe/Warsaw	PL
+Langen	8.6685	49.9896	Europe/Berlin	DE
+Żary	15.1373	51.642	Europe/Warsaw	PL	Zary
+Ettlingen	8.4076	48.9409	Europe/Berlin	DE
+Altenburg	12.4368	50.9876	Europe/Berlin	DE
+Schwabach	11.0235	49.3305	Europe/Berlin	DE
+Szczecinek	16.6994	53.7079	Europe/Warsaw	PL
+Voghera	9.0117	44.9915	Europe/Rome	IT
+Sochaczew	20.2384	52.2294	Europe/Warsaw	PL
+Brzeg	17.4674	50.8608	Europe/Warsaw	PL
+Florence	-79.7626	34.1954	America/New_York	US
+Bassano del Grappa	11.7274	45.7666	Europe/Rome	IT
+Buxtehude	9.6897	53.4699	Europe/Berlin	DE
+Mühlhausen	10.4527	51.209	Europe/Berlin	DE	Muehlhausen
+Saronno	9.0352	45.6251	Europe/Rome	IT
+Celje	15.2604	46.2309	Europe/Ljubljana	SI
+Dej	23.8667	47.15	Europe/Bucharest	RO
+Kranj	14.3556	46.2389	Europe/Ljubljana	SI
+Weißenfels	11.9684	51.2015	Europe/Berlin	DE	Weissenfels
+Volodymyr-Volynskyi	24.3212	50.8503	Europe/Kyiv	UA
+Steyr	14.4213	48.0427	Europe/Vienna	AT
+Jasło	21.4725	49.7451	Europe/Warsaw	PL	Jaslo
+Beckum	8.0407	51.7557	Europe/Berlin	DE
+Hofheim am Taunus	8.4493	50.0902	Europe/Berlin	DE
+Olkusz	19.565	50.2813	Europe/Warsaw	PL
+Stendal	11.8609	52.6058	Europe/Berlin	DE
+Baja	18.9531	46.183	Europe/Budapest	HU
+Bijeljina	19.2144	44.7587	Europe/Sarajevo	BA
+Staré Strašnice	14.5104	50.0765	Europe/Prague	CZ	Stare Strasnice
+Holešovice	14.4495	50.1047	Europe/Prague	CZ	Holesovice
+Kwidzyn	18.9311	53.7249	Europe/Warsaw	PL
+Považská Bystrica	18.4217	49.1215	Europe/Bratislava	SK	Povazska Bystrica
+Falkensee	13.0872	52.5626	Europe/Berlin	DE
+Lissone	9.2399	45.6124	Europe/Rome	IT
+Banjul	-16.578	13.4527	Africa/Banjul	GM
+Dubno	25.7624	50.4075	Europe/Kyiv	UA
+Sinsheim	8.8787	49.2529	Europe/Berlin	DE
+Mińsk Mazowiecki	21.5725	52.1793	Europe/Warsaw	PL	Minsk Mazowiecki
+Cesano Maderno	9.1519	45.6292	Europe/Rome	IT
+Oleśnica	17.3899	51.2134	Europe/Warsaw	PL	Olesnica
+Sassuolo	10.7848	44.5432	Europe/Rome	IT
+Vršovice	14.4603	50.0673	Europe/Prague	CZ	Vrsovice
+Nové Zámky	18.162	47.9854	Europe/Bratislava	SK	Nove Zamky
+Feldkirch	9.5973	47.2364	Europe/Vienna	AT
+Wołomin	21.2421	52.3401	Europe/Warsaw	PL	Wolomin
+Bitterfeld-Wolfen	12.3239	51.6236	Europe/Berlin	DE
+Schaffhausen	8.6349	47.6973	Europe/Zurich	CH
+Schwäbisch Hall	9.7391	49.1113	Europe/Berlin	DE	Schwaebisch Hall
+Odorheiu Secuiesc	25.3	46.3	Europe/Bucharest	RO
+Česká Lípa	14.5376	50.6855	Europe/Prague	CZ	Ceska Lipa
+Porta Westfalica	8.9161	52.2296	Europe/Berlin	DE
+Prijedor	16.714	44.9799	Europe/Sarajevo	BA
+Vršac	21.3036	45.1167	Europe/Belgrade	RS	Vrsac
+Piaseczno	21.024	52.0814	Europe/Warsaw	PL
+Włochy	20.9461	52.1794	Europe/Warsaw	PL	Wlochy
+Varaždin	16.3378	46.3044	Europe/Zagreb	HR	Varazdin
+Libeň	14.4746	50.1082	Europe/Prague	CZ	Liben
+Bad Vilbel	8.7376	50.1787	Europe/Berlin	DE
+Port-Vila	168.3137	-17.7365	Pacific/Efate	VU
+Michalovce	21.9195	48.7543	Europe/Bratislava	SK
+Kraśnik	22.2271	50.9236	Europe/Warsaw	PL	Krasnik
+Crailsheim	10.0719	49.1344	Europe/Berlin	DE
+Karlova Ves	17.0552	48.1534	Europe/Bratislava	SK
+Cieszyn	18.6321	49.7513	Europe/Warsaw	PL
+Dúbravka	17.0352	48.1887	Europe/Bratislava	SK	Dubravka
+Jarosław	22.6778	50.0162	Europe/Warsaw	PL	Jaroslaw
+Chur	9.5329	46.8499	Europe/Zurich	CH
+Neu-Isenburg	8.6941	50.0483	Europe/Berlin	DE
+Znojmo	16.0488	48.8555	Europe/Prague	CZ
+Bollate	9.1205	45.5465	Europe/Rome	IT
+Záběhlice	14.5038	50.0573	Europe/Prague	CZ	Zabehlice
+Nusle	14.4399	50.0646	Europe/Prague	CZ
+Lage	8.793	51.9922	Europe/Berlin	DE
+Uelzen	10.567	52.9645	Europe/Berlin	DE
+Smíchov	14.4041	50.072	Europe/Prague	CZ	Smichov
+Wedel	9.6983	53.5837	Europe/Berlin	DE
+Bernau bei Berlin	13.5871	52.6798	Europe/Berlin	DE
+Spišská Nová Ves	20.5615	48.9446	Europe/Bratislava	SK	Spisska Nova Ves
+Tuttlingen	8.8177	47.9846	Europe/Berlin	DE
+Merseburg	11.9892	51.3548	Europe/Berlin	DE
+Rapperswil	8.8223	47.2256	Europe/Zurich	CH
+Uster	8.7209	47.3471	Europe/Zurich	CH
+Czechowice-Dziedzice	19.0048	49.9134	Europe/Warsaw	PL
+Salgótarján	19.803	48.0987	Europe/Budapest	HU	Salgotarjan
+Sighișoara	24.7928	46.2214	Europe/Bucharest	RO	Sighisoara
+Miercurea-Ciuc	25.8	46.35	Europe/Bucharest	RO
+Třebíč	15.8817	49.2149	Europe/Prague	CZ	Trebic
+Gorizia	13.6217	45.9409	Europe/Rome	IT
+Balingen	8.8546	48.2752	Europe/Berlin	DE
+Seelze	9.5947	52.3954	Europe/Berlin	DE
+Police	14.5718	53.5521	Europe/Warsaw	PL
+Tábor	14.6578	49.4144	Europe/Prague	CZ	Tabor
+Formigine	10.8474	44.5727	Europe/Rome	IT
+Czeladź	19.0782	50.3154	Europe/Warsaw	PL	Czeladz
+Pioltello	9.3305	45.5015	Europe/Rome	IT
+Herrenberg	8.8665	48.5952	Europe/Berlin	DE
+Szekszárd	18.7119	46.3472	Europe/Budapest	HU	Szekszard
+Oświęcim	19.2104	50.0344	Europe/Warsaw	PL	Oswiecim
+Dzierżoniów	16.6514	50.7282	Europe/Warsaw	PL	Dzierzoniow
+Sambir	23.2013	49.5162	Europe/Kyiv	UA
+Rovereto	11.0405	45.8904	Europe/Rome	IT
+Kornwestheim	9.1857	48.8616	Europe/Berlin	DE
+Limburg an der Lahn	8.0503	50.3836	Europe/Berlin	DE
+Casalecchio di Reno	11.275	44.4756	Europe/Rome	IT
+Nowy Targ	20.0323	49.4778	Europe/Warsaw	PL
+Caracal	24.35	44.1167	Europe/Bucharest	RO
+Schio	11.3567	45.7126	Europe/Rome	IT
+Schwedt (Oder)	14.2815	53.0596	Europe/Berlin	DE
+Corsico	9.1109	45.431	Europe/Rome	IT
+Ostfildern	9.2495	48.727	Europe/Berlin	DE
+Modřany	14.4096	50.0112	Europe/Prague	CZ	Modrany
+Fürstenwalde	14.0618	52.3607	Europe/Berlin	DE	Fuerstenwalde
+Fürstenfeldbruck	11.2547	48.179	Europe/Berlin	DE	Fuerstenfeldbruck
+Ostróda	19.9649	53.6967	Europe/Warsaw	PL	Ostroda
+Třinec	18.6708	49.6776	Europe/Prague	CZ	Trinec
+Erding	11.9069	48.306	Europe/Berlin	DE
+Vác	19.1361	47.7759	Europe/Budapest	HU	Vac
+Kolín	15.1998	50.0281	Europe/Prague	CZ	Kolin
+Myszków	19.3246	50.5752	Europe/Warsaw	PL	Myszkow
+Dietzenbach	8.7778	50.0098	Europe/Berlin	DE
+Zgorzelec	15.0084	51.1494	Europe/Warsaw	PL
+Casale Monferrato	8.4525	45.1334	Europe/Rome	IT
+Brugherio	9.2991	45.553	Europe/Rome	IT
+Itzehoe	9.5153	53.921	Europe/Berlin	DE
+Oława	17.2926	50.9466	Europe/Warsaw	PL	Olawa
+Pápa	17.4674	47.33	Europe/Budapest	HU	Papa
+Radebeul	13.6605	51.1065	Europe/Berlin	DE
+Monaco	7.4215	43.7372	Europe/Monaco	MC
+Gyöngyös	19.928	47.7826	Europe/Budapest	HU	Gyongyos
+Cheb	12.3739	50.0796	Europe/Prague	CZ
+Mira Taglio	12.1294	45.4346	Europe/Rome	IT
+Achim	9.0263	53.0142	Europe/Berlin	DE
+Abbiategrasso	8.9168	45.3982	Europe/Rome	IT
+Příbram	14.0104	49.6899	Europe/Prague	CZ	Pribram
+Mörfelden-Walldorf	8.5836	49.9947	Europe/Berlin	DE	Moerfelden-Walldorf
+Höxter	9.3816	51.775	Europe/Berlin	DE	Hoexter
+Winsen	10.2116	53.3578	Europe/Berlin	DE
+Nienburg	9.2166	52.6444	Europe/Berlin	DE
+Viernheim	8.5782	49.5403	Europe/Berlin	DE
+Iława	19.5685	53.596	Europe/Warsaw	PL	Ilawa
+Königs Wusterhausen	13.633	52.3014	Europe/Berlin	DE	Koenigs Wusterhausen
+Stuhr	8.75	53.0333	Europe/Berlin	DE
+Boryslav	23.4289	49.29	Europe/Kyiv	UA
+Lampertheim	8.4725	49.5979	Europe/Berlin	DE
+Kazincbarcika	20.6333	48.25	Europe/Budapest	HU
+Gödöllő	19.3551	47.5966	Europe/Budapest	HU	Godollo
+Biberach an der Riß	9.7905	48.0934	Europe/Berlin	DE	Biberach an der Riss
+Komárno	18.3167	48.1167	Europe/Bratislava	SK	Komarno
+Komárno	18.1226	47.7636	Europe/Bratislava	SK	Komarno
+Gyula	21.2833	46.65	Europe/Budapest	HU
+Ruma	19.8222	45.0081	Europe/Belgrade	RS
+Florence	-84.6266	38.999	America/New_York	US
+Meschede	8.2833	51.3502	Europe/Berlin	DE
+Curtea de Argeş	24.6741	45.1342	Europe/Bucharest	RO	Curtea de Arges
+Wernigerode	10.7822	51.8365	Europe/Berlin	DE
+Żywiec	19.1924	49.6853	Europe/Warsaw	PL	Zywiec
+Bernburg	11.7401	51.7946	Europe/Berlin	DE
+Limbiate	9.1251	45.5995	Europe/Rome	IT
+Eisenhüttenstadt	14.65	52.15	Europe/Berlin	DE	Eisenhuettenstadt
+Hajdúböszörmény	21.5167	47.6667	Europe/Budapest	HU	Hajduboszormeny
+Neuruppin	12.8031	52.9282	Europe/Berlin	DE
+Ansbach	10.5931	49.3048	Europe/Berlin	DE
+Karłowice-Różanka	17.0432	51.1367	Europe/Warsaw	PL	Karlowice-Rozanka
+Radolfzell	8.971	47.7419	Europe/Berlin	DE
+Kiskunfélegyháza	19.8446	46.7121	Europe/Budapest	HU	Kiskunfelegyhaza
+Crema	9.6818	45.3626	Europe/Rome	IT
+Ajka	17.5589	47.102	Europe/Budapest	HU
+Osterholz-Scharmbeck	8.7923	53.2266	Europe/Berlin	DE
+Orosháza	20.6667	46.5667	Europe/Budapest	HU	Oroshaza
+Novoyavorivs'k	23.5736	49.9302	Europe/Kyiv	UA
+Pilczyce-Kozanów-Popowice Północne	16.9765	51.1309	Europe/Warsaw	PL	Pilczyce-Kozanow-Popowice Polnocne
+Georgsmarienhütte	8.0448	52.203	Europe/Berlin	DE	Georgsmarienhuette
+Güstrow	12.1734	53.7972	Europe/Berlin	DE	Guestrow
+Ołbin	17.053	51.1213	Europe/Warsaw	PL	Olbin
+Cloppenburg	8.0474	52.8475	Europe/Berlin	DE
+Ganderkesee	8.5451	53.0362	Europe/Berlin	DE
+Travnik	17.6658	44.2264	Europe/Sarajevo	BA
+Florence	-111.3873	33.0314	America/Phoenix	US
+Deggendorf	12.9607	48.8409	Europe/Berlin	DE
+Verbania	8.5518	45.9214	Europe/Rome	IT
+Burgdorf	10.0064	52.4463	Europe/Berlin	DE
+San Giuliano Milanese	9.2911	45.394	Europe/Rome	IT
+Písek	14.1475	49.3088	Europe/Prague	CZ	Pisek
+Emmen	8.2733	47.0782	Europe/Zurich	CH
+Northeim	10.0	51.7066	Europe/Berlin	DE
+Conegliano	12.302	45.888	Europe/Rome	IT
+Hoyerswerda	14.2355	51.4379	Europe/Berlin	DE
+Bad Hersfeld	9.7089	50.872	Europe/Berlin	DE
+Făgăraș	24.9667	45.85	Europe/Bucharest	RO	Fagaras
+Levice	18.6071	48.2156	Europe/Bratislava	SK
+Zug	8.5175	47.1724	Europe/Zurich	CH
+Lupeni	23.2383	45.3603	Europe/Bucharest	RO
+Łuków	22.3796	51.929	Europe/Warsaw	PL	Lukow
+Humenné	21.9163	48.9371	Europe/Bratislava	SK	Humenne
+Forchheim	11.0588	49.7175	Europe/Berlin	DE
+Schönebeck	11.7307	52.0168	Europe/Berlin	DE	Schoenebeck
+Śrem	17.0151	52.0887	Europe/Warsaw	PL	Srem
+Mosonmagyaróvár	17.2699	47.8679	Europe/Budapest	HU	Mosonmagyarovar
+Bad Nauheim	8.7386	50.3646	Europe/Berlin	DE
+Bretten	8.7074	49.0369	Europe/Berlin	DE
+Bardejov	21.2727	49.2918	Europe/Bratislava	SK
+Dunakeszi	19.1386	47.6364	Europe/Budapest	HU
+Liptovský Mikuláš	19.6222	49.0806	Europe/Bratislava	SK	Liptovsky Mikulas
+Taunusstein	8.1521	50.1499	Europe/Berlin	DE
+Ahrensburg	10.237	53.6766	Europe/Berlin	DE
+Ózd	20.3	48.2167	Europe/Budapest	HU	Ozd
+Rietberg	8.4284	51.8092	Europe/Berlin	DE
+Velika Gorica	16.0756	45.7125	Europe/Zagreb	HR
+Wittenberg	12.6497	51.8661	Europe/Berlin	DE
+Oranjestad	-70.027	12.524	America/Aruba	AW
+Friedberg	10.9846	48.3569	Europe/Berlin	DE
+Săcele	25.711	45.6167	Europe/Bucharest	RO	Sacele
+Delbrück	8.5622	51.765	Europe/Berlin	DE	Delbrueck
+Winnenden	9.3982	48.8756	Europe/Berlin	DE
+Springe	9.5542	52.2084	Europe/Berlin	DE
+Łowicz	19.9453	52.1071	Europe/Warsaw	PL	Lowicz
+Augustów	22.9798	53.8432	Europe/Warsaw	PL	Augustow
+Einbeck	9.8696	51.8202	Europe/Berlin	DE
+Vechta	8.2897	52.7306	Europe/Berlin	DE
+Naumburg	11.8098	51.1499	Europe/Berlin	DE
+Bergen	4.7042	52.6692	Europe/Amsterdam	NL
+Psie Pole Zawidawie	17.1144	51.1476	Europe/Warsaw	PL
+Turek	18.5006	52.0155	Europe/Warsaw	PL
+Gaggenau	8.3333	48.8	Europe/Berlin	DE
+Geesthacht	10.3734	53.4366	Europe/Berlin	DE
+Bačka Palanka	19.3966	45.2497	Europe/Belgrade	RS	Backa Palanka
+Mława	20.3841	53.1128	Europe/Warsaw	PL	Mlawa
+Riesa	13.2917	51.3078	Europe/Berlin	DE
+George Town	-81.3744	19.2866	America/Cayman	KY
+Kiskunhalas	19.4848	46.434	Europe/Budapest	HU
+Trutnov	15.9127	50.561	Europe/Prague	CZ
+Oelde	8.1472	51.8289	Europe/Berlin	DE
+Bielawa	16.623	50.6908	Europe/Warsaw	PL
+Krotoszyn	17.4374	51.6987	Europe/Warsaw	PL
+Bochnia	20.4303	49.9691	Europe/Warsaw	PL
+Blankenfelde-Mahlow	13.4132	52.3364	Europe/Berlin	DE
+Cernusco sul Naviglio	9.333	45.5253	Europe/Rome	IT
+Mioveni	24.942	44.959	Europe/Bucharest	RO
+Swarzędz	17.085	52.4129	Europe/Warsaw	PL	Swarzedz
+Senftenberg	14.0016	51.5252	Europe/Berlin	DE
+Grzegórzki	19.9676	50.0642	Europe/Warsaw	PL	Grzegorzki
+Pallanza-Intra-Suna	8.5709	45.9378	Europe/Rome	IT
+Bregenz	9.7471	47.5031	Europe/Vienna	AT
+Vaihingen an der Enz	8.9604	48.9356	Europe/Berlin	DE
+Esztergom	18.7415	47.7928	Europe/Budapest	HU
+Czerwionka-Leszczyny	18.6776	50.1501	Europe/Warsaw	PL
+Köthen	11.9709	51.7518	Europe/Berlin	DE	Koethen
+Września	17.5652	52.3251	Europe/Warsaw	PL	Wrzesnia
+Cervia	12.3481	44.262	Europe/Rome	IT
+Geislingen an der Steige	9.8274	48.6242	Europe/Berlin	DE
+Târnăveni	24.2966	46.3319	Europe/Bucharest	RO	Tarnaveni
+Marghera	12.2239	45.4511	Europe/Rome	IT
+Gorlice	21.1604	49.6556	Europe/Warsaw	PL
+Bühl	8.1352	48.6968	Europe/Berlin	DE	Buehl
+Mühlheim am Main	8.8333	50.1167	Europe/Berlin	DE	Muehlheim am Main
+Warstein	8.3485	51.4449	Europe/Berlin	DE
+Meissen	13.4737	51.1616	Europe/Berlin	DE
+Unterschleißheim	11.5768	48.2804	Europe/Berlin	DE	Unterschleissheim
+Khust	23.2979	48.1719	Europe/Kyiv	UA
+Chortkiv	25.7981	49.017	Europe/Kyiv	UA
+Neuburg an der Donau	11.1871	48.7322	Europe/Berlin	DE
+San Donato Milanese	9.2684	45.4105	Europe/Rome	IT
+Aiud	23.7213	46.3101	Europe/Bucharest	RO
+Zeitz	12.1369	51.0496	Europe/Berlin	DE
+Novyi Rozdil	24.1335	49.4714	Europe/Kyiv	UA
+Segrate	9.2981	45.4918	Europe/Rome	IT
+Truskavets	23.5037	49.2807	Europe/Kyiv	UA
+Schwandorf in Bayern	12.1098	49.3253	Europe/Berlin	DE
+Kelkheim	8.4502	50.137	Europe/Berlin	DE
+Vinkovci	18.8047	45.2883	Europe/Zagreb	HR
+Lennestadt	8.0671	51.1172	Europe/Berlin	DE
+Lohne	8.2383	52.6656	Europe/Berlin	DE
+Saalfeld	11.3654	50.6483	Europe/Berlin	DE
+Saint Helier	-2.1049	49.188	Europe/Jersey	JE
+Byaroza	24.9782	52.5313	Europe/Minsk	BY
+Baunatal	9.4075	51.2518	Europe/Berlin	DE
+Kroměříž	17.3931	49.2978	Europe/Prague	CZ	Kromeriz
+Szentes	20.2608	46.6583	Europe/Budapest	HU
+Königsbrunn	10.8918	48.2751	Europe/Berlin	DE	Koenigsbrunn
+Sisak	16.3775	45.4661	Europe/Zagreb	HR
+Ehingen	9.7275	48.2826	Europe/Berlin	DE
+Wiesloch	8.6985	49.295	Europe/Berlin	DE
+Sundern	8.0037	51.3281	Europe/Berlin	DE
+Nowy Dwór Mazowiecki	20.7165	52.4302	Europe/Warsaw	PL	Nowy Dwor Mazowiecki
+Novogrudok	25.8191	53.5942	Europe/Minsk	BY
+Kulmbach	11.4503	50.1007	Europe/Berlin	DE
+Bad Zwischenahn	8.0029	53.1848	Europe/Berlin	DE
+Grimma	12.7196	51.2337	Europe/Berlin	DE
+Caransebeş	22.2167	45.4167	Europe/Bucharest	RO	Caransebes
+Friedberg	8.7559	50.3374	Europe/Berlin	DE
+Jászberény	19.9167	47.5	Europe/Budapest	HU	Jaszbereny
+Roșiorii de Vede	24.9833	44.1167	Europe/Bucharest	RO	Rosiorii de Vede
+Orlová	18.4301	49.8453	Europe/Prague	CZ	Orlova
+Krč	14.4457	50.0416	Europe/Prague	CZ	Krc
+Brodnica	19.3965	53.2597	Europe/Warsaw	PL
+Zakopane	19.9489	49.299	Europe/Warsaw	PL
+Sebeş	23.571	45.9565	Europe/Bucharest	RO	Sebes
+Doboj	18.087	44.7318	Europe/Sarajevo	BA
+Leimen	8.6873	49.3474	Europe/Berlin	DE
+Rathenow	12.337	52.6066	Europe/Berlin	DE
+Nové Město	14.4209	50.0783	Europe/Prague	CZ	Nove Mesto
+Petershagen	8.9654	52.3751	Europe/Berlin	DE
+Wangen	9.8325	47.6895	Europe/Berlin	DE
+Kobylisy	14.4521	50.1237	Europe/Prague	CZ
+Brilon	8.5715	51.3946	Europe/Berlin	DE
+Landsberg am Lech	10.8828	48.0482	Europe/Berlin	DE
+Smederevska Palanka	20.9589	44.3655	Europe/Belgrade	RS
+Rapallo	9.228	44.3496	Europe/Rome	IT
+Biłgoraj	22.722	50.5411	Europe/Warsaw	PL	Bilgoraj
+Borşa	24.6633	47.6553	Europe/Bucharest	RO	Borsa
+Verden	9.238	52.9233	Europe/Berlin	DE
+Komló	18.2649	46.1928	Europe/Budapest	HU	Komlo
+Piešťany	17.8259	48.5948	Europe/Bratislava	SK	Piestany
+Lübbecke	8.6142	52.307	Europe/Berlin	DE	Luebbecke
+Mühlacker	8.8368	48.9475	Europe/Berlin	DE	Muehlacker
+Achern	8.0761	48.6311	Europe/Berlin	DE
+Monfalcone	13.5329	45.8046	Europe/Rome	IT
+Grodzisk Mazowiecki	20.6337	52.1039	Europe/Warsaw	PL
+Ružomberok	19.3075	49.0748	Europe/Bratislava	SK	Ruzomberok
+Montebelluna	12.049	45.775	Europe/Rome	IT
+Strausberg	13.8874	52.5786	Europe/Berlin	DE
+Weiterstadt	8.5887	49.9039	Europe/Berlin	DE
+Chiavari	9.3224	44.3177	Europe/Rome	IT
+Remseck am Neckar	9.2733	48.8721	Europe/Berlin	DE
+Gibraltar	-5.3526	36.1447	Europe/Gibraltar	GI
+Wyszków	21.4584	52.5928	Europe/Warsaw	PL	Wyszkow
+Bielsk Podlaski	23.1865	52.7651	Europe/Warsaw	PL
+Câmpia Turzii	23.8833	46.55	Europe/Bucharest	RO	Campia Turzii
+Neckarsulm	9.2253	49.1891	Europe/Berlin	DE
+Luboń	16.8927	52.3471	Europe/Warsaw	PL	Lubon
+Lauf an der Pegnitz	11.2825	49.5139	Europe/Berlin	DE
+Espelkamp	8.623	52.3814	Europe/Berlin	DE
+Parabiago	8.9454	45.5603	Europe/Rome	IT
+Papeete	-149.5684	-17.5347	Pacific/Tahiti	PF
+Douglas	-4.4833	54.15	Europe/Isle_of_Man	IM
+Weinstadt-Endersbach	9.3639	48.8131	Europe/Berlin	DE
+Romano Banco	9.1071	45.4231	Europe/Rome	IT
+Schmallenberg	8.2851	51.1547	Europe/Berlin	DE
+Hennigsdorf	13.2042	52.636	Europe/Berlin	DE
+Baden	16.2326	48.0054	Europe/Vienna	AT
+Szczytno	20.9875	53.5626	Europe/Warsaw	PL
+Garmisch-Partenkirchen	11.0958	47.4921	Europe/Berlin	DE
+Kluczbork	18.2182	50.9728	Europe/Warsaw	PL
+Garbagnate Milanese	9.0754	45.5744	Europe/Rome	IT
+Wałcz	16.4712	53.2779	Europe/Warsaw	PL	Walcz
+Novi Ligure	8.787	44.7625	Europe/Rome	IT
+Giussano	9.2089	45.7	Europe/Rome	IT
+Vrbas	19.6408	45.5714	Europe/Belgrade	RS
+Scandiano	10.6956	44.5983	Europe/Rome	IT
+Delitzsch	12.3428	51.5255	Europe/Berlin	DE
+Nordenham	8.4896	53.501	Europe/Berlin	DE
+Świecie	18.4474	53.4095	Europe/Warsaw	PL	Swiecie
+Břeclav	16.882	48.759	Europe/Prague	CZ	Breclav
+Bečej	20.0333	45.6163	Europe/Belgrade	RS	Becej
+Koper	13.7296	45.5482	Europe/Ljubljana	SI
+Český Těšín	18.6261	49.7461	Europe/Prague	CZ	Cesky Tesin
+Idstein	8.2668	50.2177	Europe/Berlin	DE
+Zirndorf	10.9541	49.4424	Europe/Berlin	DE
+Żagań	15.3149	51.6176	Europe/Warsaw	PL	Zagan
+Kłodzko	16.6614	50.4349	Europe/Warsaw	PL	Klodzko
+Bresso	9.1892	45.5379	Europe/Rome	IT
+Arnstadt	10.952	50.8405	Europe/Berlin	DE
+Horb am Neckar	8.6913	48.4442	Europe/Berlin	DE
+Wągrowiec	17.1996	52.8084	Europe/Warsaw	PL	Wagrowiec
+Aschersleben	11.4608	51.7574	Europe/Berlin	DE
+Frauenfeld	8.8989	47.5578	Europe/Zurich	CH
+Rinteln	9.0792	52.186	Europe/Berlin	DE
+Jarocin	17.5026	51.9727	Europe/Warsaw	PL
+Castelfranco Veneto	11.9276	45.6715	Europe/Rome	IT
+Helmstedt	11.0099	52.2279	Europe/Berlin	DE
+Rottweil	8.6272	48.1678	Europe/Berlin	DE
+Heppenheim an der Bergstrasse	8.6321	49.6414	Europe/Berlin	DE
+Pfungstadt	8.6031	49.8056	Europe/Berlin	DE
+Majuro	171.3803	7.0897	Pacific/Majuro	MH
+Markkleeberg	12.3691	51.2755	Europe/Berlin	DE
+Vynohradiv	23.0362	48.1413	Europe/Kyiv	UA
+Obertshausen	8.8512	50.0714	Europe/Berlin	DE
+Pszczyna	18.9538	49.9804	Europe/Warsaw	PL
+Griesheim	8.5725	49.8608	Europe/Berlin	DE
+Zittau	14.8076	50.8977	Europe/Berlin	DE
+Reinbek	10.2486	53.5177	Europe/Berlin	DE
+Wolfen	12.2687	51.6612	Europe/Berlin	DE
+Petrila	23.4167	45.45	Europe/Bucharest	RO
+Varel	8.1362	53.3969	Europe/Berlin	DE
+Lučenec	19.6671	48.3325	Europe/Bratislava	SK	Lucenec
+Netphen	8.1	50.9167	Europe/Berlin	DE
+Butzbach	8.6712	50.434	Europe/Berlin	DE
+Makó	20.4833	46.2167	Europe/Budapest	HU	Mako
+Mosbach	9.1511	49.3536	Europe/Berlin	DE
+Budaörs	18.9584	47.4618	Europe/Budapest	HU	Budaors
+Sandomierz	21.749	50.6827	Europe/Warsaw	PL
+Roth	11.0911	49.2476	Europe/Berlin	DE
+Hannoversch Münden	9.6505	51.4151	Europe/Berlin	DE	Hannoversch Muenden
+Belluno	12.2156	46.1426	Europe/Rome	IT
+Hattersheim	8.4863	50.0691	Europe/Berlin	DE
+Lainate	9.0268	45.5718	Europe/Rome	IT
+Kriens	8.2855	47.0311	Europe/Zurich	CH
+Ellwangen	10.1317	48.9616	Europe/Berlin	DE
+Marina di Carrara	10.0414	44.0384	Europe/Rome	IT
+Ingelheim am Rhein	8.0588	49.9708	Europe/Berlin	DE
+Vsetín	17.9962	49.3387	Europe/Prague	CZ	Vsetin
+Burg bei Magdeburg	11.8549	52.2715	Europe/Berlin	DE
+Treviglio	9.591	45.5208	Europe/Rome	IT
+Zărnești	25.3179	45.5609	Europe/Bucharest	RO	Zarnesti
+Alba	8.0347	44.6999	Europe/Rome	IT
+Szigetszentmiklós	19.0434	47.3438	Europe/Budapest	HU	Szigetszentmiklos
+Wertheim	9.5085	49.759	Europe/Berlin	DE
+Uherské Hradiště	17.4597	49.0697	Europe/Prague	CZ	Uherske Hradiste
+Rudolstadt	11.3405	50.7204	Europe/Berlin	DE
+Apolda	11.5164	51.0262	Europe/Berlin	DE
+Vittorio Veneto	12.3006	45.9803	Europe/Rome	IT
+Wetzikon	8.7978	47.3264	Europe/Zurich	CH
+Nowa Ruda	16.5016	50.5801	Europe/Warsaw	PL
+Cugir	23.37	45.8365	Europe/Bucharest	RO
+Lustenau	9.6585	47.4264	Europe/Vienna	AT
+Waldkraiburg	12.3989	48.2085	Europe/Berlin	DE
+Bystrc	16.5303	49.2264	Europe/Prague	CZ
+Sankt Pölten	15.6372	48.2076	Europe/Vienna	AT	Sankt Poelten
+Líšeň	16.6948	49.2071	Europe/Prague	CZ	Lisen
+Salzkotten	8.6009	51.6717	Europe/Berlin	DE
+Lindau	9.6843	47.5461	Europe/Berlin	DE
+Kingstown	-61.2274	13.1553	America/St_Vincent	VC
+Gądów-Popowice Południowe	16.9703	51.1272	Europe/Warsaw	PL	Gadow-Popowice Poludniowe
+Litoměřice	14.1318	50.5335	Europe/Prague	CZ	Litomerice
+Korbach	8.873	51.2756	Europe/Berlin	DE
+Inđija	20.0816	45.0482	Europe/Belgrade	RS	Ingija
+Walsrode	9.5928	52.861	Europe/Berlin	DE
+Novo Mesto	15.1689	45.804	Europe/Ljubljana	SI
+Šumperk	16.9706	49.9653	Europe/Prague	CZ	Sumperk
+Pezinok	17.2666	48.2899	Europe/Bratislava	SK
+Friedrichsdorf	8.6428	50.2496	Europe/Berlin	DE
+Bjelovar	16.8507	45.8979	Europe/Zagreb	HR
+Osiedle Powstańców Śląskich	17.0206	51.0929	Europe/Warsaw	PL	Osiedle Powstancow Slaskich
+Velenje	15.1128	46.3572	Europe/Ljubljana	SI
+Bad Oldesloe	10.3742	53.8117	Europe/Berlin	DE
+Warburg	9.1464	51.4901	Europe/Berlin	DE
+Aranđelovac	20.56	44.3069	Europe/Belgrade	RS	Arangelovac
+Syke	8.8221	52.9134	Europe/Berlin	DE
+Herzogenaurach	10.8857	49.568	Europe/Berlin	DE
+Královo Pole	16.5899	49.2252	Europe/Prague	CZ	Kralovo Pole
+Harsewinkel	8.2277	51.9622	Europe/Berlin	DE
+Wallenhorst	8.0167	52.35	Europe/Berlin	DE
+Ludwigsfelde	13.254	52.3032	Europe/Berlin	DE
+Ditzingen	9.067	48.8267	Europe/Berlin	DE
+Greiz	12.1992	50.6578	Europe/Berlin	DE
+Kościan	16.6487	52.0883	Europe/Warsaw	PL	Koscian
+Topoľčany	18.1671	48.5636	Europe/Bratislava	SK	Topolcany
+Verl	8.5167	51.8833	Europe/Berlin	DE
+Gornji Milanovac	20.4615	44.026	Europe/Belgrade	RS
+Olching	11.3333	48.2	Europe/Berlin	DE
+Wil	9.0455	47.4615	Europe/Zurich	CH
+Starnberg	11.3442	48.0019	Europe/Berlin	DE
+Sonneberg	11.1746	50.3592	Europe/Berlin	DE
+Freudenstadt	8.4137	48.4669	Europe/Berlin	DE
+Jawor	16.1935	51.0513	Europe/Warsaw	PL
+Rădăuți	25.9167	47.85	Europe/Bucharest	RO	Radauti
+Döbeln	13.1103	51.1221	Europe/Berlin	DE	Doebeln
+Weingarten	9.6386	47.8101	Europe/Berlin	DE
+Lubliniec	18.6844	50.669	Europe/Warsaw	PL
+Hajdúszoboszló	21.4	47.45	Europe/Budapest	HU	Hajduszoboszlo
+Gherla	23.9167	47.0333	Europe/Bucharest	RO
+Calw	8.7403	48.7142	Europe/Berlin	DE
+Lumezzane	10.2649	45.6479	Europe/Rome	IT
+Spinea-Orgnano	12.155	45.4911	Europe/Rome	IT
+Limbach-Oberfrohna	12.7616	50.8588	Europe/Berlin	DE
+Skawina	19.8287	49.9752	Europe/Warsaw	PL
+Groß-Gerau	8.4825	49.9214	Europe/Berlin	DE	Gross-Gerau
+Szentendre	19.0756	47.6694	Europe/Budapest	HU
+Chrudim	15.7956	49.9511	Europe/Prague	CZ
+Seriate	9.7249	45.6853	Europe/Rome	IT
+Lazarevac	20.2557	44.3853	Europe/Belgrade	RS
+Nagykőrös	19.7786	47.0342	Europe/Budapest	HU	Nagykoroes
+Lobeda	11.6019	50.8956	Europe/Berlin	DE
+Koło	18.6386	52.2002	Europe/Warsaw	PL	Kolo
+Ząbki	21.1054	52.2927	Europe/Warsaw	PL	Zabki
+Podunajské Biskupice	17.2096	48.1325	Europe/Bratislava	SK	Podunajske Biskupice
+Ronnenberg	9.6554	52.3194	Europe/Berlin	DE
+Dejvice	14.3907	50.1008	Europe/Prague	CZ
+Weilheim	11.1548	47.8415	Europe/Berlin	DE
+Havlíčkův Brod	15.5794	49.6069	Europe/Prague	CZ	Havlickuv Brod
+Cesano Boscone	9.0945	45.4421	Europe/Rome	IT
+Geretsried	11.4805	47.8578	Europe/Berlin	DE
+Sangerhausen	11.2953	51.4722	Europe/Berlin	DE
+Hodonín	17.1324	48.8489	Europe/Prague	CZ	Hodonin
+Prudnik	17.5746	50.3212	Europe/Warsaw	PL
+Berehove	22.6445	48.2051	Europe/Kyiv	UA
+Piastów	20.8395	52.1844	Europe/Warsaw	PL	Piastow
+Świebodzice	16.3197	50.8597	Europe/Warsaw	PL	Swiebodzice
+San Sebastiano	10.2568	45.6519	Europe/Rome	IT
+Tata	18.3184	47.6529	Europe/Budapest	HU
+Muggiò	9.2278	45.5888	Europe/Rome	IT	Muggio
+Pfaffenhofen an der Ilm	11.505	48.5305	Europe/Berlin	DE
+Staßfurt	11.5851	51.8519	Europe/Berlin	DE	Stassfurt
+Nadodrze	17.0307	51.1254	Europe/Warsaw	PL
+Marki	21.1047	52.3207	Europe/Warsaw	PL
+Riedstadt	8.4962	49.8341	Europe/Berlin	DE
+Quedlinburg	11.1501	51.7884	Europe/Berlin	DE
+Brody	25.1461	50.0885	Europe/Kyiv	UA
+Bad Soden am Taunus	8.5045	50.1408	Europe/Berlin	DE
+Annaberg-Buchholz	13.0063	50.5795	Europe/Berlin	DE
+Stadthagen	9.2031	52.3233	Europe/Berlin	DE
+Sehnde	9.9682	52.3139	Europe/Berlin	DE
+Siófok	18.058	46.9041	Europe/Budapest	HU	Siofok
+Sremčica	20.3923	44.6765	Europe/Belgrade	RS	Sremcica
+Dillenburg	8.287	50.7411	Europe/Berlin	DE
+Bad Harzburg	10.5616	51.8827	Europe/Berlin	DE
+Klatovy	13.295	49.3955	Europe/Prague	CZ
+Nagold	8.7237	48.5498	Europe/Berlin	DE
+Duderstadt	10.2595	51.5131	Europe/Berlin	DE
+Neusäß	10.8333	48.3925	Europe/Berlin	DE	Neusaess
+Victoria	55.455	-4.62	Indian/Mahe	SC
+Dalmine	9.6062	45.6493	Europe/Rome	IT
+Zambrów	22.2432	52.9855	Europe/Warsaw	PL	Zambrow
+Trebišov	21.7195	48.6286	Europe/Bratislava	SK	Trebisov
+Forst	14.6397	51.7354	Europe/Berlin	DE
+Lubartów	22.6095	51.4603	Europe/Warsaw	PL	Lubartow
+Wellington	-2.5167	52.7	Europe/London	GB
+Grajewo	22.4554	53.6473	Europe/Warsaw	PL
+Törökszentmiklós	20.4167	47.1833	Europe/Budapest	HU	Torokszentmiklos
+Öhringen	9.5072	49.1988	Europe/Berlin	DE	Ohringen
+Tortona	8.8637	44.8978	Europe/Rome	IT
+Nový Jičín	18.0103	49.5944	Europe/Prague	CZ	Novy Jicin
+Seveso	9.143	45.6467	Europe/Rome	IT
+Dunajská Streda	17.6121	47.9927	Europe/Bratislava	SK	Dunajska Streda
+Vimercate	9.368	45.6155	Europe/Rome	IT
+Meda	9.1534	45.6612	Europe/Rome	IT
+Desenzano del Garda	10.5356	45.4713	Europe/Rome	IT
+Horgen	8.5978	47.2598	Europe/Zurich	CH
+Čadca	18.7889	49.435	Europe/Bratislava	SK	Cadca
+Ostrów Mazowiecka	21.8951	52.8025	Europe/Warsaw	PL	Ostrow Mazowiecka
+Mariano Comense	9.1818	45.6965	Europe/Rome	IT
+Zolochiv	24.9038	49.8074	Europe/Kyiv	UA
+Isernhagen Farster Bauerschaft	9.8418	52.4709	Europe/Berlin	DE
+Schwetzingen	8.5823	49.3822	Europe/Berlin	DE
+Opoczno	20.2783	51.3757	Europe/Warsaw	PL
+Valašské Meziříčí	17.9711	49.4718	Europe/Prague	CZ	Valasske Mezirici
+Magenta	8.8845	45.4646	Europe/Rome	IT
+Valdagno	11.2989	45.645	Europe/Rome	IT
+Reichenbach/Vogtland	12.3034	50.6228	Europe/Berlin	DE
+Goleniów	14.8285	53.5639	Europe/Warsaw	PL	Goleniow
+Eisleben Lutherstadt	11.5483	51.5275	Europe/Berlin	DE
+Nadvirna	24.5714	48.6366	Europe/Kyiv	UA
+Bad Mergentheim	9.7736	49.4925	Europe/Berlin	DE
+Černý Most	14.5797	50.1048	Europe/Prague	CZ	Cerny Most
+Řepy	14.3005	50.0706	Europe/Prague	CZ	Repy
+Büdingen	9.1114	50.2901	Europe/Berlin	DE	Buedingen
+Waldshut-Tiengen	8.2172	47.6232	Europe/Berlin	DE
+Eschborn	8.5711	50.1433	Europe/Berlin	DE
+Nuku‘alofa	-175.2011	-21.1368	Pacific/Tongatapu	TO	Nuku'alofa
+Vignola	11.011	44.4838	Europe/Rome	IT
+Werder	12.934	52.3787	Europe/Berlin	DE
+Karcag	20.9333	47.3167	Europe/Budapest	HU
+Leutkirch	10.0205	47.8267	Europe/Berlin	DE
+San Lazzaro	11.4085	44.4705	Europe/Rome	IT
+Eislingen	9.7068	48.6951	Europe/Berlin	DE
+Motru	22.9719	44.8033	Europe/Bucharest	RO
+Nova Milanese	9.1979	45.5888	Europe/Rome	IT
+Coswig	13.5831	51.132	Europe/Berlin	DE
+Krnov	17.7038	50.0897	Europe/Prague	CZ
+Neustrelitz	13.0726	53.3602	Europe/Berlin	DE
+Strakonice	13.9024	49.2614	Europe/Prague	CZ
+Senden	10.0444	48.3244	Europe/Berlin	DE
+Büren	8.5596	51.5511	Europe/Berlin	DE	Bueren
+Koprivnica	16.8297	46.1636	Europe/Zagreb	HR
+Litvínov	13.6181	50.6042	Europe/Prague	CZ	Litvinov
+Vukovar	19.0023	45.3516	Europe/Zagreb	HR
+Lubań	15.2877	51.1201	Europe/Warsaw	PL	Luban
+Snina	22.151	48.9886	Europe/Bratislava	SK
+Płońsk	20.3755	52.6235	Europe/Warsaw	PL	Plonsk
+Venice	-82.4543	27.0998	America/New_York	US
+Ivatsevichi	25.3351	52.7079	Europe/Minsk	BY
+Hajnówka	23.5812	52.7433	Europe/Warsaw	PL	Hajnowka
+Rotenburg	9.4036	53.1103	Europe/Berlin	DE
+Metzingen	9.2833	48.5369	Europe/Berlin	DE
+Kreuzlingen	9.175	47.6505	Europe/Zurich	CH
+Mogliano Veneto	12.2429	45.5559	Europe/Rome	IT
+Łaziska Górne	18.8422	50.1495	Europe/Warsaw	PL	Laziska Gorne
+Mrągowo	21.3051	53.8644	Europe/Warsaw	PL	Mragowo
+Andrychów	19.3383	49.855	Europe/Warsaw	PL	Andrychow
+Fidenza	10.0604	44.8669	Europe/Rome	IT
+Soltau	9.8398	52.9854	Europe/Berlin	DE
+Gyál	19.2214	47.3845	Europe/Budapest	HU	Gyal
+Marsberg	8.8495	51.4617	Europe/Berlin	DE
+Dubnica nad Váhom	18.1663	48.9598	Europe/Bratislava	SK	Dubnica nad Vahom
+Seesen	10.1785	51.8909	Europe/Berlin	DE
+Sokolov	12.6401	50.1813	Europe/Prague	CZ
+Rembertów	21.1636	52.2606	Europe/Warsaw	PL	Rembertow
+Hohen Neuendorf	13.2789	52.6774	Europe/Berlin	DE
+Rydułtowy	18.417	50.0586	Europe/Warsaw	PL	Rydultowy
+Gelnhausen	9.1874	50.2016	Europe/Berlin	DE
+Geneva	-88.3054	41.8875	America/Chicago	US
+Sondershausen	10.8701	51.3697	Europe/Berlin	DE
+Kutná Hora	15.2682	49.9484	Europe/Prague	CZ	Kutna Hora
+Gajowice	17.002	51.0963	Europe/Warsaw	PL
+Świebodzin	15.5335	52.2475	Europe/Warsaw	PL	Swiebodzin
+Środa Wielkopolska	17.2762	52.2284	Europe/Warsaw	PL	Sroda Wielkopolska
+Beroun	14.072	49.9638	Europe/Prague	CZ
+Kamienna Góra	16.0304	50.7831	Europe/Warsaw	PL	Kamienna Gora
+Cazin	15.9431	44.9669	Europe/Sarajevo	BA
+Monor	19.4473	47.3513	Europe/Budapest	HU
+Łęczna	22.8814	51.3012	Europe/Warsaw	PL	Leczna
+Letňany	14.5167	50.1333	Europe/Prague	CZ	Letnany
+Legnago	11.3023	45.1936	Europe/Rome	IT
+Karben	8.7715	50.2302	Europe/Berlin	DE
+Bad Pyrmont	9.2525	51.9859	Europe/Berlin	DE
+Wieluń	18.5696	51.221	Europe/Warsaw	PL	Wielun
+Luckenwalde	13.1677	52.0903	Europe/Berlin	DE
+Guben	14.7055	51.9499	Europe/Berlin	DE
+Donaueschingen	8.4971	47.9551	Europe/Berlin	DE
+Gorbitz	13.6611	51.0455	Europe/Berlin	DE
+Meiningen	10.4152	50.5679	Europe/Berlin	DE
+Polkowice	16.0726	51.5039	Europe/Warsaw	PL
+Opfikon	8.5759	47.4317	Europe/Zurich	CH
+Überlingen	9.1714	47.7698	Europe/Berlin	DE	Uberlingen
+Wilnsdorf	8.1	50.8167	Europe/Berlin	DE
+Aarau	8.0442	47.3925	Europe/Zurich	CH
+Waren	12.6813	53.5199	Europe/Berlin	DE
+Glauchau	12.5449	50.8199	Europe/Berlin	DE
+Rimavská Sobota	20.0224	48.3828	Europe/Bratislava	SK	Rimavska Sobota
+Stadtallendorf	9.0129	50.8226	Europe/Berlin	DE
+Michle	14.4622	50.048	Europe/Prague	CZ
+Halle	8.3608	52.0601	Europe/Berlin	DE
+Kitzingen	10.1507	49.7397	Europe/Berlin	DE
+Rawicz	16.8585	51.6095	Europe/Warsaw	PL
+Auerbach	12.4008	50.5115	Europe/Berlin	DE
+Lichtenfels	11.0593	50.1457	Europe/Berlin	DE
+Bad Kissingen	10.0778	50.2023	Europe/Berlin	DE
+Várpalota	18.1395	47.1994	Europe/Budapest	HU	Varpalota
+Seligenstadt	8.9739	50.0432	Europe/Berlin	DE
+Sonthofen	10.2826	47.5182	Europe/Berlin	DE
+Lugo	11.9109	44.4214	Europe/Rome	IT
+Gryfino	14.4883	53.2524	Europe/Warsaw	PL
+Náchod	16.1629	50.4167	Europe/Prague	CZ	Nachod
+Arzignano	11.3345	45.5203	Europe/Rome	IT
+Kopřivnice	18.1448	49.5995	Europe/Prague	CZ	Koprivnice
+Groß-Umstadt	8.9321	49.869	Europe/Berlin	DE	Gross-Umstadt
+Traunreut	12.5923	47.9627	Europe/Berlin	DE
+Krzyki-Partynice	17.0019	51.0641	Europe/Warsaw	PL
+Cassano Magnago	8.8269	45.6721	Europe/Rome	IT
+Löbtau	13.6944	51.0436	Europe/Berlin	DE	Loebtau
+Békés	21.1333	46.7667	Europe/Budapest	HU	Bekes
+Eschwege	10.0533	51.1839	Europe/Berlin	DE
+Eppingen	8.9123	49.1365	Europe/Berlin	DE
+Thiene	11.4796	45.7088	Europe/Rome	IT
+Działdowo	20.17	53.2396	Europe/Warsaw	PL	Dzialdowo
+Zerbst	12.0852	51.9662	Europe/Berlin	DE
+Klotzsche	13.7686	51.1105	Europe/Berlin	DE
+Kremenets	25.7279	50.0986	Europe/Kyiv	UA
+Hansestadt Salzwedel	11.1529	52.853	Europe/Berlin	DE
+Aichach	11.1341	48.4575	Europe/Berlin	DE
+Vaterstetten	11.7683	48.1054	Europe/Berlin	DE
+Holzminden	9.4455	51.828	Europe/Berlin	DE
+Versmold	8.1527	52.0401	Europe/Berlin	DE
+Germersheim	8.3669	49.2144	Europe/Berlin	DE
+Brandýs nad Labem-Stará Boleslav	14.6633	50.1871	Europe/Prague	CZ	Brandys nad Labem-Stara Boleslav
+Prenzlau	13.864	53.317	Europe/Berlin	DE
+Dietikon	8.4002	47.4016	Europe/Zurich	CH
+Sömmerda	11.1152	51.1591	Europe/Berlin	DE	Soemmerda
+Unterhaching	11.6156	48.066	Europe/Berlin	DE
+Montecchio Maggiore-Alte Ceccato	11.412	45.5037	Europe/Rome	IT
+Haßloch	8.2581	49.3628	Europe/Berlin	DE	Hassloch
+Bothfeld	9.7961	52.4173	Europe/Berlin	DE
+Carei	22.4667	47.6833	Europe/Bucharest	RO
+Hiddenhausen	8.6167	52.1667	Europe/Berlin	DE
+Gostyń	17.0123	51.8825	Europe/Warsaw	PL	Gostyn
+Orăştie	23.2	45.8333	Europe/Bucharest	RO	Orastie
+Bad Berleburg	8.3923	51.0522	Europe/Berlin	DE
+Końskie	20.4061	51.1917	Europe/Warsaw	PL	Konskie
+Dombóvár	18.137	46.3766	Europe/Budapest	HU	Dombovar
+Partizánske	18.3846	48.6286	Europe/Bratislava	SK	Partizanske
+Ennigerloh	8.0309	51.8384	Europe/Berlin	DE
+Vrakuňa	17.2087	48.1383	Europe/Bratislava	SK	Vrakuna
+Buftea	25.9489	44.5614	Europe/Bucharest	RO
+Vyškov	16.999	49.2775	Europe/Prague	CZ	Vyskov
+Mödling	16.2892	48.0861	Europe/Vienna	AT	Moedling
+Paks	18.8557	46.6221	Europe/Budapest	HU
+Drăgăşani	24.2667	44.65	Europe/Bucharest	RO	Dragasani
+Balş	24.1	44.35	Europe/Bucharest	RO	Bals
+Senago	9.1262	45.5756	Europe/Rome	IT
+Hockenheim	8.5519	49.3233	Europe/Berlin	DE
+Ozorków	19.2914	51.9634	Europe/Warsaw	PL	Ozorkow
+Geseke	8.5109	51.6409	Europe/Berlin	DE
+Moreni	25.6441	44.983	Europe/Bucharest	RO
+Vranov nad Topľou	21.6848	48.8884	Europe/Bratislava	SK	Vranov nad Toplou
+Bad Rappenau	9.1018	49.2385	Europe/Berlin	DE
+Chełmno	18.4251	53.3486	Europe/Warsaw	PL	Chelmno
+Baar	8.5295	47.1962	Europe/Zurich	CH
+Codlea	25.45	45.7	Europe/Bucharest	RO
+Werdau	12.3753	50.736	Europe/Berlin	DE
+Bruchköbel	8.9231	50.1785	Europe/Berlin	DE	Bruchkoebel
+Herborn	8.3037	50.6814	Europe/Berlin	DE
+Bülach	8.5405	47.522	Europe/Zurich	CH	Buelach
+Sarzana	9.9622	44.1118	Europe/Rome	IT
+Borgomanero	8.4623	45.6987	Europe/Rome	IT
+Andorra la Vella	1.5211	42.5078	Europe/Andorra	AD
+Dolyna	23.9656	48.9716	Europe/Kyiv	UA
+Quickborn	9.9108	53.7282	Europe/Berlin	DE
+Rheinstetten	8.307	48.9685	Europe/Berlin	DE
+Oberkirch	8.0786	48.5324	Europe/Berlin	DE
+Sokal	24.2809	50.4745	Europe/Kyiv	UA
+Blaj	23.9158	46.1751	Europe/Bucharest	RO
+Jindřichův Hradec	15.003	49.144	Europe/Prague	CZ	Jindrichuv Hradec
+Nördlingen	10.4887	48.8512	Europe/Berlin	DE	Noerdlingen
+Przedmieście Oławskie	17.0483	51.1021	Europe/Warsaw	PL	Przedmiescie Olawskie
+Bohumín	18.3575	49.9041	Europe/Prague	CZ	Bohumin
+Senta	20.0772	45.9275	Europe/Belgrade	RS
+Mělník	14.4741	50.3505	Europe/Prague	CZ	Melnik
+Haldensleben I	11.4098	52.2891	Europe/Berlin	DE
+Aleksandrów Łódzki	19.3038	51.8197	Europe/Warsaw	PL	Aleksandrow Lodzki
+Oroszlány	18.3122	47.4867	Europe/Budapest	HU	Oroszlany
+Tomaszów Lubelski	23.4162	50.4477	Europe/Warsaw	PL	Tomaszow Lubelski
+Wellington	76.7844	11.3655	Asia/Kolkata	IN
+Gersthofen	10.8727	48.4243	Europe/Berlin	DE
+Žďár nad Sázavou	15.9392	49.5626	Europe/Prague	CZ	Zgar nad Sazavou
+Strzelce Opolskie	18.3006	50.5107	Europe/Warsaw	PL
+Šaľa	17.8806	48.1513	Europe/Bratislava	SK	Sala
+Hatvan	19.6833	47.6667	Europe/Budapest	HU
+Haiger	8.2078	50.7416	Europe/Berlin	DE
+Vlotho	8.86	52.1653	Europe/Berlin	DE
+Giengen an der Brenz	10.2431	48.6222	Europe/Berlin	DE
+Stebnyk	23.552	49.301	Europe/Kyiv	UA
+Waghäusel	8.5126	49.2499	Europe/Berlin	DE	Waghausel
+Wittenberge	11.7494	53.0001	Europe/Berlin	DE
+Neu Wulmstorf	9.7921	53.4663	Europe/Berlin	DE
+Hessisch Oldendorf	9.2491	52.1727	Europe/Berlin	DE
+Nidderau	8.867	50.2381	Europe/Berlin	DE
+Senec	17.4004	48.2195	Europe/Bratislava	SK
+Cornaredo	9.0268	45.5013	Europe/Rome	IT
+Rastede	8.1972	53.2451	Europe/Berlin	DE
+San Giovanni Lupatoto	11.0447	45.3819	Europe/Rome	IT
+Cormano	9.1596	45.5492	Europe/Rome	IT
+Flörsheim	8.4278	50.0131	Europe/Berlin	DE	Floersheim
+Schwanewede	8.5897	53.224	Europe/Berlin	DE
+Viadana	10.519	44.9355	Europe/Rome	IT
+Mössingen	9.0542	48.4057	Europe/Berlin	DE	Mossingen
+Trezzano sul Naviglio	9.0634	45.4221	Europe/Rome	IT
+Wesoła	21.2241	52.2545	Europe/Warsaw	PL	Wesola
+Charlotte Amalie	-64.9307	18.3419	America/St_Thomas	VI
+Castries	-61.0061	13.9957	America/St_Lucia	LC
+Pionki	21.45	51.476	Europe/Warsaw	PL
+Biskupin-Sępolno-Dąbie-Bartoszowice	17.0913	51.1083	Europe/Warsaw	PL	Biskupin-Sepolno-Dabie-Bartoszowice
+Blansko	16.6445	49.363	Europe/Prague	CZ
+Wandlitz	13.458	52.742	Europe/Berlin	DE
+Hlohovec	17.8031	48.4317	Europe/Bratislava	SK
+Dübendorf	8.6187	47.3972	Europe/Zurich	CH	Dubendorf
+Steinhagen	8.4	52.0	Europe/Berlin	DE
+Băicoi	25.85	45.0333	Europe/Bucharest	RO	Baicoi
+Brezno	19.6363	48.8043	Europe/Bratislava	SK
+Bad Friedrichshall	9.2172	49.2306	Europe/Berlin	DE
+Enger	8.5577	52.1406	Europe/Berlin	DE
+Bad Waldsee	9.7549	47.9203	Europe/Berlin	DE
+Gheorgheni	25.6005	46.7229	Europe/Bucharest	RO
+Chodzież	16.9198	52.995	Europe/Warsaw	PL	Chodziez
+Vulcan	23.2667	45.3833	Europe/Bucharest	RO
+Câmpulung Moldovenesc	25.5667	47.5333	Europe/Bucharest	RO	Campulung Moldovenesc
+Novate Milanese	9.1395	45.5305	Europe/Rome	IT
+Kaltenkirchen	9.9604	53.8324	Europe/Berlin	DE
+Günzburg	10.2769	48.456	Europe/Berlin	DE	Guenzburg
+Bad Schwartau	10.6969	53.9189	Europe/Berlin	DE
+Bieruń	19.0929	50.09	Europe/Warsaw	PL	Bierun
+Keszthely	17.2432	46.7681	Europe/Budapest	HU
+Băileşti	23.35	44.0167	Europe/Bucharest	RO	Bailesti
+San Francisco	120.84	15.3557	Asia/Manila	PH
+Nakło nad Notecią	17.6018	53.1421	Europe/Warsaw	PL	Naklo nad Notecia
+Schmalkalden	10.4439	50.7214	Europe/Berlin	DE
+Bad Driburg	9.0197	51.733	Europe/Berlin	DE
+Krasnystaw	23.1742	50.9846	Europe/Warsaw	PL
+Teltow	13.2762	52.3972	Europe/Berlin	DE
+Loznica	19.2427	44.5312	Europe/Belgrade	RS
+Trecate	8.7364	45.434	Europe/Rome	IT
+Hechingen	8.9632	48.3515	Europe/Berlin	DE
+Žabovřesky	16.5725	49.2139	Europe/Prague	CZ	Zabovresky
+Sulzbach-Rosenberg	11.746	49.5013	Europe/Berlin	DE
+Puchheim	11.35	48.15	Europe/Berlin	DE
+Senica	17.367	48.6792	Europe/Bratislava	SK
+Baden	8.3059	47.4733	Europe/Zurich	CH
+Weil der Stadt	8.8718	48.7495	Europe/Berlin	DE
+Velika Kladuša	15.8058	45.185	Europe/Sarajevo	BA	Velika Kladusa
+Vecsés	19.2865	47.407	Europe/Budapest	HU	Vecses
+Nové Mesto nad Váhom	17.8309	48.7576	Europe/Bratislava	SK	Nove Mesto nad Vahom
+Schwalmstadt	9.2167	50.9333	Europe/Berlin	DE
+Bremervörde	9.1464	53.4851	Europe/Berlin	DE	Bremervoerde
+Kęty	19.2233	49.8821	Europe/Warsaw	PL	Kety
+Wadowice	19.4929	49.8834	Europe/Warsaw	PL
+Pisz	21.8125	53.6274	Europe/Warsaw	PL
+Bückeburg	9.0494	52.2606	Europe/Berlin	DE	Bueckeburg
+Gauting	11.377	48.0692	Europe/Berlin	DE
+Schifferstadt	8.3775	49.3842	Europe/Berlin	DE
+Sondrio	9.8713	46.1685	Europe/Rome	IT
+Ottobrunn bei München	11.6633	48.0649	Europe/Berlin	DE	Ottobrunn bei Muenchen
+Schneverdingen	9.7924	53.1174	Europe/Berlin	DE
+Mezőtúr	20.6333	47.0	Europe/Budapest	HU	Mezotur
+Parchim	11.8488	53.4263	Europe/Berlin	DE
+Arese	9.0774	45.5505	Europe/Rome	IT
+Alfeld	9.8199	51.9838	Europe/Berlin	DE
+Gaj	17.0402	51.0801	Europe/Warsaw	PL
+Gröbenzell	11.3667	48.2	Europe/Berlin	DE	Grobenzell
+Marina di Massa	10.1067	44.0038	Europe/Rome	IT
+Sokółka	23.5023	53.4072	Europe/Warsaw	PL	Sokolka
+Eselsberg	9.9514	48.4098	Europe/Berlin	DE
+Jirkov	13.4477	50.4998	Europe/Prague	CZ
+Gerlingen	9.0632	48.7995	Europe/Berlin	DE
+Pułtusk	21.0828	52.7025	Europe/Warsaw	PL	Pultusk
+Vynnyky	24.1442	49.8167	Europe/Kyiv	UA
+Pyskowice	18.6333	50.4	Europe/Warsaw	PL
+Laupheim	9.8787	48.2279	Europe/Berlin	DE
+Heusenstamm	8.8008	50.0555	Europe/Berlin	DE
+Filiaşi	23.5167	44.55	Europe/Bucharest	RO	Filiasi
+Pruzhany	24.4548	52.5546	Europe/Minsk	BY
+Lauchhammer	13.7662	51.4881	Europe/Berlin	DE
+Žatec	13.5458	50.3272	Europe/Prague	CZ	Zatec
+Gorgonzola	9.4053	45.5307	Europe/Rome	IT
+Gostynin	19.4619	52.4294	Europe/Warsaw	PL
+Alzenau in Unterfranken	9.0646	50.0888	Europe/Berlin	DE
+Cesenatico	12.3991	44.1999	Europe/Rome	IT
+Finsterwalde	13.7066	51.6339	Europe/Berlin	DE
+Židenice	16.6474	49.1965	Europe/Prague	CZ	Zidenice
+Cusano	9.1837	45.5519	Europe/Rome	IT
+Sierpc	19.6691	52.8568	Europe/Warsaw	PL
+Langen	8.5951	53.6055	Europe/Berlin	DE
+Oschersleben	11.229	52.0304	Europe/Berlin	DE
+Trzebinia	19.4697	50.1593	Europe/Warsaw	PL
+Borna	12.4964	51.1242	Europe/Berlin	DE
+Komárom	18.1191	47.7432	Europe/Budapest	HU	Komarom
+Dingolfing	12.4928	48.6424	Europe/Berlin	DE
+Malacky	17.0219	48.436	Europe/Bratislava	SK
+Zaprešić	15.8078	45.8564	Europe/Zagreb	HR	Zapresic
+Torgau	12.9962	51.5602	Europe/Berlin	DE
+Dillingen an der Donau	10.4953	48.5815	Europe/Berlin	DE
+Huby	17.0411	51.0893	Europe/Warsaw	PL
+Bad Münder am Deister	9.4642	52.1955	Europe/Berlin	DE	Bad Muender am Deister
+Sarstedt	9.8541	52.2349	Europe/Berlin	DE
+Mátészalka	22.3235	47.9553	Europe/Budapest	HU	Mateszalka
+Mohács	18.6862	45.9902	Europe/Budapest	HU	Mohacs
+Bad Dürkheim	8.1724	49.4618	Europe/Berlin	DE	Bad Duerkheim
+Radeberg	13.912	51.1111	Europe/Berlin	DE
+Monselice	11.7498	45.239	Europe/Rome	IT
+Wieliczka	20.0647	49.9874	Europe/Warsaw	PL
+Międzyrzecz	15.578	52.4446	Europe/Warsaw	PL	Miedzyrzecz
+Vellmar	9.4797	51.3581	Europe/Berlin	DE
+Hrubieszów	23.8925	50.805	Europe/Warsaw	PL	Hrubieszow
+Sachsenheim	9.0647	48.96	Europe/Berlin	DE
+Szamotuły	16.5779	52.612	Europe/Warsaw	PL	Szamotuly
+Csongrád	20.1424	46.7133	Europe/Budapest	HU	Csongrad
+Łask	19.1328	51.5906	Europe/Warsaw	PL	Lask
+Schramberg	8.3858	48.224	Europe/Berlin	DE
+Aue	12.7066	50.5903	Europe/Berlin	DE
+Castiglione delle Stiviere	10.4862	45.3902	Europe/Rome	IT
+Marktoberdorf	10.6171	47.7796	Europe/Berlin	DE
+Szczepin	17.0102	51.1161	Europe/Warsaw	PL
+Schkeuditz	12.2214	51.3968	Europe/Berlin	DE
+Hemmingen	9.7236	52.3143	Europe/Berlin	DE
+Mölln	10.6875	53.6207	Europe/Berlin	DE	Moelln
+Orzesze	18.7792	50.1559	Europe/Warsaw	PL
+Traunstein	12.6433	47.8683	Europe/Berlin	DE
+Sulejówek	21.269	52.2522	Europe/Warsaw	PL	Sulejowek
+Złotów	17.0408	53.3635	Europe/Warsaw	PL	Zlotow
+Löbau	14.6674	51.0995	Europe/Berlin	DE	Loebau
+Donauwörth	10.7793	48.718	Europe/Berlin	DE	Donauwoerth
+Weißenburg in Bayern	10.9722	49.0309	Europe/Berlin	DE	Weissenburg in Bayern
+Konstantynów Łódzki	19.3256	51.7478	Europe/Warsaw	PL	Konstantynow Lodzki
+Apatin	18.978	45.6726	Europe/Belgrade	RS
+Lilienthal	8.9034	53.1419	Europe/Berlin	DE
+Krapkowice	17.9654	50.4751	Europe/Warsaw	PL
+Crimmitschau	12.3904	50.8164	Europe/Berlin	DE
+Pfullingen	9.228	48.4646	Europe/Berlin	DE
+Łańcut	22.2291	50.0687	Europe/Warsaw	PL	Lancut
+Burghausen	12.8314	48.1692	Europe/Berlin	DE
+Neufahrn bei Freising	11.6632	48.3159	Europe/Berlin	DE
+Kronach	11.3331	50.2396	Europe/Berlin	DE
+Kalocsa	18.9728	46.5298	Europe/Budapest	HU
+Sokołów Podlaski	22.2531	52.4068	Europe/Warsaw	PL	Sokolow Podlaski
+Nidda	9.0064	50.4133	Europe/Berlin	DE
+Alzey	8.1151	49.7466	Europe/Berlin	DE
+Buchen in Odenwald	9.3229	49.5242	Europe/Berlin	DE
+Abano Terme	11.7873	45.3575	Europe/Rome	IT
+Marktredwitz	12.0859	50.0044	Europe/Berlin	DE
+Wettingen	8.3266	47.4661	Europe/Zurich	CH
+Cento	11.2872	44.731	Europe/Rome	IT
+Kisvárda	22.0833	48.2167	Europe/Budapest	HU	Kisvarda
+Großenhain	13.5335	51.2895	Europe/Berlin	DE	Grossenhain
+Szarvas	20.55	46.8667	Europe/Budapest	HU
+Tettnang	9.5913	47.6686	Europe/Berlin	DE
+Veresegyház	19.2954	47.6459	Europe/Budapest	HU	Veresegyhaz
+Wildeshausen	8.4337	52.8945	Europe/Berlin	DE
+Wels	14.0333	48.1667	Europe/Vienna	AT
+Kadaň	13.2667	50.3833	Europe/Prague	CZ	Kadan
+Korntal	9.1214	48.8322	Europe/Berlin	DE
+Louny	13.7967	50.357	Europe/Prague	CZ
+Sulechów	15.6251	52.0836	Europe/Warsaw	PL	Sulechow
+Sátoraljaújhely	21.6587	48.3949	Europe/Budapest	HU	Satoraljaujhely
+Bad Wildungen	9.1248	51.1196	Europe/Berlin	DE
+Hajdúnánás	21.4333	47.85	Europe/Budapest	HU	Hajdunanas
+Melzo	9.4204	45.4981	Europe/Rome	IT
+Futog	19.7142	45.2387	Europe/Belgrade	RS
+Balmazújváros	21.35	47.6167	Europe/Budapest	HU	Balmazujvaros
+Ptuj	15.8702	46.4201	Europe/Ljubljana	SI
+Palazzolo sull'Oglio	9.8869	45.5966	Europe/Rome	IT
+Breaza	25.6667	45.1833	Europe/Bucharest	RO
+Kolbermoor	12.067	47.8496	Europe/Berlin	DE
+Uetersen	9.662	53.6888	Europe/Berlin	DE
+Karlsfeld	11.4757	48.227	Europe/Berlin	DE
+Oborniki	16.8141	52.6474	Europe/Warsaw	PL
+Bad Saulgau	9.5006	48.0168	Europe/Berlin	DE
+Józefów	21.2359	52.1371	Europe/Warsaw	PL	Jozefow
+Hranice	17.7347	49.548	Europe/Prague	CZ
+Kleinmachnow	13.2251	52.4079	Europe/Berlin	DE
+Reinheim	8.8357	49.8292	Europe/Berlin	DE
+Libiąż	19.3157	50.104	Europe/Warsaw	PL	Libiaz
+Acqui Terme	8.4693	44.6755	Europe/Rome	IT
+Brakel	9.186	51.7175	Europe/Berlin	DE
+Taufkirchen	11.617	48.0486	Europe/Berlin	DE
+Krämpfervorstadt	11.0577	50.9847	Europe/Berlin	DE	Kraempfervorstadt
+Kostrzyn nad Odrą	14.6495	52.5871	Europe/Warsaw	PL	Kostrzyn nad Odra
+Domodossola	8.2931	46.1165	Europe/Rome	IT
+Braník	14.4152	50.035	Europe/Prague	CZ	Branik
+Dęblin	21.8483	51.5591	Europe/Warsaw	PL	Deblin
+Rawa Mazowiecka	20.2549	51.7644	Europe/Warsaw	PL
+Munster	10.0899	52.9854	Europe/Berlin	DE
+Kronberg	8.513	50.181	Europe/Berlin	DE
+Mezőkövesd	20.5833	47.8167	Europe/Budapest	HU	Mezokovesd
+Berezhany	24.9369	49.4458	Europe/Kyiv	UA
+Babenhausen	8.9513	49.9652	Europe/Berlin	DE
+Myślenice	19.9383	49.8338	Europe/Warsaw	PL	Myslenice
+Bad Aibling	12.0106	47.8638	Europe/Berlin	DE
+Hohenems	9.6869	47.3612	Europe/Vienna	AT
+Dolný Kubín	19.3034	49.2098	Europe/Bratislava	SK	Dolny Kubin
+Kobyłka	21.1959	52.3395	Europe/Warsaw	PL	Kobylka
+Garching	11.651	48.249	Europe/Berlin	DE
+Jona	8.8388	47.2298	Europe/Zurich	CH
+Pleszew	17.7855	51.8964	Europe/Warsaw	PL
+Frankenberg	8.8008	51.0589	Europe/Berlin	DE
+Bellaria-Igea Marina	12.4715	44.1425	Europe/Rome	IT
+Templin	13.5022	53.1187	Europe/Berlin	DE
+Mühldorf	12.5215	48.2467	Europe/Berlin	DE	Muehldorf
+Negotin	22.5308	44.2264	Europe/Belgrade	RS
+Tapolca	17.4412	46.8815	Europe/Budapest	HU
+Słubice	14.5607	52.3509	Europe/Warsaw	PL	Slubice
+Százhalombatta	18.9388	47.3295	Europe/Budapest	HU	Szazhalombatta
+Salonta	21.65	46.8	Europe/Bucharest	RO
+Haar	11.7265	48.1088	Europe/Berlin	DE
+Kronberg Tal	8.5037	50.1793	Europe/Berlin	DE
+Romano di Lombardia	9.7544	45.5208	Europe/Rome	IT
+Zielonka	21.1602	52.3038	Europe/Warsaw	PL
+Radlin	18.4763	50.0502	Europe/Warsaw	PL
+Portogruaro	12.8405	45.7807	Europe/Rome	IT
+Vysočany	14.5167	50.1094	Europe/Prague	CZ	Vysocany
+Renningen	8.9387	48.7697	Europe/Berlin	DE
+Bad Tölz	11.5589	47.7611	Europe/Berlin	DE	Bad Toelz
+Nordstadt	9.7159	52.3856	Europe/Berlin	DE
+Oerlinghausen	8.6622	51.9545	Europe/Berlin	DE
+Mirandola	11.069	44.8852	Europe/Rome	IT
+Kralupy nad Vltavou	14.3115	50.2411	Europe/Prague	CZ
+Moosburg	11.9381	48.4709	Europe/Berlin	DE
+Wittstock	12.4829	53.1612	Europe/Berlin	DE
+San Bonifacio	11.2735	45.3959	Europe/Rome	IT
+Riva del Garda	10.8412	45.8858	Europe/Rome	IT
+Meerane	12.4647	50.8469	Europe/Berlin	DE
+Castelfranco Emilia	11.0498	44.5945	Europe/Rome	IT
+Říčany	14.6543	49.9917	Europe/Prague	CZ	Ricany
+Cham	12.655	49.2257	Europe/Berlin	DE
+Oberasbach	10.9577	49.4228	Europe/Berlin	DE
+Valenza	8.6438	45.0124	Europe/Rome	IT
+Tiszaújváros	21.0833	47.9333	Europe/Budapest	HU	Tiszaujvaros
+Michelstadt	9.0037	49.6757	Europe/Berlin	DE
+Wörth am Rhein	8.2596	49.0489	Europe/Berlin	DE	Woerth am Rhein
+Cassano d'Adda	9.5153	45.5264	Europe/Rome	IT
+Schlüchtern	9.5253	50.3489	Europe/Berlin	DE	Schluechtern
+Slaný	14.0869	50.2305	Europe/Prague	CZ	Slany
+Otrokovice	17.5394	49.2093	Europe/Prague	CZ
+Rožnov pod Radhoštěm	18.143	49.4585	Europe/Prague	CZ	Roznov pod Radhostem
+Heilbad Heiligenstadt	10.1374	51.3782	Europe/Berlin	DE
+Wolfratshausen	11.4217	47.9129	Europe/Berlin	DE
+Blomberg	9.0907	51.9433	Europe/Berlin	DE
+Radzionków	18.9023	50.4003	Europe/Warsaw	PL	Radzionkow
+Luduş	24.1	46.4833	Europe/Bucharest	RO	Ludus
+Międzyrzec Podlaski	22.7825	51.9864	Europe/Warsaw	PL	Miedzyrzec Podlaski
+Tradate	8.9076	45.7084	Europe/Rome	IT
+Devínska Nová Ves	16.9786	48.2071	Europe/Bratislava	SK	Devinska Nova Ves
+Zossen	13.4491	52.216	Europe/Berlin	DE
+Selb	12.1305	50.1706	Europe/Berlin	DE
+Rožňava	20.5376	48.6601	Europe/Bratislava	SK	Roznava
+Albenga	8.2183	44.05	Europe/Rome	IT
+Busko-Zdrój	20.7188	50.4708	Europe/Warsaw	PL	Busko-Zdroj
+Kozienice	21.5478	51.5829	Europe/Warsaw	PL
+Vimodrone	9.2877	45.5146	Europe/Rome	IT
+Svalyava	22.9867	48.5474	Europe/Kyiv	UA
+Gossau	9.2548	47.4155	Europe/Zurich	CH
+Nerviano	8.9792	45.5534	Europe/Rome	IT
+Hochheim am Main	8.3522	50.0144	Europe/Berlin	DE
+Benešov	14.687	49.7816	Europe/Prague	CZ	Benesov
+Púchov	18.326	49.1249	Europe/Bratislava	SK	Puchov
+Dunaharaszti	19.0982	47.3545	Europe/Budapest	HU
+Sestri Levante	9.3968	44.2732	Europe/Rome	IT
+Este	11.6638	45.2234	Europe/Rome	IT
+Žiar nad Hronom	18.8496	48.5918	Europe/Bratislava	SK	Ziar nad Hronom
+Mostyska	23.1508	49.7947	Europe/Kyiv	UA
+Kamenz	14.0937	51.268	Europe/Berlin	DE
+Trzcianka	16.4563	53.0406	Europe/Warsaw	PL
+Samobor	15.7181	45.8031	Europe/Zagreb	HR
+Bad Reichenhall	12.8782	47.7295	Europe/Berlin	DE
+Đakovo	18.4106	45.3083	Europe/Zagreb	HR	GJakovo
+Požega	17.6853	45.3403	Europe/Zagreb	HR	Pozega
+Brzesko	20.6061	49.9691	Europe/Warsaw	PL
+Gilching	11.2936	48.1076	Europe/Berlin	DE
+Bad Arolsen	9.0145	51.3798	Europe/Berlin	DE
+Eltville	8.1175	50.0286	Europe/Berlin	DE
+Stockach	9.0091	47.8511	Europe/Berlin	DE
+Obrenovac	20.2002	44.6549	Europe/Belgrade	RS
+Jędrzejów	20.3045	50.6394	Europe/Warsaw	PL	Jedrzejow
+Schneeberg	12.6414	50.5947	Europe/Berlin	DE
+Diepholz	8.3703	52.6069	Europe/Berlin	DE
+Holzkirchen	11.7018	47.8766	Europe/Berlin	DE
+Fót	19.1887	47.6177	Europe/Budapest	HU	Fot
+Baia Sprie	23.6922	47.6619	Europe/Bucharest	RO
+Boguszów-Gorce	16.2049	50.7551	Europe/Warsaw	PL	Boguszow-Gorce
+Gryfice	15.2003	53.9165	Europe/Warsaw	PL
+Cham	8.4636	47.1821	Europe/Zurich	CH
+Przasnysz	20.8803	53.0191	Europe/Warsaw	PL
+Bad Langensalza	10.646	51.1077	Europe/Berlin	DE
+Marienberg	13.1612	50.6505	Europe/Berlin	DE
+Melegnano	9.3236	45.3578	Europe/Rome	IT
+Nowogard	15.1163	53.6744	Europe/Warsaw	PL
+Vilshofen	13.1922	48.627	Europe/Berlin	DE
+Arcore	9.3245	45.6268	Europe/Rome	IT
+Heidenau	13.8674	50.9722	Europe/Berlin	DE
+Bobingen	10.8339	48.2709	Europe/Berlin	DE
+Gubin	14.7284	51.9496	Europe/Warsaw	PL
+Sacile	12.5027	45.9541	Europe/Rome	IT
+Mittweida	12.9754	50.9862	Europe/Berlin	DE
+Nauen	12.8737	52.607	Europe/Berlin	DE
+Sigmaringen	9.2303	48.0883	Europe/Berlin	DE
+Dabas	19.3109	47.1859	Europe/Budapest	HU
+Rypin	19.4094	53.066	Europe/Warsaw	PL
+Suzzara	10.7441	44.9924	Europe/Rome	IT
+Roseau	-61.3881	15.3017	America/Dominica	DM
+Hille	8.75	52.3333	Europe/Berlin	DE
+Stockelsdorf	10.6471	53.8922	Europe/Berlin	DE
+Konstancin-Jeziorna	21.1176	52.0938	Europe/Warsaw	PL
+Bareggio	8.9979	45.4793	Europe/Rome	IT
+Hohenstein-Ernstthal	12.7129	50.8006	Europe/Berlin	DE
+Bovisio-Masciago	9.153	45.6102	Europe/Rome	IT
+Stockerau	16.2167	48.3833	Europe/Vienna	AT
+Eilenburg	12.6334	51.4598	Europe/Berlin	DE
+Illertissen	10.1035	48.2234	Europe/Berlin	DE
+Saint Peter Port	-2.5353	49.4598	Europe/Guernsey	GG
+Bánovce nad Bebravou	18.2575	48.7213	Europe/Bratislava	SK	Banovce nad Bebravou
+Gunzenhausen	10.7597	49.1166	Europe/Berlin	DE
+Albignasego	11.8678	45.3471	Europe/Rome	IT
+Hilchenbach	8.1106	50.9969	Europe/Berlin	DE
+Bogatynia	14.9563	50.9075	Europe/Warsaw	PL
+Wendelstein	11.1507	49.3523	Europe/Berlin	DE
+Hofgeismar	9.385	51.4961	Europe/Berlin	DE
+Bohnice	14.4167	50.1333	Europe/Prague	CZ
+Łapy	22.8842	52.9911	Europe/Warsaw	PL	Lapy
+Erba	9.2261	45.8088	Europe/Rome	IT
+Königslutter am Elm	10.8168	52.2512	Europe/Berlin	DE	Koenigslutter am Elm
+Petersberg	9.7129	50.56	Europe/Berlin	DE
+Bad Salzungen	10.2361	50.8134	Europe/Berlin	DE
+Seeheim-Jugenheim	8.6519	49.765	Europe/Berlin	DE
+Klosterneuburg	16.3252	48.3052	Europe/Vienna	AT
+Loxstedt	8.6458	53.471	Europe/Berlin	DE
+Kirchhain	8.9281	50.8272	Europe/Berlin	DE
+Caronno Pertusella	9.0463	45.5978	Europe/Rome	IT
+Namysłów	17.7228	51.0759	Europe/Warsaw	PL	Namyslow
+Ghedi	10.2768	45.402	Europe/Rome	IT
+Bocşa	21.7092	45.3733	Europe/Bucharest	RO	Bocsa
+Großostheim	9.076	49.9198	Europe/Berlin	DE	Grossostheim
+Abony	20.0048	47.1899	Europe/Budapest	HU
+Kirchlengern	8.6333	52.2	Europe/Berlin	DE
+Hünfeld	9.7673	50.6797	Europe/Berlin	DE	Huenfeld
+Lędziny	19.1315	50.1426	Europe/Warsaw	PL	Ledziny
+Kloten	8.5849	47.4515	Europe/Zurich	CH
+Uherský Brod	17.6471	49.0251	Europe/Prague	CZ	Uhersky Brod
+Neratovice	14.5176	50.2593	Europe/Prague	CZ
+Fiorano	10.8117	44.5389	Europe/Rome	IT
+Baiersbronn	8.377	48.5032	Europe/Berlin	DE
+Pelhřimov	15.2234	49.4313	Europe/Prague	CZ	Pelhrimov
+Vechelde	10.3649	52.2604	Europe/Berlin	DE
+Leopoldshöhe	8.6983	52.0125	Europe/Berlin	DE	Leopoldshohe
+Stara Pazova	20.1608	44.985	Europe/Belgrade	RS
+Halstenbek	9.8394	53.633	Europe/Berlin	DE
+Glinde	10.213	53.5405	Europe/Berlin	DE
+Bassum	8.7279	52.8506	Europe/Berlin	DE
+Stadt Winterthur (Kreis 1)	8.7195	47.4949	Europe/Zurich	CH
+Neuenhagen	13.6891	52.5299	Europe/Berlin	DE
+Bačka Topola	19.6318	45.8152	Europe/Belgrade	RS	Backa Topola
+San Francisco	-88.1041	13.6941	America/El_Salvador	SV
+Brake (Unterweser)	8.4833	53.3333	Europe/Berlin	DE
+Košíře	14.3633	50.0671	Europe/Prague	CZ	Kosire
+Schrobenhausen	11.2607	48.5607	Europe/Berlin	DE
+Rahden	8.6127	52.4342	Europe/Berlin	DE
+Staszów	21.1659	50.5631	Europe/Warsaw	PL	Staszow
+Lohr am Main	9.5722	49.9892	Europe/Berlin	DE
+Künzell	9.7179	50.5442	Europe/Berlin	DE	Kunzell
+Littau	8.2627	47.05	Europe/Zurich	CH
+Strzegom	16.3501	50.9626	Europe/Warsaw	PL
+Erwitte	8.3384	51.6127	Europe/Berlin	DE
+Penzberg	11.377	47.7529	Europe/Berlin	DE
+Svitavy	16.4683	49.7559	Europe/Prague	CZ
+Radzyń Podlaski	22.6167	51.7833	Europe/Warsaw	PL	Radzyn Podlaski
+Castel Maggiore	11.3607	44.5771	Europe/Rome	IT
+Witzenhausen	9.8554	51.341	Europe/Berlin	DE
+Vatra Dornei	25.3667	47.35	Europe/Bucharest	RO
+Jičín	15.3516	50.4372	Europe/Prague	CZ	Jicin
+Bad Segeberg	10.3074	53.9378	Europe/Berlin	DE
+Ginsheim-Gustavsburg	8.3453	49.9711	Europe/Berlin	DE
+Damme	8.1977	52.5215	Europe/Berlin	DE
+Wardenburg	8.1967	53.0594	Europe/Berlin	DE
+Oschatz	13.1098	51.3	Europe/Berlin	DE
+Horodok	23.6481	49.7848	Europe/Kyiv	UA
+Püspökladány	21.1167	47.3167	Europe/Budapest	HU	Puspokladany
+Brad	22.7833	46.1333	Europe/Bucharest	RO
+Zola Predosa	11.2183	44.4897	Europe/Rome	IT
+Blankenburg	10.9551	51.7903	Europe/Berlin	DE
+Hövelhof	8.65	51.8167	Europe/Berlin	DE	Hovelhof
+Cordenons	12.7004	45.9836	Europe/Rome	IT
+Uslar	9.635	51.6569	Europe/Berlin	DE
+Hettstedt	11.5115	51.6503	Europe/Berlin	DE
+Alsfeld	9.2708	50.7518	Europe/Berlin	DE
+Ratekau	10.7312	53.9465	Europe/Berlin	DE
+Ebersbach an der Fils	9.5236	48.716	Europe/Berlin	DE
+Telfs	11.0682	47.3071	Europe/Vienna	AT
+Garwolin	21.6147	51.8975	Europe/Warsaw	PL
+Freilassing	12.9811	47.8409	Europe/Berlin	DE
+Villafranca di Verona	10.8446	45.3541	Europe/Rome	IT
+Göd	19.1342	47.6832	Europe/Budapest	HU	God
+Bressanone	11.656	46.715	Europe/Rome	IT
+Einsiedeln	8.7474	47.1285	Europe/Zurich	CH
+Bruckmühl	11.911	47.8786	Europe/Berlin	DE	Bruckmuhl
+Ivanovo	25.532	52.1472	Europe/Minsk	BY
+Locarno	8.7995	46.1709	Europe/Zurich	CH
+Olsberg	8.489	51.3561	Europe/Berlin	DE
+Przeworsk	22.4941	50.0591	Europe/Warsaw	PL
+Nymburk	15.0417	50.1861	Europe/Prague	CZ
+Milanówek	20.6715	52.1188	Europe/Warsaw	PL	Milanowek
+San Giovanni in Persiceto	11.1842	44.6384	Europe/Rome	IT
+Lubnjow	13.9517	51.8622	Europe/Berlin	DE
+Oderzo	12.4944	45.7811	Europe/Rome	IT
+Gračanica	18.3101	44.7031	Europe/Sarajevo	BA	Gracanica
+Salsomaggiore Terme	9.9864	44.8159	Europe/Rome	IT
+Herisau	9.2792	47.3862	Europe/Zurich	CH
+Choszczno	15.4205	53.169	Europe/Warsaw	PL
+Bad Essen	8.3333	52.3167	Europe/Berlin	DE
+Wendlingen am Neckar	9.3763	48.6712	Europe/Berlin	DE
+Gura Humorului	25.9	47.55	Europe/Bucharest	RO
+Świdwin	15.7767	53.7746	Europe/Warsaw	PL	Swidwin
+Kelheim	11.8862	48.9173	Europe/Berlin	DE
+Şimleu Silvaniei	22.8	47.2333	Europe/Bucharest	RO	Simleu Silvaniei
+Lido	12.3665	45.4105	Europe/Rome	IT
+Střížkov	14.4936	50.1267	Europe/Prague	CZ	Strizkov
+Galliate	8.6982	45.4794	Europe/Rome	IT
+Handlová	18.7601	48.7276	Europe/Bratislava	SK	Handlova
+Rakovník	13.7334	50.1037	Europe/Prague	CZ	Rakovnik
+Zeulenroda-Triebes	11.9838	50.6503	Europe/Berlin	DE
+Stará Ľubovňa	20.6862	49.2986	Europe/Bratislava	SK	Stara Lubovna
+Königstein im Taunus	8.4713	50.1794	Europe/Berlin	DE	Koenigstein im Taunus
+Gradačac	18.4276	44.8785	Europe/Sarajevo	BA	Gradacac
+Klingenstein	9.9081	48.4185	Europe/Berlin	DE
+Ustroń	18.802	49.7215	Europe/Warsaw	PL	Ustron
+Amstetten	14.8721	48.1229	Europe/Vienna	AT
+Spenge	8.4848	52.1402	Europe/Berlin	DE
+Eberbach	8.9902	49.4668	Europe/Berlin	DE
+Rakhiv	24.2031	48.0547	Europe/Kyiv	UA
+Ostrov	12.9391	50.3059	Europe/Prague	CZ
+Füssen	10.7017	47.5714	Europe/Berlin	DE	Fuessen
+Marbach am Neckar	9.2599	48.9396	Europe/Berlin	DE
+Nisko	22.1397	50.5199	Europe/Warsaw	PL
+Correggio	10.7835	44.7674	Europe/Rome	IT
+Hude	8.4678	53.1066	Europe/Berlin	DE
+Złotoryja	15.9198	51.1264	Europe/Warsaw	PL	Zlotoryja
+Chiari	9.927	45.5376	Europe/Rome	IT
+Łęczyca	19.1997	52.0596	Europe/Warsaw	PL	Leczyca
+Nova Pazova	20.2193	44.9437	Europe/Belgrade	RS
+Schwarzenberg	12.7852	50.5379	Europe/Berlin	DE
+Skalica	17.2264	48.8449	Europe/Bratislava	SK
+Malnate	8.881	45.7938	Europe/Rome	IT
+Angermünde	13.9992	53.015	Europe/Berlin	DE	Angermuende
+Seen (Kreis 3)	8.77	47.4765	Europe/Zurich	CH
+Bad Neustadt an der Saale	10.2067	50.3217	Europe/Berlin	DE
+Siemiatycze	22.8623	52.4272	Europe/Warsaw	PL
+Carate Brianza	9.2372	45.6757	Europe/Rome	IT
+Chełmża	18.6047	53.1846	Europe/Warsaw	PL	Chelmza
+Schwechat	16.4667	48.1333	Europe/Vienna	AT
+Carugate	9.3404	45.5498	Europe/Rome	IT
+Ober-Ramstadt	8.7489	49.8308	Europe/Berlin	DE
+Vişeu de Sus	24.4295	47.7079	Europe/Bucharest	RO	Viseu de Sus
+Bürstadt	8.4594	49.6427	Europe/Berlin	DE	Buerstadt
+Clausthal-Zellerfeld	10.3382	51.8095	Europe/Berlin	DE
+Sárvár	16.9352	47.254	Europe/Budapest	HU	Sarvar
+Jelcz Laskowice	17.3165	51.0213	Europe/Warsaw	PL
+Ocna Mureş	23.85	46.3833	Europe/Bucharest	RO	Ocna Mures
+Dvůr Králové nad Labem	15.814	50.4317	Europe/Prague	CZ	Dvur Kralove nad Labem
+Łomianki	20.886	52.3341	Europe/Warsaw	PL	Lomianki
+Altdorf bei Nürnberg	11.3573	49.3856	Europe/Berlin	DE	Altdorf bei Nuernberg
+Oyten	9.0199	53.055	Europe/Berlin	DE
+Ropczyce	21.6089	50.0523	Europe/Warsaw	PL
+Lauda-Königshofen	9.7082	49.5653	Europe/Berlin	DE	Lauda-Konigshofen
+Galanta	17.7275	48.19	Europe/Bratislava	SK
+Neu-Anspach	8.5	50.3167	Europe/Berlin	DE
+Karlstadt	9.7724	49.9603	Europe/Berlin	DE
+Kežmarok	20.4335	49.1357	Europe/Bratislava	SK	Kezmarok
+Beverungen	9.3742	51.668	Europe/Berlin	DE
+Lancenigo-Villorba	12.257	45.7129	Europe/Rome	IT
+Râşnov	25.45	45.5833	Europe/Bucharest	RO	Rasnov
+Freiberg am Neckar	9.2024	48.932	Europe/Berlin	DE
+Wurzen	12.7394	51.3707	Europe/Berlin	DE
+Poděbrady	15.1188	50.1424	Europe/Prague	CZ	Podebrady
+Adliswil	8.5246	47.31	Europe/Zurich	CH
+Sereď	17.7333	48.2912	Europe/Bratislava	SK	Sereg
+Gyomaendrőd	20.8333	46.9333	Europe/Budapest	HU	Gyomaendrod
+Bosanska Krupa	16.1514	44.8825	Europe/Sarajevo	BA
+Eggenstein-Leopoldshafen	8.3988	49.0901	Europe/Berlin	DE
+Bad Laasphe	8.425	50.9314	Europe/Berlin	DE
+Schwyz	8.6541	47.0208	Europe/Zurich	CH
+Nowy Tomyśl	16.1284	52.3195	Europe/Warsaw	PL	Nowy Tomysl
+Bad Lippspringe	8.8168	51.7833	Europe/Berlin	DE
+Bussolengo	10.8537	45.469	Europe/Rome	IT
+Dieburg	8.8461	49.8974	Europe/Berlin	DE
+Trbovlje	15.0518	46.1541	Europe/Ljubljana	SI
+Mirano	12.1077	45.4946	Europe/Rome	IT
+Shchuchyn	24.7465	53.6014	Europe/Minsk	BY
+Solec Kujawski	18.2257	53.0837	Europe/Warsaw	PL
+Głuchołazy	17.3835	50.315	Europe/Warsaw	PL	Glucholazy
+Krems an der Donau	15.6142	48.4092	Europe/Vienna	AT
+Głowno	19.7157	51.9646	Europe/Warsaw	PL	Glowno
+Kiskőrös	19.2853	46.6214	Europe/Budapest	HU	Kiskoros
+Brackenheim	9.066	49.0779	Europe/Berlin	DE
+Čakovec	16.4339	46.3844	Europe/Zagreb	HR	Cakovec
+Künzelsau	9.6835	49.2818	Europe/Berlin	DE	Kuenzelsau
+Cisnădie	24.15	45.7167	Europe/Bucharest	RO	Cisnadie
+Trossingen	8.6441	48.0767	Europe/Berlin	DE
+Găeşti	25.3167	44.7167	Europe/Bucharest	RO	Gaesti
+Montichiari	10.398	45.4132	Europe/Rome	IT
+Ząbkowice Śląskie	16.8124	50.5897	Europe/Warsaw	PL	Zabkowice Slaskie
+Weißwasser	14.6402	51.504	Europe/Berlin	DE	Weisswasser
+Nuuk	-51.7216	64.1835	America/Nuuk	GL
+Belmopan	-88.764	17.2538	America/Belize	BZ
+Avarua	-159.7755	-21.2075	Pacific/Rarotonga	CK
+Tórshavn	-6.7716	62.0097	Atlantic/Faroe	FO	Torshavn
+Basseterre	-62.725	17.2955	America/St_Kitts	KN
+Pago Pago	-170.7025	-14.2781	Pacific/Pago_Pago	AS
+Basse-Terre	-61.7321	15.9971	America/Guadeloupe	GP
+Mariehamn	19.9348	60.0973	Europe/Mariehamn	AX
+Kralendijk	-68.2667	12.15	America/Kralendijk	BQ
+Road Town	-64.6208	18.4269	America/Tortola	VG
+Saint George's	-61.7523	12.0529	America/Grenada	GD
+Palikir	158.1611	6.9248	Pacific/Pohnpei	FM
+Valletta	14.5148	35.8997	Europe/Malta	MT
+Funafuti	179.1942	-8.5243	Pacific/Funafuti	TV
+Saint-Pierre	-56.1773	46.7791	America/Miquelon	PM
+Gustavia	-62.851	17.895	America/St_Barthelemy	BL
+Marigot	-63.083	18.0682	America/Marigot	MF
+Vaduz	9.5215	47.1415	Europe/Vaduz	LI
+San Marino	12.4464	43.9367	Europe/San_Marino	SM
+Cockburn Town	-71.1419	21.4612	America/Grand_Turk	TC
+Longyearbyen	15.6469	78.2233	Arctic/Longyearbyen	SJ
+Stanley	-57.857	-51.6938	Atlantic/Stanley	FK
+The Valley	-63.0578	18.217	America/Anguilla	AI
+Ciudad de la Paz	10.8236	1.5925	Africa/Malabo	GQ
+Philipsburg	-63.0458	18.026	America/Lower_Princes	SX
+Flying Fish Cove	105.6791	-10.4217	Indian/Christmas	CX
+Mata-Utu	-176.1745	-13.2816	Pacific/Wallis	WF
+Yaren	166.9252	-0.5508	Pacific/Nauru	NR
+Hagåtña	144.7489	13.4757	Pacific/Guam	GU	Hagatna
+Hamilton	-64.783	32.2949	Atlantic/Bermuda	BM
+Kingston	167.9663	-29.0546	Pacific/Norfolk	NF
+Vatican City	12.4541	41.9027	Europe/Vatican	VA
+Jamestown	-5.7182	-15.9249	Atlantic/St_Helena	SH
+Alofi	-169.9196	-19.0529	Pacific/Niue	NU
+West Island	96.8225	-12.1568	Indian/Cocos	CC
+Liberpolis	18.8801	45.7747	Europe/Zagreb	HR
+Adamstown	-130.1015	-25.066	Pacific/Pitcairn	PN
+Port-aux-Français	70.2194	-49.3492	Indian/Kerguelen	TF	Port-aux-Francais
+Grytviken	-36.5092	-54.2811	Atlantic/South_Georgia	GS
+Plymouth	-62.2129	16.7055	America/Montserrat	MS
+Ngerulmud	134.6238	7.5008	Pacific/Palau	PW

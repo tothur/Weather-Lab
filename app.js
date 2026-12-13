@@ -26,7 +26,7 @@ function icon(p,day=true){
 }
 const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
 const duration=d=>Math.floor(d.sun[3]/60)+' h '+d.sun[3]%60+' m'
-const timeLabel=d=>d.points[1][0]+' '+(d.points[1][0]==='13:00'?'CET':'CEST')
+const timeLabel=d=>d.points[1][0]+' '+d.tz
 
 const local=(d,opt={day:'numeric',month:'short'})=>new Date(d.date+'T12:00Z').toLocaleDateString('en-GB',{...opt,timeZone:'UTC'})
 const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>'
@@ -46,7 +46,20 @@ async function init(){
  const buf=await res.arrayBuffer()
  F=JSON.parse(await new Response(new Uint8Array(buf)[0]===31?new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')):buf).text())
  lines=await (await fetch('lines.json')).json()
- D=F.days;all=D.flatMap(d=>d.points)
+ setupLocations()
+ Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
+ $('scope').onchange=()=>{layout.dataset.area=$('scope').selectedIndex;draw()}
+ new ResizeObserver(draw).observe($('map'))
+ new ResizeObserver(plot).observe($('graph'))
+ new ResizeObserver(()=>sunPlot(D[i].sun)).observe($('sun'))
+ $('play').disabled=false
+ stop()
+ $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2\n'+all.map((p,j)=>[new Date(Date.parse(D[0].date+'T00:00Z')+21600000*(j+1)).toISOString(),...p.slice(1)].join(',')).join('\n')],{type:'text/csv'}));a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ selectPlace(F.catalog[0])
+}
+function buildDays(){
+ all=D.flatMap(d=>d.points)
  const minimum=Math.min(...all.map(p=>p[1])),maximum=Math.max(...all.map(p=>p[1]))
  const step=Math.ceil((maximum-minimum+2)/4)
  lo=round((maximum+minimum)/2)-2*step
@@ -68,16 +81,6 @@ async function init(){
   <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td></tr>`
  }).join('')
  Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
- Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
- $('scope').onchange=()=>{layout.dataset.area=$('scope').selectedIndex;draw()}
- new ResizeObserver(draw).observe($('map'))
- new ResizeObserver(plot).observe($('graph'))
- new ResizeObserver(()=>sunPlot(D[i].sun)).observe($('sun'))
- $('play').disabled=false
- stop()
- $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
- $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2\n'+all.map((p,j)=>[new Date(Date.parse(D[0].date+'T00:00Z')+21600000*(j+1)).toISOString(),...p.slice(1)].join(',')).join('\n')],{type:'text/csv'}));a.download='Budapest-'+F.cycle+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
- show(0)
 }
 function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play')+'Play';$('play').setAttribute('aria-pressed',false)}
 function pick(k){if(!D)return;stop();show(k)}
@@ -85,7 +88,7 @@ function show(k){
  hideReading()
  i=k%14
  const d=D[i],p=d.points[1],sun=d.sun
- $('date').textContent=local(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
+ $('date').textContent=local({date:d.localDate},{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+timeLabel(d)
  $('summary').style.setProperty('--clouds',p[5]/100)
  $('reading').innerHTML=`<strong>${p[1].toFixed(1)}<sup>°C</sup></strong><small>${icon(p)}${sky(p)}</small>`
  const metrics=[['Wind',dir(p)],['Pressure',round(p[6])+' hPa'],['Humidity',humidity(p)],['Daily precip.',mm(d.rain)]]
@@ -95,7 +98,7 @@ function show(k){
  $('forward').disabled=$('next').disabled=i===13
  $('hours').innerHTML=d.points.map((q,j)=>{
   const facts=[['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
-  return `<article><div class="row"><time>${q[0]}${j===3?' <small>+1 day</small>':''}</time>${icon(q,q[0]>=sun[0]&&q[0]<sun[2])}</div>
+  return `<article><div class="row"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</div>
   <div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
   <div class="water">${glyph("drop")}${mm(q[2])}</div>
   <dl>${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
@@ -111,15 +114,15 @@ function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*
 function sunPlot(sun){
  $('suntext').textContent=duration(D[i])
  const w=$('sun').clientWidth
- const xy=j=>[26+(w-52)*j/80,60-49*Math.max(0,sun[4][j])/Math.max(...sun[4])]
+ const xy=j=>[26+(w-52)*j/80,60-49*Math.max(0,sun[4][j])/Math.max(1,...sun[4])]
  const points=sun[4].map((_,j)=>xy(j)).join(' ')
- const [x,y]=xy(round(sun[5]*80))
+ const [x,y]=xy(round(Math.max(0,Math.min(1,sun[5]))*80))
  $('sun').innerHTML=make(`<defs><linearGradient id="sunlight" x2="0" y2="100%"><stop stop-color="#ffbf3e" stop-opacity=".32"/><stop offset="1" stop-color="#ffbf3e" stop-opacity=".02"/></linearGradient></defs>
  <path stroke="var(--line)" d="M0 60H${w}"/>
  <polygon fill="url(#sunlight)" points="${points}"/>
  <path stroke="var(--track)" stroke-dasharray="3 3" d="M${w/2} 11V60"/>
  <polyline fill="none" stroke="var(--sun)" stroke-width="1.8" points="${points}"/>
- <circle fill="var(--sun)" opacity=".18" cx="${x}" cy="${y}" r="11"/><circle fill="var(--sun)" cx="${x}" cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/>
+ <g opacity="${sun[3]&&sun[5]>=0&&sun[5]<=1?1:0}"><circle fill="var(--sun)" opacity=".18" cx="${x}" cy="${y}" r="11"/><circle fill="var(--sun)" cx="${x}" cy="${y}" r="6" stroke="var(--panel)" stroke-width="2"/></g>
  ${sun.slice(0,3).map((v,j)=>`<text x="${26+(w-52)*j/2}" y="80" text-anchor="middle">${v}</text>`).join('')}`,'0 0 '+w+' 84')
  $('sun').title='Sunrise '+sun[0]+' · Solar noon '+sun[1]+' · Sunset '+sun[2]
  $('sun').setAttribute('aria-label',$('sun').title)
@@ -201,7 +204,7 @@ $('graph').onkeydown=e=>{
 function inspectReading(e){
  clearTimeout(dismiss)
  const j=index(e),p=all[j],tip=$('tooltip'),box=$('graph').getBoundingClientRect()
- tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${j%4===3?' (+1)':''}</small><br><b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`
+ tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${p.shift?' ('+p.shift+')':''}</small><br><b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`
  tip.hidden=false
  const x=margin+(j+.5)*(box.width-2*margin)/all.length
  $('graph').style.setProperty('--cursor',x+'px')
@@ -235,9 +238,10 @@ $('expand').onclick=()=>{
  expand(on)
  document.querySelector('.atlas').scrollIntoView({block:'nearest'})
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layout.classList.contains('wide'))expand(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('picker').open&&layout.classList.contains('wide'))expand(false)})
 let raster,cacheKey
 const outlines=[]
+const labels=[]
 function draw(){
  const area=$('scope').selectedIndex,d=D[i],[w,s,e,n,nx,ny]=F.bounds[area],canvas=$('map')
  const ratio=Math.min(2,devicePixelRatio),W=canvas.clientWidth,H=canvas.clientHeight
@@ -298,20 +302,26 @@ function draw(){
  const edges=new Path2D()
  edges.addPath(outlines[area],new DOMMatrix([W,0,0,h,0,y0]))
  ctx.strokeStyle=night&&L===1?'#e1efff99':'#13283877';ctx.lineWidth=.8;ctx.stroke(edges)
- let taken=[]
- for(let j of (area===0?[0,1,2,3,4,5,6,7]:area===1?[0,8,9,10,11,12,13,14,15,2]:[0,16,17,18,19,20,21,22,23])){
- const [name,x,y]=F.places[j],X=gx(x),Y=gy(y),value=d.cities[j][L]
+ labels.length=0
+ const markers=area===0?[0,1,2,3,4,5,6,7]:area===1?[0,8,9,10,11,12,13,14,15,2]:[0,16,17,18,19,20,21,22,23]
+ for(const j of [-1,...markers]){
+ const selected=j===-1
+ const city=selected?place:F.catalog[j]
+ const [name,x,y]=city
+ if(!inside(x,y,area)||(!selected&&city===place))continue
+ const X=gx(x),Y=gy(y),p=d.points[1]
+ const value=selected?[p[1],d.rain,p[3],p[5]][L]:d.cities[j][L]
  const label=name+' '+(L===1?value.toFixed(1):round(value))+['°','','','%'][L]
- ctx.font=(j?'500 ':'650 ')+(W<410?11:j?13:14)+'px -apple-system, system-ui, sans-serif'
+ ctx.font=(selected?'650 ':'500 ')+(W<410?11:selected?14:13)+'px -apple-system, system-ui, sans-serif'
  const width=ctx.measureText(label).width+14,left=Math.max(3,Math.min(W-width-3,X-width/2))
- const top=Y<y0+34||!j?Y+8:Y-31
+ const top=Y<34||(selected&&Y<H-34)?Y+8:Y-31
  const box=[Math.min(left,X-4),Math.min(top,Y-4),Math.max(left+width,X+4),Math.max(top+23,Y+4)]
- if(taken.some(([l,t,r,b])=>box[1]<b+2&&box[3]>t-2&&box[0]<r+3&&box[2]>l-3))continue
- taken.push(box)
- ctx.fillStyle=!j?(night?'#f0f7ff':'#142239'):night?'#161c24ed':'#fffffff2'
+ if(labels.some(([l,t,r,b])=>box[1]<b+2&&box[3]>t-2&&box[0]<r+3&&box[2]>l-3))continue
+ labels.push([...box,city])
+ ctx.fillStyle=selected?(night?'#f0f7ff':'#142239'):night?'#161c24ed':'#fffffff2'
  ctx.beginPath();ctx.roundRect(left,top,width,23,6);ctx.fill()
- ctx.fillStyle=(j?night:!night)?'white':'#14191e';ctx.fillText(label,left+7,top+16)
- ctx.beginPath();ctx.arc(X,Y,j?3:4,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
+ ctx.fillStyle=(selected?!night:night)?'white':'#14191e';ctx.fillText(label,left+7,top+16)
+ ctx.beginPath();ctx.arc(X,Y,selected?4:3,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
  }
 }
 init().catch(err=>{console.error(err);$('run').textContent='Forecast unavailable · Reload to retry'})

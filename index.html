@@ -21,7 +21,7 @@
 </div></header>
 <main class="wrap">
   <div class="intro row">
-    <h1>Budapest</h1><span id="date" aria-live="polite"></span>
+    <h1><button id="choose" aria-label="Choose location" aria-haspopup="dialog" disabled><span id="locationName">Budapest</span><span data-icon="down"></span></button></h1><span id="date" aria-live="polite"></span>
     <div class="navigation">
       <button id="back" disabled aria-label="Previous forecast day" data-icon="left"></button>
       <button id="play" disabled>Play</button>
@@ -115,6 +115,7 @@
       <div class="legend">
         <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
         <div id="bar"></div><div id="ticks"></div>
+        <p class="mapHint">Tap a city or any point in Central Europe to change location.</p>
       </div>
     </section>
   </div>
@@ -124,7 +125,7 @@
       <div class="dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div>
     </div>
     <div id="hours"></div>
-    <p>Budapest local time. Precipitation and solar energy cover the preceding six hours.</p>
+    <p><span id="placeTime"></span> Local times relative to the selected UTC date. Precipitation and solar energy cover the preceding six hours.</p>
   </section>
   <section class="ledger">
     <div class="row"><h2>Daily forecast</h2><button id="download" data-icon="download">Download CSV</button></div>
@@ -134,9 +135,21 @@
     <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Daily precipitation runs from 00 to 00 UTC. Other weather readings are at 12 UTC.</p>
   </section>
   <footer>
-    <div>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference<br>Budapest grid 47.635° N, 19.200° E · Solar position calculated for Budapest · Natural Earth boundaries</div>
+    <div>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference<br><span id="gridInfo"></span> · Natural Earth boundaries · Cities from <a href="https://www.geonames.org/">GeoNames</a></div>
     <div>One deterministic run. Uncertainty increases with lead time.<br><a href="https://creativecommons.org/licenses/by/4.0/">ECMWF data CC BY 4.0</a> · <a href="https://github.com/tothur/Weather-Lab">Source</a></div>
   </footer>
 </main>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <div class="row"><h2 id="pickTitle">Choose location</h2><button id="closePicker" aria-label="Close">×</button></div>
+  <input id="search" type="search" placeholder="City or latitude, longitude" aria-label="City or latitude, longitude" autocomplete="off" autofocus>
+  <div class="row pickerActions">
+    <button id="locate">Use my location</button>
+    <button id="savePlace">Save favorite</button>
+  </div>
+  <p>Any point from 44–54° N, 8–26° E, plus major cities worldwide. Locations stay on this device.</p>
+  <p id="message" role="status"></p>
+  <div id="results"></div>
+</dialog>
+<script src="locations.js"></script>
 <script src="app.js"></script>
 </body></html>

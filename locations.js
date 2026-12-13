@@ -1,0 +1,220 @@
+// Catalog and grid coordinates are longitude first. GPS positions stay in memory.
+let place, packed, searchKeys, requestID=0
+const rad=Math.PI/180
+function distance(x,y,lon,lat){
+ const a=Math.sin((lat-y)*rad/2)**2+Math.cos(y*rad)*Math.cos(lat*rad)*Math.sin((lon-x)*rad/2)**2
+ return 12742*Math.asin(Math.sqrt(Math.min(1,a)))
+}
+function nearest(rows,x,y,start){
+ let best=Infinity,index
+ rows.forEach((r,j)=>{
+  const km=distance(x,y,r[start],r[start+1])
+  if(km<best){best=km;index=j}
+ })
+ return [index,best]
+}
+function inside(x,y,area=0){
+ const [w,s,e,n]=F.bounds[area]
+ return x>=w&&x<=e&&y>=s&&y<=n
+}
+function coordinate(x,y){
+ const city=F.catalog[nearest(F.catalog,x,y,1)[0]]
+ return ['Near '+city[0],x,y,city[3],city[4],'',nearest(F.coords,x,y,0)[0]]
+}
+function formatCoords(x,y){
+ return Math.abs(y).toFixed(3)+'° '+(y<0?'S':'N')+' · '+Math.abs(x).toFixed(3)+'° '+(x<0?'W':'E')
+}
+
+// Interpolate the dot product of the local zenith and Earth-fixed solar direction.
+function solarDay(day,x,y,clock,offset){
+ const zenith=[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]
+ const dot=v=>v[0]*zenith[0]+v[1]*zenith[1]+v[2]*zenith[2]
+ function altitude(minute){
+  const k=(day+1)*144+minute/10,j=Math.floor(k),f=k-j
+  const a=dot(F.directions[j]),b=dot(F.directions[j+1])
+  const curvature=(dot(F.directions[j-1])-2*a+b)/2
+  return Math.asin(Math.max(-1,Math.min(1,a+(b-a)*f+curvature*f*(f-1))))/rad
+ }
+ let noon=720-4*x
+ noon-=1440*Math.floor((noon+offset)/1440)
+ let peak=-91
+ for(let m=round(noon)-25,end=m+50;m<=end;m++){
+  const h=altitude(m)
+  if(h>peak){peak=h;noon=m}
+ }
+ const light=m=>altitude(m)>-.833
+ const edge=sign=>{
+  let low=0,high=720
+  while(high-low>1){
+   const mid=(low+high)>>1
+   if(light(noon+mid*sign))low=mid
+   else high=mid
+  }
+  return noon+sign*low
+ }
+ const rise=edge(-1),set=edge(1)+1
+ const minutes=peak<=-.833?0:Math.min(1440,set-rise)
+ const arc=Array.from({length:81},(_,j)=>altitude(rise+(set-rise)*j/80))
+ const position=(720-rise)/(set-rise)
+ return [minutes&&minutes<1440?clock(rise):'—',clock(noon),minutes&&minutes<1440?clock(set):'—',minutes,arc,position,light]
+}
+function forecastAt(city){
+ const [,x,y,zone,,,node]=city
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
+ const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric'})
+ const zoneFmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,timeZoneName:'short'})
+ return F.days.map((d,k)=>{
+  const start=Date.parse(d.date+'T00:00Z')
+  const clock=m=>fmt.format(start+m*60000)
+  function shift(m){
+   const parts=Object.fromEntries(dayFmt.formatToParts(start+m*60000).map(p=>[p.type,+p.value]))
+   return (Date.UTC(parts.year,parts.month-1,parts.day)-start)/86400000
+  }
+  const [hh,mm]=clock(720).split(':').map(Number)
+  const localDate=new Date(start+shift(720)*86400000).toISOString().slice(0,10)
+  const solar=solarDay(k,x,y,clock,hh*60+mm-720+shift(720)*1440)
+  const sun=city===F.catalog[0]?d.sun:solar
+  const points=d.points.map((original,j)=>{
+   const minute=(j+1)*360
+   const off=(node*56+k*4+j)*16
+   const val=n=>packed.getInt16(off+n*2,true)
+   const q=city===F.catalog[0]?[...original]:[clock(minute),val(0)/100,+(val(1)**2/1e6).toFixed(4),
+    val(2)/100,(val(3)/10)%360,val(4)/100,val(5)/10,val(6)/100,val(7)/1000]
+   const delta=shift(minute)
+   q.shift=delta>0?'+1 day':delta<0?'−1 day':''
+   q.light=solar[6](minute)
+   return q
+  })
+  const tz=zoneFmt.formatToParts(start+43200000).find(v=>v.type==='timeZoneName').value
+  return {...d,sun,points,tz,localDate}
+ })
+}
+function selectPlace(city,keepMap=false){
+ place=city
+ const [name,x,y,zone,,,node]=city
+ const home=city===F.catalog[0]
+ D=forecastAt(city)
+ $('locationName').textContent=name
+ $('choose').setAttribute('aria-label','Choose location · '+name)
+ $('summary').classList.toggle('away',!home)
+ $('locationName').title=formatCoords(x,y)
+ document.title='Weather Lab · '+name
+ $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':' (estimated)')+'.'
+ $('gridInfo').textContent='Model grid '+formatCoords(...F.coords[node])+' · Solar position for '+formatCoords(x,y)
+ if(!keepMap){
+  const area=F.bounds.findIndex((_,j)=>inside(x,y,j))
+  $('scope').selectedIndex=area
+  layout.dataset.area=area
+  viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2
+  viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
+ }
+ buildDays()
+ pick(i)
+ if($('picker').open)$('picker').close()
+}
+const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o')
+function cityButton(city,subtitle){
+ const btn=document.createElement('button')
+ const info=document.createElement('small')
+ btn.textContent=city[0]
+ info.textContent=subtitle||city[4]+' · '+formatCoords(city[1],city[2])
+ btn.append(info)
+ btn.onclick=()=>selectPlace(city)
+ return btn
+}
+function results(){
+ const query=normalize($('search').value.trim())
+ const out=$('results')
+ out.replaceChildren()
+ const coords=query.match(/^([+-]?\d+(?:\.\d+)?)\s*[, ]\s*([+-]?\d+(?:\.\d+)?)$/)
+ if(coords){
+  const x=+coords[2],y=+coords[1]
+  if(inside(x,y))out.append(cityButton(coordinate(x,y)))
+  else if(Math.abs(x)<=180&&Math.abs(y)<=90)offerCity(x,y)
+  else out.textContent='Enter latitude, longitude.'
+  return
+ }
+ const ids=[]
+ if(!query){
+  for(const key of favorites){
+   const city=F.catalog.find(c=>cityKey(c)===key)
+   if(city)ids.push(F.catalog.indexOf(city))
+   else if(key.startsWith('@')){
+    const [x,y]=key.slice(1).split(',').map(Number)
+    if(inside(x,y))out.append(cityButton(coordinate(x,y),'★ '+formatCoords(x,y)))
+   }
+  }
+  ids.push(...[0,1,3,2,7,8,10,19,17,18])
+ }else{
+  searchKeys.forEach((key,j)=>{if(key.includes(query))ids.push(j)})
+  const rank=j=>searchKeys[j].split('|').reduce((n,s)=>Math.min(n,s===query?0:s.startsWith(query)?1:2),2)
+  ids.sort((a,b)=>rank(a)-rank(b))
+ }
+ for(const j of [...new Set(ids)].slice(0,40)){
+  const c=F.catalog[j]
+  out.append(cityButton(c,(favorites.includes(cityKey(c))?'★ ':'')+c[4]+' · '+formatCoords(c[1],c[2])))
+ }
+ if(!out.children.length)out.textContent='No match. Try a city or Central European coordinates.'
+ out.scrollTop=0
+}
+function offerCity(x,y){
+ const [j,km]=nearest(F.catalog,x,y,1)
+ $('results').replaceChildren(cityButton(F.catalog[j],round(km)+' km away · '+F.catalog[j][4]))
+ $('message').textContent='Outside regional coverage. Select the nearest supported city below.'
+}
+function openPicker(){
+ $('search').value=''
+ $('message').textContent=''
+ $('savePlace').textContent=favorites.includes(cityKey(place))?'Remove favorite':'Save favorite'
+ results()
+ $('picker').showModal()
+}
+let favorites=[]
+function cityKey(c){return (F.catalog.includes(c)?c[0]:'@')+c[1]+','+c[2]}
+function setupLocations(){
+ packed=new DataView(Uint8Array.from(atob(F.series),ch=>ch.charCodeAt(0)).buffer)
+ delete F.series
+ if(packed.byteLength!==F.coords.length*56*16)throw Error('Incomplete location data')
+ searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc].join('|')))
+ try{favorites=JSON.parse(localStorage.weatherFavorites||'[]').filter(v=>typeof v==='string')}catch{}
+ $('choose').disabled=false
+ $('choose').onclick=openPicker
+ $('closePicker').onclick=()=>$('picker').close()
+ $('picker').onclose=()=>{requestID++;$('locate').disabled=false}
+ $('search').oninput=()=>{requestID++;$('locate').disabled=false;$('message').textContent='';results()}
+ $('search').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click()}
+ $('savePlace').onclick=()=>{
+  const key=cityKey(place),exists=favorites.includes(key)
+  favorites=exists?favorites.filter(k=>k!==key):[key,...favorites]
+  try{localStorage.weatherFavorites=JSON.stringify(favorites)}catch{$('message').textContent='Saved for this session only.'}
+  $('savePlace').textContent=exists?'Save favorite':'Remove favorite'
+  results()
+ }
+ $('locate').onclick=()=>{
+  if(!navigator.geolocation){$('message').textContent='Location unavailable. Search instead.';return}
+  $('search').value=''
+  const id=++requestID
+  $('locate').disabled=true
+  $('message').textContent='Finding your location…'
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+   if(id!==requestID)return
+   $('locate').disabled=false
+   const {longitude:x,latitude:y}=coords
+   if(inside(x,y))selectPlace(coordinate(x,y))
+   else offerCity(x,y)
+  },err=>{
+   if(id!==requestID)return
+   $('locate').disabled=false
+   $('message').textContent=err.code===1?'Location permission denied. Search instead.':'Location unavailable. Try again or search.'
+  },{timeout:12000,maximumAge:0})
+ }
+ $('map').onclick=e=>{
+  const r=$('map').getBoundingClientRect(),area=$('scope').selectedIndex
+  const [w,s,east,n]=F.bounds[area],px=e.clientX-r.left,py=e.clientY-r.top
+  const hit=labels.find(([l,t,right,b])=>px>=l&&px<=right&&py>=t&&py<=b)
+  const x=w+px*(east-w)/r.width,y=n-py*(n-s)/r.height
+  if(hit)selectPlace(hit[4],true)
+  else if(inside(x,y))selectPlace(coordinate(x,y),true)
+  else{openPicker();offerCity(x,y)}
+ }
+}

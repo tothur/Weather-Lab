@@ -305,3 +305,37 @@ footer div+div{text-align:right}a{color:inherit;text-underline-offset:3px}a:hove
  #days td:nth-child(n+7){font-size:10px}
  #days .wind-dir svg{display:none}
 }
+/* Location switcher */
+.intro h1{min-width:0}
+#choose{font:inherit;letter-spacing:inherit;padding:0;max-width:100%;text-align:left}
+#choose .glyph{color:var(--blue);width:20px;height:20px}
+#choose span:last-child{display:flex}
+#locationName{overflow:hidden;text-overflow:ellipsis}
+#date,.navigation{flex:none}
+.away .skyline use[href="#parliament"],.away .skyline use[href="#pier"]{display:none}
+.away .skyline>g:last-of-type{display:none}
+#map{cursor:crosshair}
+.mapHint{font-size:12px;margin-top:8px}
+#picker{
+ color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:21px;
+ padding:20px;width:min(450px,94vw);max-height:90dvh;box-shadow:0 20px 70px #0003
+}
+#picker::backdrop{background:#0e1c385e;backdrop-filter:blur(5px)}
+#closePicker{font-size:25px;line-height:1;color:var(--grey)}
+#search{
+ display:block;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;
+ background:var(--sub);color:inherit;font:inherit;font-size:16px;margin-block:14px
+}
+.pickerActions{margin-bottom:12px;flex-wrap:wrap}
+.pickerActions button{background:var(--focus);color:var(--blue);flex:1;min-height:42px}
+#locate{background:var(--accent);color:white}
+#message{color:var(--blue);margin-top:8px}
+#results{margin-top:12px;overflow:auto;max-height:42dvh;overscroll-behavior:contain}
+#results button{width:100%;justify-content:space-between;font-size:15px;min-height:46px;white-space:normal;text-align:left;border-top:1px solid var(--line);border-radius:0}
+#results small{color:var(--grey);font-size:12px;font-weight:450;text-align:right}
+@media(max-width:850px){
+ .intro h1{flex:1}
+ #date{width:100%}
+ #picker{padding:16px}
+ #results small{font-size:11px;max-width:52%}
+}
