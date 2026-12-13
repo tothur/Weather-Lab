@@ -9,6 +9,8 @@ const paths={
  arrow:'M12 21V3M5 10l7-7 7 7',drop:'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0c0-5-5-9-7-13Z',
  cloud:'M6 19a4.5 4.5 0 1 1 0-9 6.5 6.5 0 0 1 12.5 0 4.5 4.5 0 1 1 0 9Z',
  temp:'M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 9v9',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0 M12 1v5m0 12v5M1 12h5m12 0h5 M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  expand:'M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5',
  restore:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
@@ -48,8 +50,7 @@ async function init(){
  lines=await (await fetch('lines.json')).json()
  setupLocations()
  Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;draw()})
- $('scope').onchange=()=>{layout.dataset.area=$('scope').selectedIndex;draw()}
- new ResizeObserver(draw).observe($('map'))
+ setupMap()
  new ResizeObserver(plot).observe($('graph'))
  new ResizeObserver(updateSolarClock).observe($('sun'))
  $('play').disabled=false
@@ -253,7 +254,7 @@ $('graph').onblur=hideReading
 
 $('back').onclick=$('prev').onclick=()=>pick(i-1)
 $('forward').onclick=$('next').onclick=()=>pick(i+1)
-const layout=document.querySelector('.layout'), viewport=document.querySelector('.viewport')
+const layout=document.querySelector('.layout')
 const grip=$('grip')
 grip.ondblclick=()=>layout.style.removeProperty('--share')
 grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);document.body.classList.add('dragging')}
@@ -267,8 +268,6 @@ function expand(on){
  layout.classList.toggle('wide',on)
  $('expand').innerHTML=on?glyph('restore')+'Restore':glyph('expand')+'Expand'
  $('expand').setAttribute('aria-pressed',on)
- viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2
- viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
 }
 $('expand').onclick=()=>{
  const on=!layout.classList.contains('wide')
@@ -276,91 +275,6 @@ $('expand').onclick=()=>{
  document.querySelector('.atlas').scrollIntoView({block:'nearest'})
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('picker').open&&layout.classList.contains('wide'))expand(false)})
-let raster,cacheKey
-const outlines=[]
-const labels=[]
-function draw(){
- const area=$('scope').selectedIndex,d=D[i],[w,s,e,n,nx,ny]=F.bounds[area],canvas=$('map')
- const ratio=Math.min(2,devicePixelRatio),W=canvas.clientWidth,H=canvas.clientHeight
- canvas.width=W*ratio;canvas.height=H*ratio
- const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio)
- let h=H,y0=0
- const gx=x=>(x-w)*W/(e-w),gy=y=>y0+(n-y)*h/(n-s)
- const palette=[
- ['#6654ac','#3c88c0','#83d7dd','#d0edcd','#fbe28a','#f59255','#c43749'],
- night?['#172538','#203c56','#235474','#21749b','#189cae','#51c9cf','#91dded','#b5a2ff','#fa9bde']:
- ['#eff4f7','#d7f0eb','#a3e3da','#71d2c8','#49b9c3','#369acc','#3473c5','#414ba7','#762b88'],
- ['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],
- ['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
- const ticks=[area===2?[-60,-40,-20,0,20,40,60]:[-30,-20,-10,0,10,20,30],[0,.1,.5,1,2,5,10,20,50],[0,10,20,30,50,80],[0,25,50,75,100]][L]
- const grad='linear-gradient(to right,'+palette.join(',')+')'
- $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+(L===1&&t===50?'+':'')+'</span>').join('')
- $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)'][L]
- $('valid').textContent=local(d)+(L===1?' · 00–00 UTC':' · 12 UTC')
- canvas.setAttribute('aria-label',[$('scope').value,$('scale').textContent,$('valid').textContent].join(' · '))
- Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
- const key=[area,i,L,night].join('/')
- if(key!==cacheKey){
- const a=document.createElement('canvas');a.width=nx;a.height=ny
- const c=a.getContext('2d'),im=c.createImageData(nx,ny),raw=atob(d.maps[area])
- const colors=palette.map(v=>v.slice(1).match(/../g).map(x=>parseInt(x,16)))
- const lut=Array.from({length:256},(_,j)=>{
- let v=L===0?(j-140)/2:L===1?Math.expm1(j/36):j,k=0
- while(k<ticks.length-2&&v>ticks[k+1])k++
- const f=Math.max(0,Math.min(1,(v-ticks[k])/(ticks[k+1]-ticks[k])))
- return [...colors[k].map((q,m)=>q*(1-f)+colors[k+1][m]*f),255]})
- for(let j=0;j<nx*ny;j++)im.data.set(lut[raw.charCodeAt(j+L*nx*ny)],j*4)
- c.putImageData(im,0,0)
- // Resample the coarse regional image once, keeping borders and labels sharp.
- if(area===0){
-  raster=document.createElement('canvas')
-  raster.width=nx*6;raster.height=ny*6
-  const enlarged=raster.getContext('2d')
-  enlarged.imageSmoothingQuality='high'
-  enlarged.drawImage(a,0,0,raster.width,raster.height)
- }else raster=a
- cacheKey=key
- }
- ctx.beginPath();ctx.rect(0,y0,W,h);ctx.clip()
- const factor=raster.width/nx
- ctx.imageSmoothingQuality='high'
- ctx.drawImage(raster,factor/2,factor/2,raster.width-factor,raster.height-factor,0,y0,W,h)
- if(!outlines[area]){
-  const path=new Path2D()
-  for(const line of lines){
-   let last=999
-   for(const [x,y] of line){
-    path[Math.abs(last-x)>180?'moveTo':'lineTo']((x-w)/(e-w),(n-y)/(n-s))
-    last=x
-   }
-  }
-  outlines[area]=path
- }
- const edges=new Path2D()
- edges.addPath(outlines[area],new DOMMatrix([W,0,0,h,0,y0]))
- ctx.strokeStyle=night&&L===1?'#e1efff99':'#13283877';ctx.lineWidth=.8;ctx.stroke(edges)
- labels.length=0
- const markers=area===0?[0,1,2,3,4,5,6,7]:area===1?[0,8,9,10,11,12,13,14,15,2]:[0,16,17,18,19,20,21,22,23]
- for(const j of [-1,...markers]){
- const selected=j===-1
- const city=selected?place:F.catalog[j]
- const [name,x,y]=city
- if(!inside(x,y,area)||(!selected&&city===place))continue
- const X=gx(x),Y=gy(y),p=d.points[1]
- const value=selected?[p[1],d.rain,p[3],p[5]][L]:d.cities[j][L]
- const label=name+' '+(L===1?value.toFixed(1):round(value))+['°','','','%'][L]
- ctx.font=(selected?'650 ':'500 ')+(W<410?11:selected?14:13)+'px -apple-system, system-ui, sans-serif'
- const width=ctx.measureText(label).width+14,left=Math.max(3,Math.min(W-width-3,X-width/2))
- const top=Y<34||(selected&&Y<H-34)?Y+8:Y-31
- const box=[Math.min(left,X-4),Math.min(top,Y-4),Math.max(left+width,X+4),Math.max(top+23,Y+4)]
- if(labels.some(([l,t,r,b])=>box[1]<b+2&&box[3]>t-2&&box[0]<r+3&&box[2]>l-3))continue
- labels.push([...box,city])
- ctx.fillStyle=selected?(night?'#f0f7ff':'#142239'):night?'#161c24ed':'#fffffff2'
- ctx.beginPath();ctx.roundRect(left,top,width,23,6);ctx.fill()
- ctx.fillStyle=(selected?!night:night)?'white':'#14191e';ctx.fillText(label,left+7,top+16)
- ctx.beginPath();ctx.arc(X,Y,selected?4:3,0,7);ctx.fillStyle='#192234';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
- }
-}
 init().catch(err=>{console.error(err);$('run').textContent='Forecast unavailable · Reload to retry'})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')
 // Refresh an open app when a new daily run is available.

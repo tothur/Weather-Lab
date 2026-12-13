@@ -109,13 +109,22 @@
         <div id="tabs" role="group" aria-label="Map layer">
           <button data-icon="temp">Temperature</button><button data-icon="drop">Precipitation</button><button data-icon="wind">Wind</button><button data-icon="cloud">Cloud</button>
         </div>
-        <div class="row map-actions"><label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option></select><span data-icon="down"></span></label><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
+        <div class="row map-actions"><label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option><option selected>Local view</option><option disabled>Custom view</option></select><span data-icon="down"></span></label><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
       </div>
-      <div class="viewport"><div class="canvas"><canvas id="map" role="img" aria-label="Forecast map"></canvas></div></div>
+      <div class="viewport">
+        <canvas id="map" role="img" aria-label="Forecast map" aria-describedby="mapHint" tabindex="0"></canvas>
+        <div class="map-tools">
+          <button id="centerMap" data-icon="target" aria-label="Center on selected location" title="Center on selected location (Home)"></button>
+          <div>
+            <button id="zoomIn" data-icon="plus" aria-label="Zoom in" title="Zoom in (+)"></button>
+            <button id="zoomOut" data-icon="minus" aria-label="Zoom out" title="Zoom out (−)"></button>
+          </div>
+        </div>
+      </div>
       <div class="legend">
         <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
         <div id="bar"></div><div id="ticks"></div>
-        <p class="mapHint">Tap a city or any point in Central Europe to change location.</p>
+        <p id="mapHint" class="mapHint">Drag to pan. Tap a city or a point in Central Europe to select it.</p>
       </div>
     </section>
   </div>
@@ -151,5 +160,6 @@
   <div id="results"></div>
 </dialog>
 <script src="locations.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 </body></html>

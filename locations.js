@@ -105,13 +105,7 @@ function selectPlace(city,keepMap=false){
  document.title='Weather Lab · '+name
  $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':' (estimated)')+'.'
  $('gridInfo').textContent='Model grid '+formatCoords(...F.coords[node])+' · Solar position for '+formatCoords(x,y)
- if(!keepMap){
-  const area=F.bounds.findIndex((_,j)=>inside(x,y,j))
-  $('scope').selectedIndex=area
-  layout.dataset.area=area
-  viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2
-  viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2
- }
+ focusPlace(keepMap)
  buildDays()
  updateSolarClock()
  pick(i)
@@ -212,14 +206,5 @@ function setupLocations(){
    $('locate').disabled=false
    $('message').textContent=err.code===1?'Location permission denied. Search instead.':'Location unavailable. Try again or search.'
   },{timeout:12000,maximumAge:0})
- }
- $('map').onclick=e=>{
-  const r=$('map').getBoundingClientRect(),area=$('scope').selectedIndex
-  const [w,s,east,n]=F.bounds[area],px=e.clientX-r.left,py=e.clientY-r.top
-  const hit=labels.find(([l,t,right,b])=>px>=l&&px<=right&&py>=t&&py<=b)
-  const x=w+px*(east-w)/r.width,y=n-py*(n-s)/r.height
-  if(hit)selectPlace(hit[4],true)
-  else if(inside(x,y))selectPlace(coordinate(x,y),true)
-  else{openPicker();offerCity(x,y)}
  }
 }

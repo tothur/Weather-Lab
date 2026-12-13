@@ -15,3 +15,9 @@ Select **Budapest** to search, enter latitude and longitude, use your device loc
 The 07:00 Budapest job runs export.py after local inference. Its single forecast.gz now includes 56 six-hour samples per unique grid node, indexed by city or coordinate. Little-endian signed 16-bit fields store temperature ×100, square root of precipitation in mm ×1000, wind speed ×100, bearing ×10, cloud percent ×100, pressure in hPa ×10, dew point ×100 and surface solar energy in kWh/m² ×1000. Budapest retains the original point readings. Day groups and map validity stay in UTC. Local times use the city's time zone, estimated from the nearest catalog city for arbitrary points. Solar times are calculated from Earth-fixed Astropy solar directions at ten-minute intervals with interpolation.
 
 The city catalog is a filtered and adapted [GeoNames cities15000](https://download.geonames.org/export/dump/) extract under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It covers regional cities, capitals, cities with at least 500,000 inhabitants and selected additional locations. The first 24 entries are map labels in display order. The exporter uses NumPy, SciPy and Astropy from the local weather environment. There is no runtime geocoder or per-location inference.
+
+## Interactive map
+
+Local view centers the map on the selected place. Drag with a mouse, or pan and pinch with two fingers on a touch screen. Expand enables one-finger dragging. Use the target button to return to the selected place. With the map focused, use the arrow keys, +, − and Home. The area menu still offers Central Europe, Europe and World. Day and layer changes preserve the view.
+
+The map uses the same offline forecast grids and Natural Earth boundaries. Zooming enlarges the available data. The background is coarser outside Europe (1° globally), while city values use the nearest AIFS node. Exploring the map does not send coordinates to a server.
