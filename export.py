@@ -35,6 +35,8 @@ for city,k in zip(catalog,np.searchsorted(nodes,nearest)):
  city.append(int(k))
 coords=np.column_stack((lon[nodes],lat[nodes])).astype(float).round(6).tolist()
 series=np.empty((len(nodes),56,8),dtype='<i2')
+# Separate block preserves the existing point series and older offline clients.
+snow=np.empty((len(nodes),56,2),dtype='<u2')
 # Earth-fixed solar direction at 10-minute intervals, padded for all time zones.
 times=Time(start)+np.arange(-144,16*144+1)*10*u.minute
 vectors=get_sun(times).transform_to(ITRS(obstime=times)).cartesian.xyz.value.T
@@ -58,6 +60,7 @@ days=[]
 for j in range(14):
  d=start+timedelta(days=j)
  rain=np.zeros(len(lat))
+ snowfall=np.zeros(len(lat))
  points=[]
  for h in range(6,25,6):
   with np.load(src/f'{24*j+h:03}.npz') as z:
@@ -65,25 +68,38 @@ for j in range(14):
    t,p,x,y,c,m,dew,solar=[z[k] for k in ['2t','tp','10u','10v','tcc','msl','2d','ssrd']]
    assert all(v.shape==lat.shape and np.isfinite(v).all() for v in [t,p,x,y,c,m,dew,solar]) and p.min()>=0
    rain+=p*1000
+   # Six-hour snowfall and instantaneous snowpack, both in mm water equivalent.
+   sf,sd=z['sf']*1000,z['sd']*1000
+   assert sf.shape==sd.shape==lat.shape and np.isfinite(sf).all() and sf.min()>=0
+   # Exclude the nominal 10 m water-equivalent glacier reservoir.
+   sd=np.where((sd>=0)&(sd<9000),sd,np.nan)
+   snowfall+=sf
+   pair=np.column_stack((sf[nodes],sd[nodes]))
+   encoded=np.rint(np.sqrt(pair)*500)
+   assert np.nanmax(encoded)<65535
+   snow[:,j*4+h//6-1]=np.where(np.isnan(pair),65535,encoded)
    t=t-273.15
    v=np.hypot(x,y)*3.6
    # Fixed-point packing. Square-root scaling preserves light precipitation.
    temp,water,speed,east,north,cloud,pres,dp,energy=(q[nodes] for q in (t,p,v,x,y,c,m,dew,solar))
    packed=np.rint(np.column_stack((temp*100,np.sqrt(water*1000)*1000,speed*100,
-      ((270-np.degrees(np.arctan2(north,east)))%360)*10,cloud*10000,pres/10,dp*100,energy/3600)))
+      ((270-np.degrees(np.arctan2(north,east)))%360)*10,cloud*10000,pres/10,(dp-273.15)*100,energy/3600)))
    assert np.isfinite(packed).all() and np.abs(packed).max()<=32767
    series[:,j*4+h//6-1]=packed
    b=idx[0]
    point=[t[b],p[b]*1000,v[b],(270-np.degrees(np.arctan2(y[b],x[b])))%360,c[b]*100,m[b]/100,dew[b]-273.15,solar[b]/3.6e6]
    points.append([(d+timedelta(hours=h)).astimezone(zone).strftime('%H:%M'),*[round(float(q),4) for q in point]])
-   if h==12:noon=(t,v,c*100)
+   if h==12:noon=(t,v,c*100,sd)
  fields=[noon[0],rain,noon[1],noon[2]]
  maps=[]
  for g in grids:
-  vals=np.stack([fields[0][g]*2+140,36*np.log1p(rain[g]),fields[2][g],fields[3][g]])
+  depth=noon[3][g]
+  vals=np.stack([fields[0][g]*2+140,36*np.log1p(rain[g]),fields[2][g],fields[3][g],
+                 36*np.log1p(snowfall[g]),np.where(np.isnan(depth),255,27*np.log1p(depth))])
   maps.append(base64.b64encode(vals.round().clip(0,255).astype('uint8')).decode())
  days.append(dict(date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
 payload=json.dumps(dict(cycle=cycle,bounds=bounds,places=places,days=days,
- catalog=catalog,coords=coords,directions=directions,series=base64.b64encode(series.tobytes()).decode()),allow_nan=False,separators=(',',':')).encode()
+ catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
+ series=base64.b64encode(series.tobytes()).decode()),allow_nan=False,separators=(',',':')).encode()
 Path('forecast.tmp').write_bytes(gzip.compress(payload,compresslevel=6,mtime=0))
 Path('forecast.tmp').replace('forecast.gz')

@@ -1,6 +1,12 @@
 const $=id=>document.getElementById(id),round=Math.round,deg=x=>x.toFixed(1)+'°',mm=x=>x>0&&x<.01?'&lt;0.01 mm':x.toFixed(2)+' mm'
 const dir=p=>p[3]<.5?'Calm':['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round(p[4]/22.5)%16]+' '+round(p[3])+' km/h'
+// 1 mm of water yields 1 cm of fresh snow or 1/3 cm at 300 kg/m³.
+const depthCm=water=>water==null?null:water/3
+const snowNumber=(cm,depth=false)=>cm==null?'—':cm===0?'0':cm<.1?'<0.1':depth&&cm>=1?String(round(cm)):cm.toFixed(1)
+const snowText=(cm,depth=false)=>cm==null?'—':snowNumber(cm,depth)+' cm'
 const paths={
+ snow:'M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M7 19l1-4-4-1M20 10l-4-1 1-4',
+ depth:'M3 19h18M3 15q5-4 10-1t8-1M12 2v9M9 5l3-3 3 3M9 8l3 3 3-3',
  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',
  play:'M6 4L20 12 6 20Z',pause:'M8 5v14M16 5v14',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
@@ -56,7 +62,17 @@ async function init(){
  $('play').disabled=false
  stop()
  $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause')+'Pause';$('play').setAttribute('aria-pressed',true);show(i+1)}}
- $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2\n'+all.map((p,j)=>[new Date(Date.parse(D[0].date+'T00:00Z')+21600000*(j+1)).toISOString(),...p.slice(1)].join(',')).join('\n')],{type:'text/csv'}));a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ $('download').onclick=()=>{
+  const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'
+  const start=Date.parse(D[0].date+'T00:00Z')
+  const rows=all.map((p,j)=>[new Date(start+21600000*(j+1)).toISOString(),...p.slice(1,9),
+   p[9].toFixed(4),p[10]?.toFixed(4),p[9].toFixed(2),depthCm(p[10])?.toFixed(2)].join(','))
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([[header,...rows].join('\n')],{type:'text/csv'}))
+  a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
  selectPlace(F.catalog[0])
 }
 function buildDays(){
@@ -72,6 +88,7 @@ function buildDays(){
  $('days').innerHTML=D.map((d,k)=>{
  const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
  d.rain=d.points.reduce((sum,q)=>sum+q[2],0)
+ d.snowfall=d.points.reduce((sum,q)=>sum+q[9],0)
  const offset=(a-lo)*100/(hi-lo),width=Math.max(1,(b-a)*100/(hi-lo))
  return `<tr>
   <td><button>${local(d,{weekday:'short'})} <span>${local(d)}</span></button></td>
@@ -79,7 +96,9 @@ function buildDays(){
   <td class="range"><div><i style="margin-left:${offset}%;width:${width}%;background-size:${10000/width}% 100%;background-position:${offset*100/(100-width)}% 0"></i></div></td>
   <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
   <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td><span class="secondary-icon">${glyph('cloud')}</span>${round(p[5])}%</td>
-  <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td></tr>`
+  <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td>
+  <td class="snowCell"><span>Snowfall </span>${snowText(d.snowfall)}</td>
+  <td class="snowCell"><span>Snow depth </span>${snowText(depthCm(p[10]),true)}</td></tr>`
  }).join('')
  Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
 }
@@ -94,11 +113,14 @@ function show(k){
  $('reading').innerHTML=`<strong>${p[1].toFixed(1)}<sup>°C</sup></strong><small>${icon(p)}${sky(p)}</small>`
  const metrics=[['Wind',dir(p)],['Pressure',round(p[6])+' hPa'],['Humidity',humidity(p)],['Daily precip.',mm(d.rain)]]
  $('metrics').innerHTML=metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
+ $('newSnow').textContent=snowText(d.snowfall)
+ $('snowDepth').textContent=snowText(depthCm(p[10]),true)
+ $('snowWater').innerHTML='Water equivalent · Snowfall '+mm(d.snowfall)+' · Snowpack '+(p[10]==null?'—':mm(p[10]))
  $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
  $('back').disabled=$('prev').disabled=i===0
  $('forward').disabled=$('next').disabled=i===13
  $('hours').innerHTML=d.points.map((q,j)=>{
-  const facts=[['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
+  const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
   return `<article><div class="row"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</div>
   <div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
   <div class="water">${glyph("drop")}${mm(q[2])}</div>
@@ -180,6 +202,16 @@ function windPlot(p){
  }
  Array.from($('wind').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i))
 }
+let snowMode=false
+$('snowChart').onclick=()=>{
+ snowMode=!snowMode
+ $('snowChart').setAttribute('aria-pressed',snowMode)
+ document.querySelector('.trend').classList.toggle('snow-mode',snowMode)
+ $('lineKey').textContent=snowMode?'Est. depth (cm)':'Temperature (°C)'
+ $('barKey').textContent=snowMode?'Est. snowfall (cm / 6 h)':'Precipitation (mm / 6 h)'
+ hideReading()
+ if(D)plot()
+}
 const margin=32
 function plot(){
  const graph=$('graph'),w=graph.clientWidth,h=graph.clientHeight
@@ -188,35 +220,52 @@ function plot(){
  graph.setAttribute('aria-valuenow',i+1)
  graph.setAttribute('aria-valuetext',local(D[i]))
  const step=(w-margin*2)/56,base=h-29,zero=round(h*.58)
- const X=j=>margin+(j+.5)*step,Y=t=>12+(zero-12)*(hi-t)/(hi-lo)
+ const values=all.map(p=>snowMode?depthCm(p[10]):p[1])
+ const amounts=all.map(p=>snowMode?p[9]:p[2])
+ const barsMax=snowMode?Math.max(1,Math.ceil(Math.max(...amounts))):rmax
+ const depths=snowMode?values.filter(Number.isFinite):[]
+ const low=snowMode?(depths.length?Math.max(0,Math.floor(Math.min(...depths))-1):0):lo
+ const high=snowMode?low+4*Math.max(1,Math.ceil((Math.max(0,...depths)-low)/4)):hi
+ const X=j=>margin+(j+.5)*step,Y=t=>12+(zero-12)*(high-t)/(high-low)
  let a=`<rect fill="var(--focus)" x="${margin+i*4*step}" y="1" width="${step*4}" height="${base+4}" rx="5"/>`
  function guide(y,text,rain){
   a+=`<path stroke="var(--line)" d="M${margin} ${y}H${w-margin}"/><text x="${rain?w-margin+6:margin-6}" y="${y+4}" text-anchor="${rain?'start':'end'}" fill="${rain?'var(--blue)':'var(--grey)'}">${text}</text>`
  }
- for(let j=0;j<=4;j++){const v=lo+j*(hi-lo)/4;guide(Y(v),v+'°',false)}
- if(lo<0&&hi>0) a+=`<path stroke="var(--grey)" opacity=".42" stroke-dasharray="4 4" d="M${margin} ${Y(0)}H${w-margin}"/>`
- guide(base,0,true);guide(zero+15,rmax,true)
+ for(let j=0;j<=4;j++){const v=low+j*(high-low)/4;guide(Y(v),v+(snowMode?'':'°'),false)}
+ if(low<0&&high>0) a+=`<path stroke="var(--grey)" opacity=".42" stroke-dasharray="4 4" d="M${margin} ${Y(0)}H${w-margin}"/>`
+ guide(base,0,true);guide(zero+15,barsMax,true)
  all.forEach((p,j)=>{
-  const bar=(base-zero-15)*p[2]/rmax
+  const bar=(base-zero-15)*amounts[j]/barsMax
   a+=`<rect fill="var(--rain)" x="${X(j)-step*.39}" y="${base-bar}" rx="1" width="${step*.78}" height="${bar}"/>`
  })
- // Horizontal tangents at extrema keep the curve within the six-hour samples.
- const ys=all.map(p=>Y(p[1]))
- const slopes=ys.map((y,j)=>{
-  const a=y-ys[j-1],b=ys[j+1]-y
-  return a*b>0?2*a*b/(a+b):0
- })
- let path=`M${X(0)} ${ys[0]}`
- for(let j=1;j<ys.length;j++){
-  path+=`C${X(j-1)+step/3} ${ys[j-1]+slopes[j-1]/3} ${X(j)-step/3} ${ys[j]-slopes[j]/3} ${X(j)} ${ys[j]}`
+ if(snowMode){
+  const line=values.map((v,j)=>v==null?'':(values[j-1]==null?'M':'L')+X(j)+' '+Y(v)).join(' ')
+  const active=i*4+1
+  if(!values.some(v=>v!=null)){
+   a+=`<text x="${w/2}" y="${zero/2}" text-anchor="middle">Snow depth unavailable</text>`
+  }else{
+   a+=`<path d="${line}" stroke="var(--heat)" fill="none" stroke-width="2.1" stroke-linejoin="round"/>`
+   if(values[active]!=null)a+=`<circle cx="${X(active)}" cy="${Y(values[active])}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
+  }
+ }else{
+  // Horizontal tangents at extrema keep the curve within the six-hour samples.
+  const ys=values.map(Y)
+  const slopes=ys.map((y,j)=>{
+   const a=y-ys[j-1],b=ys[j+1]-y
+   return a*b>0?2*a*b/(a+b):0
+  })
+  let path=`M${X(0)} ${ys[0]}`
+  for(let j=1;j<ys.length;j++){
+   path+=`C${X(j-1)+step/3} ${ys[j-1]+slopes[j-1]/3} ${X(j)-step/3} ${ys[j]-slopes[j]/3} ${X(j)} ${ys[j]}`
+  }
+  const active=i*4+1
+  a+=`<defs><linearGradient id="warmth" x2="0" y2="1">
+  <stop stop-color="#f79546" stop-opacity=".27"/><stop offset="1" stop-color="#f79546" stop-opacity=".015"/>
+  </linearGradient></defs>
+  <path d="${path}V${zero}H${X(0)}Z" fill="url(#warmth)"/>
+  <path d="${path}" stroke="var(--heat)" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+  <circle cx="${X(active)}" cy="${ys[active]}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
  }
- const active=i*4+1
- a+=`<defs><linearGradient id="warmth" x2="0" y2="1">
- <stop stop-color="#f79546" stop-opacity=".27"/><stop offset="1" stop-color="#f79546" stop-opacity=".015"/>
- </linearGradient></defs>
- <path d="${path}V${zero}H${X(0)}Z" fill="url(#warmth)"/>
- <path d="${path}" stroke="var(--heat)" stroke-width="2.1" fill="none" stroke-linecap="round"/>
- <circle cx="${X(active)}" cy="${ys[active]}" r="5" fill="var(--heat)" stroke="var(--panel)" stroke-width="2"/>`
  $('chart').innerHTML=a+D.map((d,j)=>w<300&&j%2!==i%2?'':`<text text-anchor="middle" x="${margin+(j+.5)*step*4}" y="${h-6}" fill="${i===j?'var(--blue)':'var(--grey)'}" font-size="${w<360?10:12}" font-weight="${i===j?750:450}">${d.date.slice(8)}</text>`).join('')
 }
 function index(e){
@@ -242,7 +291,9 @@ $('graph').onkeydown=e=>{
 function inspectReading(e){
  clearTimeout(dismiss)
  const j=index(e),p=all[j],tip=$('tooltip'),box=$('graph').getBoundingClientRect()
- tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${p.shift?' ('+p.shift+')':''}</small><br><b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`
+ tip.innerHTML=`<small>${local(D[Math.floor(j/4)])} · ${p[0]}${p.shift?' ('+p.shift+')':''}</small><br>`+(snowMode?
+  `Depth <b>${snowText(depthCm(p[10]),true)}</b><br>Snowfall ${snowText(p[9])}`:
+  `<b>${deg(p[1])}C</b><br>${mm(p[2])} / 6 h`)
  tip.hidden=false
  const x=margin+(j+.5)*(box.width-2*margin)/all.length
  $('graph').style.setProperty('--cursor',x+'px')

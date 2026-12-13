@@ -120,16 +120,23 @@ function prepareLayer(d){
  night?['#172538','#203c56','#235474','#21749b','#189cae','#51c9cf','#91dded','#b5a2ff','#fa9bde']:
  ['#eff4f7','#d7f0eb','#a3e3da','#71d2c8','#49b9c3','#369acc','#3473c5','#414ba7','#762b88'],
  ['#eef4f7','#a1dddd','#54abc7','#32669d','#c89753','#ce6441'],
- ['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa']][L]
- const ticks=[[-60,-30,-20,-10,0,10,20,30,50],[0,.1,.5,1,2,5,10,20,50],[0,10,20,30,50,80],[0,25,50,75,100]][L]
+ ['#437aac','#91b3cd','#c1ccda','#e1e4e6','#fafafa'],
+ night?['#172538','#244363','#23699c','#269bc8','#62d1e8','#accffb','#b89afc','#f3abdc']:
+ ['#f0f5fa','#cde7fa','#92d9f4','#53b2df','#387bce','#495db9','#713c9f','#ac2f74'],
+ night?['#1b2c40','#1a586b','#148d98','#56cecb','#91dcff','#acb4ff','#c48cf9','#ffbbe2']:
+ ['#f0f5fa','#bcebe8','#69d0d5','#39a6cf','#3973c0','#5647aa','#853a9e','#bc3175']][L]
+ const ticks=[[-60,-30,-20,-10,0,10,20,30,50],[0,.1,.5,1,2,5,10,20,50],[0,10,20,30,50,80],[0,25,50,75,100],[0,.5,1,2,5,10,20,50],[0,2,5,10,25,50,100,200]][L]
  const grad='linear-gradient(to right,'+palette.join(',')+')'
- $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+(L===1&&t===50?'+':'')+'</span>').join('')
- $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)'][L]
- $('valid').textContent=local(d)+(L===1?' · 00–00 UTC':' · 12 UTC')
+ $('bar').style.background=grad;$('ticks').innerHTML=ticks.map(t=>'<span>'+t+((L===1||L>=4)&&t===ticks.at(-1)?'+':'')+'</span>').join('')
+ $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L]
+ $('snowLegend').hidden=L<4
+ $('snowLegend').textContent=L===4?'Fresh snow estimate · 100 kg/m³':'Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data'
+ $('valid').textContent=local(d)+(L===1||L===4?' · 00–00 UTC':' · 12 UTC')
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
  const colors=palette.map(v=>v.slice(1).match(/../g).map(x=>parseInt(x,16)))
  const lut=Array.from({length:256},(_,j)=>{
-  const v=L===0?(j-140)/2:L===1?Math.expm1(j/36):j
+  if(L===5&&j===255)return night?[57,62,73,255]:[192,199,207,255]
+  const v=L===0?(j-140)/2:L===1||L===4?Math.expm1(j/36):L===5?depthCm(Math.expm1(j/27)):j
   let k=0
   while(k<ticks.length-2&&v>ticks[k+1])k++
   const f=clamp((v-ticks[k])/(ticks[k+1]-ticks[k]),0,1)
@@ -185,7 +192,7 @@ function draw(){
   }
  }
  ctx.imageSmoothingQuality='high'
- ctx.strokeStyle=night&&L===1?'#e1efff99':'#13283888'
+ ctx.strokeStyle=night&&(L===1||L>=4)?'#e1efff99':'#13283888'
  ctx.lineWidth=span<40?1:.8
  for(const shift of [-360,0,360]){
   if(shift+180<=west||shift-180>=west+span)continue
@@ -201,6 +208,12 @@ function draw(){
  drawCities(ctx,W,H,dx,dy)
 }
 function mapValue(city){
+ if(L===5)return depthCm(snowWater(city[6],i*4+1,true))
+ if(L===4){
+  let total=0
+  for(let j=0;j<4;j++)total+=snowWater(city[6],i*4+j)
+  return total
+ }
  if(city===place){
   const d=D[i],p=d.points[1]
   return [p[1],d.rain,p[3],p[5]][L]
@@ -227,7 +240,7 @@ function drawCities(ctx,W,H,dx,dy){
   if(X<0||Y<0||X>W||Y>H)return
   if(!selected&&(X<9||Y<9||X>W-9||Y>H-9))return
   const value=mapValue(city)
-  const label=name+' '+(L===1?value.toFixed(1):round(value))+['°','','','%'][L]
+  const label=name+' '+(L>=4?snowNumber(value,L===5):(L===1?value.toFixed(1):round(value))+['°','','','%'][L])
   ctx.font=(selected?'650 ':'500 ')+(W<410?11:selected?14:13)+'px system-ui, sans-serif'
   const width=Math.min(W-8,ctx.measureText(label).width+14)
   const left=clamp(X-width/2,4,W-width-4),top=Y<34||(selected&&Y<H-36)?Y+10:Y-30

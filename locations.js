@@ -1,5 +1,5 @@
 // Catalog and grid coordinates are longitude first. GPS positions stay in memory.
-let place, packed, searchKeys, requestID=0
+let place, packed, snowPacked, searchKeys, requestID=0
 const isResort=city=>city[5].split('|')[0]==='ski resort'
 const skiCountry=city=>city[4]==='AT'?'Austria':'Switzerland'
 const rad=Math.PI/180
@@ -64,6 +64,11 @@ function solarDay(day,x,y,clock,offset,minute=720){
  const position=minutes===1440?(fraction+1)%1:fraction
  return [minutes&&minutes<1440?clock(rise):'—',clock(noon),minutes&&minutes<1440?clock(set):'—',minutes,arc,position,light]
 }
+// Stored in millimetres of water equivalent. 65535 is a missing sample.
+function snowWater(node,step,depth=false){
+ const encoded=snowPacked.getUint16((node*56+step)*4+(depth?2:0),true)
+ return encoded===65535?null:encoded**2/250000
+}
 function forecastAt(city){
  const [,x,y,zone,,,node]=city
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
@@ -86,6 +91,7 @@ function forecastAt(city){
    const val=n=>packed.getInt16(off+n*2,true)
    const q=city===F.catalog[0]?[...original]:[clock(minute),val(0)/100,+(val(1)**2/1e6).toFixed(4),
     val(2)/100,(val(3)/10)%360,val(4)/100,val(5)/10,val(6)/100,val(7)/1000]
+   q.push(snowWater(node,k*4+j),snowWater(node,k*4+j,true))
    const delta=shift(minute)
    q.shift=delta>0?'+1 day':delta<0?'−1 day':''
    q.light=solar[6](minute)
@@ -185,6 +191,9 @@ let favorites=[]
 function cityKey(c){return (F.catalog.includes(c)?c[0]:'@')+c[1]+','+c[2]}
 function setupLocations(){
  packed=new DataView(Uint8Array.from(atob(F.series),ch=>ch.charCodeAt(0)).buffer)
+ snowPacked=new DataView(Uint8Array.from(atob(F.snow),ch=>ch.charCodeAt(0)).buffer)
+ delete F.snow
+ if(snowPacked.byteLength!==F.coords.length*56*4)throw Error('Incomplete snow data')
  delete F.series
  if(packed.byteLength!==F.coords.length*56*16)throw Error('Incomplete location data')
  searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc].join('|')))

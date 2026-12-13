@@ -167,10 +167,15 @@ section{background:var(--panel);border-radius:19px;border:1px solid var(--line);
 .wide .atlas{order:-1}
 .wide #grip{display:none}
 .wide .viewport{max-height:73dvh}
-@container(max-width:700px){#tabs button svg{display:none}#tabs button{padding:6px 8px}}
+@container(max-width:940px){
+ #tabs{width:100%}#tabs button{flex:1;padding:6px 4px}
+ .map-actions{width:100%}.region{flex:1}.region select{width:100%}
+}
+@container(max-width:700px){#tabs button svg{display:none}#tabs button{padding:6px 3px}}
 @container(max-width:590px){
- #tabs,.map-actions,.region select{width:100%}.region{flex:1}#tabs button{flex:1;font-size:12px;padding:6px 3px}
- .caption{font-size:12px}
+ #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tabs button{font-size:12px;padding:6px 2px}
+ .caption{font-size:12px;flex-wrap:wrap}
 }
 @container(max-width:355px){#expand svg{display:none}#tabs button,.caption{font-size:11px}}
 /* Time intervals and daily ledger */
@@ -356,3 +361,40 @@ footer div+div{text-align:right}a{color:inherit;text-underline-offset:3px}a:hove
 .resort-links button{color:var(--blue);background:var(--sub);padding-inline:9px;min-height:40px;transition:none;-webkit-tap-highlight-color:transparent}
 #picker .resort-links button[aria-pressed=true]{background:var(--accent);color:white}
 #alpineNote{border-top:1px solid var(--line);padding:10px var(--pad);font-size:12px}
+
+/* Snow estimates */
+#snowInfo{border-top:1px solid var(--line);background:var(--sub)}
+#snowInfo summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:11px var(--pad);font-size:13px;color:var(--grey);flex-wrap:wrap;outline-offset:-3px}
+#snowInfo summary::-webkit-details-marker{display:none}
+#snowInfo summary span{display:inline-flex;align-items:center;gap:6px}
+#snowInfo summary b{color:var(--ink);font-weight:600}
+#snowInfo summary small{margin-left:auto;font-size:12px}
+#snowInfo .glyph,#snowInfo summary small{color:var(--blue)}
+#snowInfo p{padding:0 var(--pad) 10px;font-size:12px}
+#snowChart{border:1px solid var(--line);color:var(--blue);gap:5px}
+#snowChart[aria-pressed=true]{background:var(--focus);border-color:var(--blue)}
+#period{margin-left:auto}
+.snow-mode{--heat:#6151bc;--rain:#2698c9}
+.dark .snow-mode{--heat:#c3acff;--rain:#59cde9}
+.key{flex-wrap:wrap}
+#snowLegend{margin-top:7px;font-size:12px}
+.snowCell span{display:none}
+#days td.snowCell{font-weight:550}
+@container(max-width:480px){
+ #period{display:none}
+ #snowInfo summary{gap:7px;padding:10px 12px;font-size:12px}
+ #snowInfo summary span{gap:4px}
+}
+@container(max-width:355px){
+ #snowInfo .glyph,#snowChart svg{display:none}
+ #snowInfo summary small{font-size:11px}
+}
+@media(min-width:851px) and (max-width:1450px){
+ th,td{padding-inline:7px}
+ .range{width:16%}
+}
+@media(max-width:850px){
+ #days tr td.snowCell{width:50%;text-align:right;color:var(--ink)}
+ #days tr td.snowCell:nth-child(11){text-align:left}
+ .snowCell span{display:inline;color:var(--grey);font-weight:450}
+}

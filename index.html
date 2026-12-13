@@ -90,11 +90,16 @@
           <div class="metric" id="reading"></div>
         </div>
         <dl id="metrics"></dl>
+        <details id="snowInfo">
+          <summary><span data-icon="snow">Snowfall <b id="newSnow"></b></span><span>Depth <b id="snowDepth"></b></span><small>Est. ⓘ</small></summary>
+          <p>Snowfall totals cover the UTC day. Snow depth is the snowpack at 12 UTC. Both are rough estimates using densities of 100 kg/m³ for fresh snow and 300 kg/m³ for settled snow. Actual depths vary.</p>
+          <p id="snowWater"></p>
+        </details>
         <p id="alpineNote" hidden>Regional forecast for the resort village. Conditions on the slopes can differ.</p>
       </section>
       <section class="trend">
-        <div class="row"><h2>14-day forecast</h2><span id="period"></span></div>
-        <div class="key"><span>Temperature (°C)</span><span>Precipitation (mm / 6 h)</span></div>
+        <div class="row"><h2>14-day forecast</h2><span id="period"></span><button id="snowChart" aria-pressed="false" aria-label="Show snow chart" data-icon="snow">Snow</button></div>
+        <div class="key"><span id="lineKey">Temperature (°C)</span><span id="barKey">Precipitation (mm / 6 h)</span></div>
         <div id="graph" tabindex="0" role="slider" aria-label="Forecast day" aria-valuemin="1" aria-valuemax="14">
           <svg id="chart" aria-hidden="true"></svg><div id="tooltip" hidden></div>
         </div>
@@ -109,6 +114,7 @@
       <div class="row controls">
         <div id="tabs" role="group" aria-label="Map layer">
           <button data-icon="temp">Temperature</button><button data-icon="drop">Precipitation</button><button data-icon="wind">Wind</button><button data-icon="cloud">Cloud</button>
+          <button data-icon="snow">Snowfall</button><button data-icon="depth">Snow depth</button>
         </div>
         <div class="row map-actions"><label class="region"><select id="scope" aria-label="Map area"><option>Central Europe</option><option>Europe</option><option>World</option><option selected>Local view</option><option disabled>Custom view</option></select><span data-icon="down"></span></label><button id="expand" aria-pressed="false" data-icon="expand">Expand</button></div>
       </div>
@@ -125,6 +131,7 @@
       <div class="legend">
         <div class="row caption"><span id="scale"></span><span id="valid"></span></div>
         <div id="bar"></div><div id="ticks"></div>
+        <p id="snowLegend" hidden></p>
         <p id="mapHint" class="mapHint">Drag to pan. Tap a city or a point in Central Europe to select it.</p>
       </div>
     </section>
@@ -135,14 +142,14 @@
       <div class="dates"><button id="prev" aria-label="Previous day" data-icon="left"></button><b id="detail"></b><button id="next" aria-label="Next day" data-icon="right"></button></div>
     </div>
     <div id="hours"></div>
-    <p><span id="placeTime"></span> Local times relative to the selected UTC date. Precipitation and solar energy cover the preceding six hours.</p>
+    <p><span id="placeTime"></span> Local times relative to the selected UTC date. Precipitation, snowfall and solar energy cover the preceding six hours. Snow depths are estimates at the times shown.</p>
   </section>
   <section class="ledger">
     <div class="row"><h2>Daily forecast</h2><button id="download" data-icon="download">Download CSV</button></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Daily forecasts">
-      <table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th></tr></thead><tbody id="days"></tbody></table>
+      <table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th><th>Snowfall</th><th>Snow depth</th></tr></thead><tbody id="days"></tbody></table>
     </div>
-    <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Daily precipitation runs from 00 to 00 UTC. Other weather readings are at 12 UTC.</p>
+    <p>Choose a day to update the dashboard. Highs and lows use four six-hourly samples. Precipitation and snowfall cover 00–00 UTC. Snowfall and snow depth are estimated in cm. Depth and other readings are at 12 UTC. A dash means unavailable.</p>
   </section>
   <footer>
     <div>ECMWF Open Data · AIFS Single 2.0 · Local Apple Metal inference<br><span id="gridInfo"></span> · Natural Earth boundaries · Cities from <a href="https://www.geonames.org/">GeoNames</a></div>

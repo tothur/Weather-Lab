@@ -25,3 +25,11 @@ The map uses the same offline forecast grids and Natural Earth boundaries. Zoomi
 ## Alpine locations
 
 Choose Austria or Switzerland under Ski resorts, or search for a village or ski area. The 45 resort entries use village coordinates from the [GeoNames country extracts](https://download.geonames.org/export/dump/) (AT and CH, CC BY 4.0), with resort aliases. The morning exporter includes them in the same snapshot. The forecast uses the nearest AIFS node without elevation corrections. Neighboring resorts can share a forecast. These are not piste or summit forecasts.
+
+## Snow
+
+AIFS [snowfall (sf)](https://codes.ecmwf.int/grib/param-db/144) and [snow depth (sd)](https://codes.ecmwf.int/grib/param-db/141) are water equivalents. Each six-hour snowfall value covers the preceding interval. Daily snowfall sums four steps ending at 06, 12, 18 and 00 UTC. Snow depth is instantaneous, sampled at 12 UTC for daily rows and maps. Total precipitation already includes frozen precipitation.
+
+Open the snow row for water equivalents in mm or download the CSV. Physical depths in cm are illustrative estimates. We assume 100 kg/m³ for new snowfall (1 mm water ≈ 1 cm snow) and 300 kg/m³ for the snowpack (3 mm water ≈ 1 cm snow). AIFS does not supply density here. Real snow density, redistribution and melting vary. The snowfall total is not the change in snow depth. Missing depth and very high water equivalents (≥9 m, including the nominal glacier reservoir) are excluded.
+
+The snow block uses two little-endian uint16 values per location node per step, in the same order as the main series. Each is 500 times the square root of the water equivalent in mm, rounded, with 65535 reserved for missing data. Map grids append two byte layers, log1p of mm scaled by 36 for snowfall and 27 for snowpack. Depth code 255 represents missing data.
