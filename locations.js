@@ -116,8 +116,8 @@ function selectPlace(city,keepMap=false){
  $('gridInfo').textContent='Model grid '+formatCoords(wrap(F.coords[node][0]),F.coords[node][1])+' · Solar position for '+formatCoords(x,y)
  focusPlace(keepMap); orient(city)
  buildDays()
+ stop();show(i)
  updateSolarClock()
- pick(i)
  if($('picker').open)$('picker').close()
 }
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o')

@@ -165,8 +165,10 @@ function prepareLayer(d){
 
  $('bar').style.background='linear-gradient(to right,'+palette.map((t,j)=>'#'+t+' '+(100*j/n)+'%'+(mode!=='region'&&L===0&&j===5?',#b7e4ed 68.75%':'')).join(',')+')'
  $('ticks').innerHTML=ticks.map((t,j)=>'<span>'+t+(j===n&&L!==3?'+':'')+'</span>').join('')
- $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L]
- $('valid').textContent=local(d)+(L===1||L===4?' · 00–00 UTC':' · 12 UTC')
+ $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L].replace('24 h',currentFrame?'6 h':'24 h')
+ $('valid').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC())
+ $('streams').title=$('flow').title='10 m wind flow · '+mapUTC()
+ const source=currentFrame||d
  $('snowLegend').hidden=L<4
  $('snowLegend').textContent=L===4?'Fresh snow estimate · 100 kg/m³':'Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data'
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
@@ -189,10 +191,10 @@ function prepareLayer(d){
   const count=nx*ny
   // Decode just one plane, even when its byte offset is not a base64 boundary.
   const start=L*count,skip=start%3
-  const raw=atob(d.maps[j].slice(4*Math.floor(start/3),4*Math.ceil((start+count)/3)))
+  const raw=atob(source.maps[j].slice(4*Math.floor(start/3),4*Math.ceil((start+count)/3)))
   let values
-  if(j===2&&totals&&d.half){
-   const half=atob(d.half[L===1?0:1])
+  if(j===2&&totals&&source.half){
+   const half=atob(source.half[L===1?0:1])
    const width=nx*2-1,height=ny*2-1
    values=new Float32Array(width*height)
    let a=0,b=ny*(nx-1)
@@ -271,7 +273,7 @@ function sampleMap(lon,lat){
   remaining=1-weight
  }
  for(let area=1;area<3;area++){
-  if(area===2&&L===0)return v+remaining*lerpWind(i*3*plane,(lon<0?lon+360:lon)*2,(90-lat)*2)
+  if(area===2&&L===0)return v+remaining*lerpWind(mapBase(),(lon<0?lon+360:lon)*2,(90-lat)*2)
   const g=rasters[area]
   if(lon<g.w||lon>g.e||lat>g.n||lat<g.s)continue
   const x=(lon-g.w)*g.dx,y=(g.n-lat)*g.dy
@@ -294,7 +296,7 @@ function sampleMap(lon,lat){
 function field(ctx,width,height,west,north){
  const size=Math.min(1.5,Math.sqrt(1500000/(width*height)),Math.max(1,devicePixelRatio))
  const w=round(width*size),h=round(height*size)
- const key=[i,L,w,h,width,height,west,north,view.span,view.height].join('/')
+ const key=[mapKey(),L,w,h,width,height,west,north,view.span,view.height].join('/')
  if(mapGrid?.key===key){
   ctx.drawImage(mapGrid.base,0,0,width,height)
   return
@@ -340,7 +342,7 @@ function surface(ctx,W,H,west,north,dx,dy){
  isotherm(ctx,W,H)
  if(!showFlow||dragDay)return
  // Project the same instantaneous east/north velocities used on the globe.
- const base=i*plane*3,velocity=(x,y)=>{
+ const base=mapBase(),velocity=(x,y)=>{
   const lat=north-y/dy,lon=((west+x/dx+720)%360)*2
   if(Math.abs(lat)>89.5)return [0,0]
   const u=(lerpWind(base+plane,lon,(90-lat)*2)-128)/2,v=(lerpWind(base+plane*2,lon,(90-lat)*2)-128)/2
@@ -426,7 +428,7 @@ function drawCities(ctx,W,H,dx,dy){
 function clearProbe(){
  $('probeMark').hidden=true
  const c=$('mapCursor');c.getContext('2d').clearRect(0,0,c.width,c.height)
- $('probe').textContent=showFlow?'10 m wind  /  12 UTC':'Move to sample'
+ $('probe').textContent=showFlow?'10 m wind  /  '+mapUTC():'Move to sample'
 }
 function wireMap(){
  $('freeze').onclick=()=>{$('freeze').setAttribute('aria-pressed',freezing=!freezing);draw()}
@@ -485,7 +487,7 @@ function regional(){
  }
  const ctx=canvas.getContext('2d')
  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
- const key=[i,L,night,mode].join('/')
+ const key=[mapKey(),L,night,mode].join('/')
  if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
  const area=mapArea
  const title=area===3?place[0]:$('scope').querySelector('b').textContent
@@ -521,21 +523,21 @@ function regional(){
  drawCities(ctx,W,H,dx,dy)
 }
 function mapValue(city){
- if(city===place&&L<4){
-  const d=D[i],p=d.points[1]
-  return [p[1],d.rain,p[3],p[5]][L]
- }
+ if(city===place)return samples(D[i])[L]
  return nodeValue(city[6])
 }
 function nodeValue(node){
- if(L===5)return depthCm(snowWater(node,i*4+1,true))
+ const slot=mapSlot()
+ if(L===5)return depthCm(snowWater(node,i*4+slot,true))
+ if(currentFrame&&L===4)return snowWater(node,i*4+slot)
  if(L===4){
   let total=0
   for(let j=0;j<4;j++)total+=snowWater(node,i*4+j)
   return total
  }
  const start=(node*F.days.length*4+i*4)*16
- if(L!==1)return packed.getInt16(start+16+2*[0,1,2,4][L],true)/100
+ if(L!==1)return packed.getInt16(start+slot*16+2*[0,1,2,4][L],true)/100
+ if(currentFrame)return packed.getInt16(start+slot*16+2,true)**2/1e6
  let rain=0
  for(let j=0;j<4;j++)rain+=packed.getInt16(start+j*16+2,true)**2/1e6
  return rain

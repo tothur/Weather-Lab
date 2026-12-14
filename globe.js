@@ -8,7 +8,7 @@ function draw(){
  if(!D)return
  if(mode==='region'){cancelAnimationFrame(loop);regional();return}
  if(mode!=='orb'){cancelAnimationFrame(loop);return}
- const key=[i,L,night,mode].join('/')
+ const key=[mapKey(),L,night,mode].join('/')
  if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
  globe(dragDay)
 }
@@ -68,8 +68,9 @@ function setupGlobe(){
  reduced.addEventListener('change',draw)
 }
 function lerpWind(base,x,y){
+ const field=currentFrame?currentFrame.wind:weather
  const a=x|0,b=Math.min(359,y|0),j=base+720*b+a,k=a===719?j-719:j+1,t=x-a,f=y-b
- return (weather[j]*(1-t)+weather[k]*t)*(1-f)+(weather[j+720]*(1-t)+weather[k+720]*t)*f
+ return (field[j]*(1-t)+field[k]*t)*(1-f)+(field[j+720]*(1-t)+field[k+720]*t)*f
 }
 let projectionCache,coastCache,windCache,globeWidth,globeHeight,resumeWind,globeVisible=true
 function globe(fast=false){
@@ -85,7 +86,7 @@ function globe(fast=false){
  const cx=w/2,cy=h/2,R=Math.floor(Math.min(w/2-(w<460?9:40),h/2-9))
  globeCenter=[cx,cy];globeRadius=R
  const s=Math.sin(origin[1]*rad),q=Math.cos(origin[1]*rad)
- const A=i*3*plane,n=Math.floor(R*ratio)*2
+ const A=mapBase(),n=Math.floor(R*ratio)*2
  if(n<4)return
  const texture=document.createElement('canvas');texture.width=texture.height=n
  const tc=texture.getContext('2d'),im=tc.createImageData(n,n),pix=im.data
@@ -176,8 +177,8 @@ function globe(fast=false){
  }
  target.setAttribute('aria-label',place[0]+' · '+$('scale').textContent+' · '+$('valid').textContent+'. Drag or use arrows to rotate. Home centers. Plus opens regional map.')
  if(fast||!cloudFlow)return
- // All six layers share one noon wind field per day and camera.
- const key=position+'/'+i
+ // All six layers share one wind field per valid time and camera.
+ const key=position+'/'+mapKey()
  if(windCache?.key!==key){
   // Express east and north velocities in the screen tangent basis at each seed.
   const grid=2.3

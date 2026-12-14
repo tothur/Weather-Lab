@@ -62,6 +62,26 @@ def sun(date):
  a,b=int(daylight[0]),int(daylight[-1])+1
  def clock(i):return (date+timedelta(minutes=int(i))).astimezone(zone).strftime('%H:%M')
  return [clock(a),clock(alt.argmax()),clock(b),b-a,alt[np.linspace(a,b,81).astype(int)].round(2).tolist(),(720-a)/(b-a)]
+def map_fields(t,rain,v,cloud,sd,snowfall):
+ maps=[]
+ for g in grids:
+  depth=sd[g]
+  vals=np.stack([t[g]*2+140,36*np.log1p(rain[g]),v[g],cloud[g],
+                 36*np.log1p(snowfall[g]),np.where(np.isnan(depth),255,27*np.log1p(depth))])
+  maps.append(base64.b64encode(vals.round().clip(0,255).astype('uint8')).decode())
+ # Separate strings allow decoding only the selected layer and day.
+ half=[base64.b64encode(np.rint(36*np.log1p(a[extra])).clip(0,255).astype('uint8')).decode()
+       for a in (rain,snowfall)]
+ return maps,half
+
+def write_snapshot(path,data):
+ tmp=path.with_suffix('.tmp')
+ payload=json.dumps(data,allow_nan=False,separators=(',',':')).encode()
+ tmp.write_bytes(gzip.compress(payload,compresslevel=6,mtime=0))
+ tmp.replace(path)
+
+frames=Path('frames')
+frames.mkdir(exist_ok=True)
 days=[]
 globe_grid=GlobeGrid(lat)
 globe=bytearray()
@@ -86,9 +106,14 @@ for j in range(15):
    encoded=np.rint(np.sqrt(pair)*500)
    assert np.nanmax(encoded)<65535
    snow[:,j*4+h//6-1]=np.where(np.isnan(pair),65535,encoded)
-   if h==12:globe.extend(globe_grid.encode(t,x,y))
+   wind=globe_grid.encode(t,x,y)
+   if h==12:globe.extend(wind)
    t=t-273.15
    v=np.hypot(x,y)*3.6
+   lead=24*j+h
+   maps,half=map_fields(t,p*1000,v,c*100,sd,sf)
+   write_snapshot(frames/f'{lead:03}.gz',dict(cycle=cycle,lead=lead,maps=maps,half=half,
+                  globe=base64.b64encode(wind).decode()))
    # Fixed-point packing. Square-root scaling preserves light precipitation.
    temp,water,speed,east,north,cloud,pres,dp,energy=(q[nodes] for q in (t,p,v,x,y,c,m,dew,solar))
    packed=np.rint(np.column_stack((temp*100,np.sqrt(water*1000)*1000,speed*100,
@@ -100,18 +125,8 @@ for j in range(15):
    points.append([(d+timedelta(hours=h)).astimezone(zone).strftime('%H:%M'),*[round(float(q),4) for q in point]])
    if h==12:noon=(t,v,c*100,sd)
  fields=[noon[0],rain,noon[1],noon[2]]
- maps=[]
- for g in grids:
-  depth=noon[3][g]
-  vals=np.stack([fields[0][g]*2+140,36*np.log1p(rain[g]),fields[2][g],fields[3][g],
-                 36*np.log1p(snowfall[g]),np.where(np.isnan(depth),255,27*np.log1p(depth))])
-  maps.append(base64.b64encode(vals.round().clip(0,255).astype('uint8')).decode())
- # Separate strings allow decoding only the selected layer and day.
- half=[base64.b64encode(np.rint(36*np.log1p(a[extra])).clip(0,255).astype('uint8')).decode()
-       for a in (rain,snowfall)]
+ maps,half=map_fields(*fields,noon[3],snowfall)
  days.append(dict(half=half,date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
-payload=json.dumps(dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
+write_snapshot(Path('forecast.gz'),dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
  catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
- series=base64.b64encode(series.tobytes()).decode()),allow_nan=False,separators=(',',':')).encode()
-Path('forecast.tmp').write_bytes(gzip.compress(payload,compresslevel=6,mtime=0))
-Path('forecast.tmp').replace('forecast.gz')
+ series=base64.b64encode(series.tobytes()).decode()))

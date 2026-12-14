@@ -15,6 +15,7 @@ const depthCm=water=>water==null?null:water/3
 const snowNumber=(cm,depth=false)=>cm==null?'—':cm===0?'0':cm<.1?'<0.1':depth&&cm>=1?String(round(cm)):cm.toFixed(1)
 const snowText=(cm,depth=false)=>cm==null?'—':snowNumber(cm,depth)+' cm'
 const paths={
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
  auto:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2a10 10 0 0 0 0 20Z',
  extent:'M9 4H3v5M15 4h6v5M3 15v5h6M21 15v5h-6M8 9h8v6H8z',
  continent:'M3 5h18v14H3zM3 12h18M12 5v14',
@@ -48,7 +49,10 @@ function icon(p,day=true){
 }
 const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
 const duration=d=>Math.floor(d.sun[3]/60)+' h '+d.sun[3]%60+' m'
-const timeLabel=d=>d.points[1][0]+' '+d.tz
+function timeLabel(p){
+ const zone=new Intl.DateTimeFormat('en-GB',{timeZone:place[3],timeZoneName:'short'}).formatToParts(mapTimestamp()).find(part=>part.type==='timeZoneName')
+ return p[0]+' '+zone.value+(p.shift?' '+p.shift:'')
+}
 
 const dateFormats=new Map()
 function local(d,opt={day:'numeric',month:'short'}){
@@ -63,7 +67,10 @@ let appearance=['light','dark'].includes(localStorage.theme)?localStorage.theme:
 let mode='orb',weather,cloudFlow=true,dragDay=false
 const controls=['Temperature','Precipitation','Wind','Cloud cover','Snowfall','Snow depth']
 const units=['°C','mm','km/h','%','cm','cm']
-const samples=d=>[d.points[1][1],d.rain,d.points[1][3],d.points[1][5],d.snowfall,depthCm(d.points[1][10])]
+const samples=d=>{
+ const p=d.points[mapSlot()]
+ return [p[1],currentFrame?p[2]:d.rain,p[3],p[5],currentFrame?p[9]:d.snowfall,depthCm(p[10])]
+}
 const one=x=>Number(x.toFixed(1)).toFixed(1).replace('-','−')
 const value=(v,j)=>v==null?'—':j===0?one(v):j===1?v>0&&v<.01?'<0.01':v.toFixed(2):j>=4?snowNumber(v,j===5):round(v)
 function fitText(){
@@ -86,31 +93,75 @@ function mini(j){
  if(j===1||j===4)bars=a.map((v,n)=>v==null?'':'<path d="M'+x(n)+' 24 V'+y(v)+'" stroke="currentColor" stroke-width="3"/>').join('')
  return '<svg viewBox="0 0 100 28" aria-hidden="true">'+cursor+(bars?bars+'<path d="M4 24 H96" stroke="currentColor" opacity=".3"/>':'<path d="'+t+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>')+(a[i]==null?'':'<circle cx="'+x(i)+'" cy="'+y(a[i])+'" r="4" fill="currentColor" stroke="var(--paper)" stroke-width="1.6"/>')+'</svg>'
 }
-// All map fields are keyed to the UTC calendar, including daily totals.
-function dayAnchor(days,now=new Date()){
- const date=now.toISOString().slice(0,10)
- const index=days.findIndex(d=>d.date===date)
- if(index>=0)return {index,label:'Today',current:true}
- const before=date<days[0].date
- return {index:before?0:days.length-1,label:before?'First':'Last',current:false}
+// Samples end at +6, +12, … +360 hours. Ties go to the later sample.
+const sixHours=21600000
+function nearestStep(days,now=Date.now()){
+ const start=Date.parse(days[0].date+'T00:00Z')
+ return clamp(Math.round((now-start)/sixHours)-1,0,days.length*4-1)
+}
+let currentFrame=null,lastFrame=null,following=true,pendingStep=null
+const mapSlot=()=>currentFrame?currentFrame.step%4:1
+const mapTimestamp=()=>Date.parse(D[i].date+'T00:00Z')+(mapSlot()+1)*sixHours
+const mapUTC=()=>['06','12','18','00'][mapSlot()]+' UTC'
+const mapKey=()=>currentFrame?'step'+currentFrame.step:'day'+i
+const mapBase=()=>currentFrame?0:i*3*plane
+function mapDate(){
+ return new Date(mapTimestamp()).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})
 }
 function syncToday(){
  if(!D)return
- const {index,label,current}=dayAnchor(D)
- const control=$('today')
- control.disabled=false
- control.querySelector('span').textContent=label
- const date=local(D[index])
- control.title=(current?'Today':'Today outside run · '+label+' day')+' · '+date+' UTC (T)'
- control.setAttribute('aria-label',current?'Today':'Go to '+label.toLowerCase()+' available day')
+ const index=Math.floor(nearestStep(D)/4)
+ for(const id of ['today','regionNow']){
+  const control=$(id)
+  control.disabled=false
+  control.title='Nearest six-hour forecast (T)'
+  control.setAttribute('aria-pressed',!!currentFrame)
+ }
  for(const [j,button] of Array.from($('daylist').children).entries()){
-  if(current&&index===j)button.setAttribute('aria-current','date')
+  if(index===j)button.setAttribute('aria-current','date')
   else button.removeAttribute('aria-current')
+ }
+}
+async function followClock(){
+ if(!D||!following||mode==='report'||document.hidden)return
+ const step=nearestStep(D)
+ if(currentFrame?.step===step||pendingStep!==null)return
+ pendingStep=step
+ try{
+  if(lastFrame?.step!==step){
+   $('today').setAttribute('aria-busy','true')
+   const lead=(step+1)*6
+   const frame=await loadSnapshot('frames/'+String(lead).padStart(3,'0')+'.gz?cycle='+F.cycle)
+   if(frame.cycle!==F.cycle||frame.lead!==lead)throw Error('Map cycle mismatch')
+   const wind=decodeBytes(frame.globe)
+   if(wind.length!==3*plane)throw Error('Incomplete map')
+   lastFrame={step,wind,maps:frame.maps,half:frame.half}
+  }
+  if(!following||mode==='report'||nearestStep(D)!==step)return
+  currentFrame=lastFrame
+  show(Math.floor(step/4))
+  syncToday()
+ }catch(err){
+  if(!following||mode==='report')return
+  console.warn('Six-hour map unavailable, using daily overview',err)
+  currentFrame=null
+  show(Math.floor(step/4))
+  syncToday()
+  $('valid').textContent+=' · Daily fallback'
+ }finally{
+  pendingStep=null
+  $('today').removeAttribute('aria-busy')
  }
 }
 function returnToday(){
  if(!D)return
- pick(dayAnchor(D).index)
+ stop()
+ following=true
+ followClock()
+}
+function dailyMode(){
+ following=false
+ if(currentFrame){currentFrame=null;syncToday()}
 }
 function updateEdges(){
  const strip=$('spine')
@@ -130,14 +181,14 @@ function instrument(d,p){
  const v=samples(d),num=value(v[L],L)
  positionMark($('stationMark'),v[L],place[0])
  $('coords').textContent=formatCoords(place[1],place[2])
- $('date').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})+(L===1||L===4?' · 00–00 UTC':' · 12 UTC / '+timeLabel(d)+(p.shift?' '+p.shift:''))
+ $('date').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC()+' / '+timeLabel(p))
  $('reading').innerHTML='<span id="big">'+num+(v[L]==null?'':'<sup>'+units[L]+'</sup>')+'</span>'
- $('condition').innerHTML=[sky(p), 'Daily precipitation',(p[3]<.5?'Calm':dir(p).split(' ')[0]+' wind'),sky(p),'Est. daily snowfall','Est. snow depth'][L]
+ $('condition').innerHTML=[sky(p), currentFrame?'6 h precipitation':'Daily precipitation',(p[3]<.5?'Calm':dir(p).split(' ')[0]+' wind'),sky(p),currentFrame?'Est. 6 h snowfall':'Est. daily snowfall','Est. snow depth'][L]
  $('extra').innerHTML='<span>RH '+humidity(p)+'</span><span>'+round(p[6])+' hPa</span><span>'+dir(p).split(' ')[0]+' '+arrow(p)+'</span>'
  Array.from($('tabs').children).forEach((el,j)=>{
   el.setAttribute('aria-pressed',j===L)
   el.setAttribute('aria-label',controls[j])
-  el.title=controls[j]+(j===1||j===4?' · UTC day':' · 12 UTC')+(j>=4?' · estimated':'')
+  el.title=controls[j]+(j===1||j===4?(currentFrame?' · 6 h':' · UTC day'):' · '+mapUTC())+(j>=4?' · estimated':'')
   el.innerHTML='<span>'+controls[j]+'</span>'+mini(j)+'<b>'+value(v[j],j)+(v[j]==null?'':' <small>'+units[j]+'</small>')+'</b>'
  })
  if(D!==lastDays){
@@ -216,7 +267,7 @@ function chronograph(){
   c.save();c.beginPath();c.rect(0,i*step,w,step);c.clip()
   c.strokeStyle=night?'#080a11':'#fff';c.lineWidth=2;c.stroke(trace);c.restore()
  }
- const x=X(D[i].points[1][1]),y=Y(i+.5)
+ const x=X(D[i].points[mapSlot()][1]),y=clamp(Y(i+(mapSlot()+1)/4),6,(mobile?w:h)-6)
  c.beginPath()
  c.fillStyle=globeView&&!mobile?(night?'#050609':'#fff'):neon
  c.strokeStyle=globeView&&!mobile?neon:(night?'#10131b':'white')
@@ -224,6 +275,7 @@ function chronograph(){
  c.arc(mobile?y:x,mobile?h-x:y,4.6,0,2*Math.PI);c.fill();c.stroke()
 }
 function switchView(next){
+ if(next==='report'&&mode!=='report'&&currentFrame)sampleHour=mapSlot()
  stop();mode=next;syncURL(next)
  layout.dataset.mode=next
  $('probeMark').hidden=true
@@ -243,7 +295,7 @@ function switchView(next){
 const compactDays=matchMedia('(max-width:999px)')
 const horizontalDays=()=>mode==='region'||compactDays.matches
 function wire(){
- $('today').onclick=returnToday
+ $('today').onclick=$('regionNow').onclick=returnToday
  $('spine').onscroll=updateEdges
 
  const label=document.createElement('span');label.id='mobileDate';$('play').before(label)
@@ -252,7 +304,7 @@ function wire(){
   const box=$('daylist').getBoundingClientRect()
   const t=horizontalDays()?(e.clientX-box.left)/box.width:(e.clientY-box.top)/box.height
   const day=clamp(Math.floor(t*D.length),0,D.length-1)
-  if(i!==day)pick(day);else stop()
+  if(i!==day||following)pick(day);else stop()
  }
  el.onpointerdown=e=>{
   if(e.button!==0||!D||!e.isPrimary)return
@@ -267,7 +319,7 @@ function wire(){
  $('change').onclick=openPicker
  document.addEventListener('keydown',e=>{
   if(!D||$('picker').open||$('about').open||e.altKey||e.ctrlKey||e.metaKey)return
-  if(mode==='orb'&&e.key.toLowerCase()==='t'){
+  if(mode!=='report'&&e.key.toLowerCase()==='t'){
    e.preventDefault();returnToday()
    if($('daylist').contains(e.target))$('daylist').children[i].focus({preventScroll:true})
    return
@@ -337,7 +389,7 @@ function updateSolarClock(){
  if(!place||document.hidden)return
  const now=Date.now(),[,x,y,timeZone]=place
  solarTimer=setTimeout(updateSolarClock,60000-now%60000+20)
- if(mode!=='report')return
+ if(mode!=='report'){followClock();return}
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'2-digit',
   day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
  const parts=Object.fromEntries(fmt.formatToParts(now).map(p=>[p.type,p.value]))
@@ -428,8 +480,8 @@ function decodeBytes(encoded){
  for(let k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k)
  return bytes
 }
-async function loadSnapshot(){
- const res=await fetch('forecast.gz',{cache:'no-cache'})
+async function loadSnapshot(url='forecast.gz'){
+ const res=await fetch(url,{cache:'no-cache'})
  if(!res.ok)throw Error('Missing forecast')
  // Some hosts serve the file with transparent HTTP decompression.
  const blob=await res.blob()
@@ -456,14 +508,14 @@ async function init(){
  $('graph').setAttribute('aria-valuemax',count*4)
  wire()
  setupLocations()
- Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;instrument(D[i],D[i].points[1]);draw()})
+ Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;instrument(D[i],D[i].points[mapSlot()]);draw()})
  setupMap()
  new ResizeObserver(updateSolarClock).observe($('sun'))
  new ResizeObserver(plot).observe($('graph'))
  new ResizeObserver(renderDial).observe($('clockFace'))
  $('play').disabled=false
  stop()
- $('play').onclick=()=>{if(timer)stop();else{timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label','Pause forecast');$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label','Pause forecast');$('play').setAttribute('aria-pressed',true);show(i+1)}}
  $('download').onclick=()=>{
   const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
   const start=Date.parse(D[0].date+'T00:00Z')
@@ -475,7 +527,7 @@ async function init(){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
- i=dayAnchor(F.days).index
+ i=Math.floor(nearestStep(F.days)/4)
  route()
  selectPlace(F.catalog[0]);syncURL(mode)
 }
@@ -508,12 +560,17 @@ function buildDays(){
  Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
 }
 function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play');$('play').setAttribute('aria-label','Play forecast');$('play').setAttribute('aria-pressed',false)}
-function pick(k){if(!D)return;stop();show(k)}
+function pick(k){
+ if(!D)return
+ stop()
+ if(mode!=='report'||k!==i)dailyMode()
+ show(k)
+}
 let renderedDay
 function show(k){
  hideReading()
  i=(k+D.length)%D.length
- const d=D[i],p=d.points[1]
+ const d=D[i],p=d.points[mapSlot()]
  $('mobileDate').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})
  $('back').disabled=$('prev').disabled=i===0
  $('forward').disabled=$('next').disabled=i===D.length-1
@@ -526,7 +583,7 @@ function show(k){
   renderedDay=d
   $('detail').textContent=local(d,{weekday:'short',day:'numeric',month:'short'})
   $('dateDetail').textContent=local(d,{weekday:'long',month:'long',day:'numeric'})
-  renderDay(d,p)
+  renderDay(d,d.points[1])
  }
  renderReport()
  plot()

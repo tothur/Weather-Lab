@@ -1191,3 +1191,6 @@ dialog .row:first-child button{color:var(--muted);font:300 28px Inter,sans-serif
  .notice{font-size:12px;text-wrap:balance;padding:14px 0}
 }
 @media(max-width:375px){#scope span:first-child{display:none}}
+
+#today[aria-pressed=true]{color:var(--accent)}
+#regionNow[aria-pressed=true]:not(:hover){color:#deff2b}
