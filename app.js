@@ -357,7 +357,8 @@ function setupChoice(id,select){
   trigger.focus({preventScroll:true})
  }
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!root.contains(e.target))toggle(false)})
- root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))toggle(false)})
+ // Safari can blur the focused option before a button click without focusing its target.
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!root.contains(e.target))toggle(false)})
  root.onkeydown=e=>{
   if(e.key==='Escape'){toggle(false);trigger.focus();return}
   if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return
