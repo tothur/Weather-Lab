@@ -161,13 +161,13 @@ function globe(fast=false){
     const X=Math.sqrt(1-Y*Y)*sign
     c.beginPath();c.moveTo(cx+X*(R+3),cy-Y*(R+3));c.lineTo(cx+X*(R+9),cy-Y*(R+9));c.stroke()
     c.textAlign=sign>0?'left':'right'
-    c.fillText(Math.abs(k)+'°'+(k>0?'N':k<0?'S':''),cx+X*(R+13),cy-Y*(R+13))
+    c.fillText(Math.abs(k)+'°'+(k>0?tr('N'):k<0?tr('S'):''),cx+X*(R+13),cy-Y*(R+13))
    }
   }
  }
  const [px,py,z]=project(place[1],place[2])
  if(z>0){
-  const tag=place[0].toUpperCase()
+  const tag=placeName(place).toUpperCase()
   c.font='500 '+(R<190?10:12)+'px Plex, monospace';c.textAlign='left';c.textBaseline='middle'
   const tw=Math.min(w*.6,c.measureText(tag).width+14),tx=clamp(px+11,1,w-tw-1),ty=clamp(py-29,1,h-25)
   c.fillStyle='#070809';c.fillRect(tx,ty,tw,23)
@@ -175,7 +175,7 @@ function globe(fast=false){
   c.strokeStyle='#ffffffbc';c.lineWidth=1.15;c.beginPath();c.arc(px,py,10,0,turn);c.stroke()
   c.strokeStyle='#121418';c.lineWidth=2;c.fillStyle='#e1ff29';c.beginPath();c.arc(px,py,6.6,0,turn);c.fill();c.stroke()
  }
- target.setAttribute('aria-label',place[0]+' · '+$('scale').textContent+' · '+$('valid').textContent+'. Drag or use arrows to rotate. Home centers. Plus opens regional map.')
+ target.setAttribute('aria-label',placeName(place)+' · '+$('scale').textContent+' · '+$('valid').textContent+(hu?'. Húzással vagy a nyílbillentyűkkel forgathatod. A Home középre igazít, a + megnyitja a térképet.':'. Drag or use arrows to rotate. Home centers. Plus opens regional map.'))
  if(fast||!cloudFlow)return
  // All six layers share one wind field per valid time and camera.
  const key=position+'/'+mapKey()

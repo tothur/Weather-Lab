@@ -25,7 +25,7 @@ function coordinate(x,y){
  return ['Near '+city[0],x,y,city[3],city[4],'',nearest(F.coords,x,y,0)[0]]
 }
 function formatCoords(x,y){
- return Math.abs(y).toFixed(3)+'° '+(y<0?'S':'N')+' · '+Math.abs(x).toFixed(3)+'° '+(x<0?'W':'E')
+ return decimal(Math.abs(y).toFixed(3))+'° '+(y<0?tr('S'):tr('N'))+' · '+decimal(Math.abs(x).toFixed(3))+'° '+(x<0?tr('W'):tr('E'))
 }
 
 // Interpolate the dot product of the local zenith and Earth-fixed solar direction.
@@ -100,20 +100,23 @@ function forecastAt(city){
   return {...d,sun,points,tz,localDate}
  })
 }
-function selectPlace(city,keepMap=false){
- place=city
- const [name,x,y,zone,,,node]=city
+function locationLabels(city){
+ const [,x,y,zone,,,node]=city,name=placeName(city)
  const home=city===F.catalog[0]
- D=forecastAt(city)
- loadEnvironment()
  $('alpineNote').hidden=!isResort(city)
  $('locationName').textContent=name
- $('choose').setAttribute('aria-label','Choose location · '+name)
+ $('choose').setAttribute('aria-label',tr('Choose location')+' · '+name)
  $('summary').classList.toggle('away',!home)
  $('locationName').title=formatCoords(x,y)
  document.title='Weather Lab · '+name
- $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':' (estimated)')+'.'
- $('gridInfo').textContent='Model grid '+formatCoords(wrap(F.coords[node][0]),F.coords[node][1])+' · Solar position for '+formatCoords(x,y)
+ $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':(hu?' (becsült időzóna)':' (estimated)'))+'.'
+ $('gridInfo').textContent=(hu?'Modellrácspont: ':'Model grid ')+formatCoords(wrap(F.coords[node][0]),F.coords[node][1])+(hu?' · A Nap helyzetének számításához használt koordináták: ':' · Solar position for ')+formatCoords(x,y)
+}
+function selectPlace(city,keepMap=false){
+ place=city
+ D=forecastAt(city)
+ loadEnvironment()
+ locationLabels(city)
  focusPlace(keepMap); orient(city)
  buildDays()
  stop();show(i)
@@ -124,26 +127,28 @@ const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replac
 function cityButton(city,subtitle){
  const btn=document.createElement('button')
  const info=document.createElement('small')
- btn.textContent=city[0]
+ btn.textContent=placeName(city)
  info.textContent=subtitle||city[4]+' · '+formatCoords(city[1],city[2])
  btn.append(info)
  btn.onclick=()=>selectPlace(city)
  return btn
 }
 function results(){
- const query=normalize($('search').value.trim())
+ const input=normalize($('search').value.trim())
+ const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland')
  const ski=/^ski(?: resorts?| (austria|switzerland))?$/.exec(query)
  for(const btn of document.querySelectorAll('[data-ski]')){
   btn.setAttribute('aria-pressed',query==='ski '+btn.dataset.ski.toLowerCase())
  }
  const out=$('results')
  out.replaceChildren()
- const coords=query.match(/^([+-]?\d+(?:\.\d+)?)\s*[, ]\s*([+-]?\d+(?:\.\d+)?)$/)
+ const pair=hu&&query.match(/^([+-]?\d+(?:,\d+)?)\s*(?:;|\s)\s*([+-]?\d+(?:,\d+)?)$/)
+ const coords=pair?pair.map(s=>s.replace(',','.')):query.match(/^([+-]?\d+(?:\.\d+)?)\s*[, ]\s*([+-]?\d+(?:\.\d+)?)$/)
  if(coords){
   const x=+coords[2],y=+coords[1]
   if(inside(x,y))out.append(cityButton(coordinate(x,y)))
   else if(Math.abs(x)<=180&&Math.abs(y)<=90)offerCity(x,y)
-  else out.textContent='Enter latitude, longitude.'
+  else out.textContent=tr('Enter latitude, longitude.')
   return
  }
  const ids=[]
@@ -169,22 +174,22 @@ function results(){
  }
  for(const j of [...new Set(ids)].slice(0,ski?ids.length:40)){
   const c=F.catalog[j]
-  const info=isResort(c)?'Ski resort · '+skiCountry(c):c[4]+' · '+formatCoords(c[1],c[2])
+  const info=isResort(c)?(hu?'Síterep · ':'Ski resort · ')+tr(skiCountry(c)):c[4]+' · '+formatCoords(c[1],c[2])
   out.append(cityButton(c,(favorites.includes(cityKey(c))?'★ ':'')+info))
  }
- if(!out.children.length)out.textContent='No match. Try a city or Central European coordinates.'
+ if(!out.children.length)out.textContent=tr('No match. Try a city or Central European coordinates.')
  out.scrollTop=0
 }
 function offerCity(x,y){
  const [j,km]=nearest(F.catalog,x,y,1)
- $('results').replaceChildren(cityButton(F.catalog[j],round(km)+' km away · '+F.catalog[j][4]))
- $('message').textContent='Outside regional coverage. Select the nearest supported city below.'
+ $('results').replaceChildren(cityButton(F.catalog[j],round(km)+(hu?' km-re · ':' km away · ')+F.catalog[j][4]))
+ $('message').textContent=tr('Outside regional coverage. Select the nearest supported city below.')
 }
 function openPicker(){
  stop()
  $('search').value=''
  $('message').textContent=''
- $('savePlace').textContent=favorites.includes(cityKey(place))?'Remove favorite':'Save favorite'
+ $('savePlace').textContent=favorites.includes(cityKey(place))?tr('Remove favorite'):tr('Save favorite')
  results()
  $('picker').showModal()
 }
@@ -197,7 +202,7 @@ function setupLocations(){
  if(snowPacked.byteLength!==F.coords.length*F.days.length*4*4)throw Error('Incomplete snow data')
  delete F.series
  if(packed.byteLength!==F.coords.length*F.days.length*4*16)throw Error('Incomplete location data')
- searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc].join('|')))
+ searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc,cityHU[cc+':'+name]||name].join('|')))
  try{favorites=JSON.parse(localStorage.weatherFavorites||'[]').filter(v=>typeof v==='string')}catch{}
  $('choose').disabled=false
  $('choose').onclick=openPicker
@@ -206,7 +211,7 @@ function setupLocations(){
  $('search').oninput=()=>{requestID++;$('locate').disabled=false;$('message').textContent='';results()}
  for(const btn of document.querySelectorAll('[data-ski]')){
   btn.onclick=()=>{
-   $('search').value=btn.getAttribute('aria-pressed')==='true'?'':'Ski '+btn.dataset.ski
+   $('search').value=btn.getAttribute('aria-pressed')==='true'?'':(hu?'Síterepek ':'Ski ')+tr(btn.dataset.ski)
    $('search').oninput()
   }
  }
@@ -214,16 +219,16 @@ function setupLocations(){
  $('savePlace').onclick=()=>{
   const key=cityKey(place),exists=favorites.includes(key)
   favorites=exists?favorites.filter(k=>k!==key):[key,...favorites]
-  try{localStorage.weatherFavorites=JSON.stringify(favorites)}catch{$('message').textContent='Saved for this session only.'}
-  $('savePlace').textContent=exists?'Save favorite':'Remove favorite'
+  try{localStorage.weatherFavorites=JSON.stringify(favorites)}catch{$('message').textContent=tr('Saved for this session only.')}
+  $('savePlace').textContent=exists?tr('Save favorite'):tr('Remove favorite')
   results()
  }
  $('locate').onclick=()=>{
-  if(!navigator.geolocation){$('message').textContent='Location unavailable. Search instead.';return}
+  if(!navigator.geolocation){$('message').textContent=tr('Location unavailable. Search instead.');return}
   $('search').value=''
   const id=++requestID
   $('locate').disabled=true
-  $('message').textContent='Finding your location…'
+  $('message').textContent=tr('Finding your location…')
   navigator.geolocation.getCurrentPosition(({coords})=>{
    if(id!==requestID)return
    $('locate').disabled=false
@@ -233,7 +238,7 @@ function setupLocations(){
   },err=>{
    if(id!==requestID)return
    $('locate').disabled=false
-   $('message').textContent=err.code===1?'Location permission denied. Search instead.':'Location unavailable. Try again or search.'
+   $('message').textContent=err.code===1?tr('Location permission denied. Search instead.'):tr('Location unavailable. Try again or search.')
   },{timeout:12000,maximumAge:0})
  }
 }

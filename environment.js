@@ -68,16 +68,16 @@ function renderEnvironment(){
  if(!envEnabled)return
  const loading=feeds.some((_,n)=>!envData[n])
  const failed=envData.some(d=>d.failed)
- const visibility=v=>v==null?'—':v<1000?round(v)+' m':+(v/1000).toFixed(1)+' km'
+ const visibility=v=>v==null?'—':v<1000?round(v)+' m':decimal(+(v/1000).toFixed(1))+' km'
  const times=envData.flatMap(d=>d.time?[d.time]:[])
- const stamp=times.length?'Fetched '+new Date(Math.min(...times)).toISOString().slice(0,16).replace('T',' ')+' UTC · ':''
- $('envNote').textContent=(failed?'Refresh failed · ':'')+stamp+(loading?'Updating…':'Gaps shown as —')
+ const stamp=times.length?(hu?'Letöltve: ':'Fetched ')+new Date(Math.min(...times)).toISOString().slice(0,16).replace('T',' ')+' UTC · ':''
+ $('envNote').textContent=(failed?(hu?'Sikertelen frissítés · ':'Refresh failed · '):'')+stamp+(loading?(hu?'Frissítés…':'Updating…'):(hu?'A gondolatjel hiányzó adatot jelöl.':'Gaps shown as —'))
  document.querySelectorAll('#hours article dl').forEach((dl,j)=>{
   const [u,v,a,pm,pm10]=environmentValues(i*4+j)
   const band=['Good','Fair','Moderate','Poor','Very poor','Extremely poor'][Math.min(5,Math.max(0,Math.ceil(a/20)-1))]
-  const aq=a==null||a===0?a:a+' · '+band
-  const facts=[['UV index',u],['Visibility',visibility(v)],['EU AQI',aq],['PM2.5 / PM10',(pm??'—')+' / '+(pm10??'—')]]
-  dl.insertAdjacentHTML('beforeend',facts.map(([label,value])=>`<div class="envFact"><dt>${label}</dt><dd>${value??'—'}</dd></div>`).join(''))
+  const aq=a==null||a===0?a:a+' · '+tr(band)
+  const facts=[['UV index',u==null?null:decimal(u)],['Visibility',visibility(v)],['EU AQI',aq],[hu?'PM2,5 / PM10':'PM2.5 / PM10',decimal(pm??'—')+' / '+decimal(pm10??'—')]]
+  dl.insertAdjacentHTML('beforeend',facts.map(([label,value])=>`<div class="envFact"><dt>${tr(label)}</dt><dd>${value??'—'}</dd></div>`).join(''))
  })
 }
 $('envToggle').onchange=e=>{

@@ -8,11 +8,11 @@ function syncURL(next){
  if(location.hash!=='#'+id)try{history.replaceState(null,'','#'+id)}catch{}
 }
 addEventListener('hashchange',()=>{if(D)route()})
-const round=Math.round,deg=x=>x.toFixed(1)+'°',mm=x=>x>0&&x<.01?'&lt;0.01 mm':x.toFixed(2)+' mm'
-const dir=p=>p[3]<.5?'Calm':['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][round(p[4]/22.5)%16]+' '+round(p[3])+' km/h'
+const round=Math.round,deg=x=>decimal(x.toFixed(1))+'°',mm=x=>x>0&&x<.01?decimal('&lt;0.01 mm'):decimal(x.toFixed(2))+' mm'
+const dir=p=>p[3]<.5?tr('Calm'):(hu?['É','ÉÉK','ÉK','KÉK','K','KDK','DK','DDK','D','DDNy','DNy','NyDNy','Ny','NyÉNy','ÉNy','ÉÉNy']:['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'])[round(p[4]/22.5)%16]+' '+round(p[3])+' km/h'
 // 1 mm of water yields 1 cm of fresh snow or 1/3 cm at 300 kg/m³.
 const depthCm=water=>water==null?null:water/3
-const snowNumber=(cm,depth=false)=>cm==null?'—':cm===0?'0':cm<.1?'<0.1':depth&&cm>=1?String(round(cm)):cm.toFixed(1)
+const snowNumber=(cm,depth=false)=>cm==null?'—':cm===0?'0':cm<.1?decimal('<0.1'):depth&&cm>=1?String(round(cm)):decimal(cm.toFixed(1))
 const snowText=(cm,depth=false)=>cm==null?'—':snowNumber(cm,depth)+' cm'
 const paths={
  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
@@ -39,7 +39,7 @@ const paths={
 }
 const glyph=(name,angle=0)=>`<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(${angle} 12 12)" d="${paths[name]}"/></svg>`
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',glyph(el.dataset.icon)))
-const sky=p=>p[5]>87?'Overcast':p[5]>60?'Cloudy':p[5]>20?'Partly cloudy':'Clear'
+const sky=p=>p[5]>87?tr('Overcast'):p[5]>60?tr('Cloudy'):p[5]>20?tr('Partly cloudy'):tr('Clear')
 function icon(p,day=true){
  const cloud=p[5]>20,light=p[5]<=60
  return `<svg class="weather" viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
@@ -48,16 +48,16 @@ function icon(p,day=true){
  </svg>`
 }
 const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
-const duration=d=>Math.floor(d.sun[3]/60)+' h '+d.sun[3]%60+' m'
+const duration=d=>Math.floor(d.sun[3]/60)+(hu?' ó ':' h ')+d.sun[3]%60+(hu?' p':' m')
 function timeLabel(p){
  const zone=new Intl.DateTimeFormat('en-GB',{timeZone:place[3],timeZoneName:'short'}).formatToParts(mapTimestamp()).find(part=>part.type==='timeZoneName')
- return p[0]+' '+zone.value+(p.shift?' '+p.shift:'')
+ return p[0]+' '+zone.value+(p.shift?' '+tr(p.shift):'')
 }
 
 const dateFormats=new Map()
 function local(d,opt={day:'numeric',month:'short'}){
  const key=JSON.stringify(opt)
- if(!dateFormats.has(key))dateFormats.set(key,new Intl.DateTimeFormat('en-GB',{...opt,timeZone:'UTC'}))
+ if(!dateFormats.has(key))dateFormats.set(key,new Intl.DateTimeFormat(locale(),{...opt,timeZone:'UTC'}))
  return dateFormats.get(key).format(Date.parse(d.date+'T12:00Z'))
 }
 const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>'
@@ -71,8 +71,8 @@ const samples=d=>{
  const p=d.points[mapSlot()]
  return [p[1],currentFrame?p[2]:d.rain,p[3],p[5],currentFrame?p[9]:d.snowfall,depthCm(p[10])]
 }
-const one=x=>Number(x.toFixed(1)).toFixed(1).replace('-','−')
-const value=(v,j)=>v==null?'—':j===0?one(v):j===1?v>0&&v<.01?'<0.01':v.toFixed(2):j>=4?snowNumber(v,j===5):round(v)
+const one=x=>decimal(Number(x.toFixed(1)).toFixed(1)).replace('-','−')
+const value=(v,j)=>v==null?'—':j===0?one(v):j===1?v>0&&v<.01?decimal('<0.01'):decimal(v.toFixed(2)):j>=4?snowNumber(v,j===5):round(v)
 function fitText(){
  for(const id of ['locationName','big']){
   const el=$(id)
@@ -106,7 +106,7 @@ const mapUTC=()=>['06','12','18','00'][mapSlot()]+' UTC'
 const mapKey=()=>currentFrame?'step'+currentFrame.step:'day'+i
 const mapBase=()=>currentFrame?0:i*3*plane
 function mapDate(){
- return new Date(mapTimestamp()).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'})
+ return new Date(mapTimestamp()).toLocaleDateString(locale(),{timeZone:'UTC',day:'numeric',month:'short'})
 }
 function syncToday(){
  if(!D)return
@@ -114,7 +114,7 @@ function syncToday(){
  for(const id of ['today','regionNow']){
   const control=$(id)
   control.disabled=false
-  control.title='Nearest six-hour forecast (T)'
+  control.title=tr('Nearest six-hour forecast (T)')
   control.setAttribute('aria-pressed',!!currentFrame)
  }
  for(const [j,button] of Array.from($('daylist').children).entries()){
@@ -147,7 +147,7 @@ async function followClock(){
   currentFrame=null
   show(Math.floor(step/4))
   syncToday()
-  $('valid').textContent+=' · Daily fallback'
+  $('valid').textContent+=(hu?' · Napi nézet':' · Daily fallback')
  }finally{
   pendingStep=null
   $('today').removeAttribute('aria-busy')
@@ -179,17 +179,17 @@ function revealDay(){
 let lastDays
 function instrument(d,p){
  const v=samples(d),num=value(v[L],L)
- positionMark($('stationMark'),v[L],place[0])
+ positionMark($('stationMark'),v[L],placeName(place))
  $('coords').textContent=formatCoords(place[1],place[2])
  $('date').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC()+' / '+timeLabel(p))
  $('reading').innerHTML='<span id="big">'+num+(v[L]==null?'':'<sup>'+units[L]+'</sup>')+'</span>'
- $('condition').innerHTML=[sky(p), currentFrame?'6 h precipitation':'Daily precipitation',(p[3]<.5?'Calm':dir(p).split(' ')[0]+' wind'),sky(p),currentFrame?'Est. 6 h snowfall':'Est. daily snowfall','Est. snow depth'][L]
+ $('condition').innerHTML=[sky(p), currentFrame?tr('6 h precipitation'):tr('Daily precipitation'),(p[3]<.5?tr('Calm'):dir(p).split(' ')[0]+(hu?'-i szél':' wind')),sky(p),currentFrame?tr('Est. 6 h snowfall'):tr('Est. daily snowfall'),tr('Est. snow depth')][L]
  $('extra').innerHTML='<span>RH '+humidity(p)+'</span><span>'+round(p[6])+' hPa</span><span>'+dir(p).split(' ')[0]+' '+arrow(p)+'</span>'
  Array.from($('tabs').children).forEach((el,j)=>{
   el.setAttribute('aria-pressed',j===L)
-  el.setAttribute('aria-label',controls[j])
-  el.title=controls[j]+(j===1||j===4?(currentFrame?' · 6 h':' · UTC day'):' · '+mapUTC())+(j>=4?' · estimated':'')
-  el.innerHTML='<span>'+controls[j]+'</span>'+mini(j)+'<b>'+value(v[j],j)+(v[j]==null?'':' <small>'+units[j]+'</small>')+'</b>'
+  el.setAttribute('aria-label',tr(controls[j]))
+  el.title=tr(controls[j])+(j===1||j===4?(currentFrame?' · 6 h':(hu?' · UTC szerinti nap':' · UTC day')):' · '+mapUTC())+(j>=4?(hu?' · becslés':' · estimated'):'')
+  el.innerHTML='<span>'+tr(controls[j])+'</span>'+mini(j)+'<b>'+value(v[j],j)+(v[j]==null?'':' <small>'+units[j]+'</small>')+'</b>'
  })
  if(D!==lastDays){
   lastDays=D
@@ -198,7 +198,7 @@ function instrument(d,p){
    const a=day.points.map(p=>p[1]),el=document.createElement('button')
    const low=one(Math.min(...a)),high=one(Math.max(...a))
    el.innerHTML='<span>'+local(day,{weekday:'short'})+' <b>'+day.date.slice(8)+'</b></span><span><i>'+low+'</i><em> / </em><i>'+high+'</i></span>'
-   el.setAttribute('aria-label',local(day)+' · '+low+' to '+high+' °C')
+   el.setAttribute('aria-label',local(day)+' · '+low+(hu?' – ':' to ')+high+' °C')
    el.onclick=()=>pick(j)
    el.title=local(day,{weekday:'short',day:'numeric',month:'short'})+' UTC · '+low+' / '+high+' °C'
    $('daylist').append(el)
@@ -279,7 +279,7 @@ function switchView(next){
  stop();mode=next;syncURL(next)
  layout.dataset.mode=next
  $('probeMark').hidden=true
- if(D)positionMark($('stationMark'),samples(D[i])[L],place[0])
+ if(D)positionMark($('stationMark'),samples(D[i])[L],placeName(place))
  const transport=document.querySelector('.transport')
  if(next==='report')document.querySelector('.trend .nav').append(transport)
  else document.querySelector('.timeplot').append(transport)
@@ -367,17 +367,40 @@ function setupChoice(id,select){
   buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(j+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()
  }
 }
-function theme(){
+function theme(redraw=true){
  night=appearance==='auto'?systemTheme.matches:appearance==='dark'
  document.querySelector('meta[name=theme-color]').content=night?'#050609':'#eff1ef'
  document.body.classList.toggle('light',!night)
  for(const b of $('themes').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.theme===appearance)
- $('theme').title='Appearance · '+appearance
+ $('theme').title=tr('Appearance')+' · '+tr(appearance[0].toUpperCase()+appearance.slice(1))
  $('theme').setAttribute('aria-label',$('theme').title)
  $('theme').innerHTML=glyph(appearance==='auto'?'auto':night?'moon':'sun')
- if(D){if(mode==='report'){renderDial();plot()}else{chronograph();draw()}}
+ if(redraw&&D){if(mode==='report'){renderDial();plot()}else{chronograph();draw()}}
 }
 theme()
+setupChoice('language',button=>{
+ const language=button.dataset.language
+ if(language===document.documentElement.lang)return
+ hu=language==='hu'
+ try{localStorage.weatherLanguage=language}catch{}
+ translatePage()
+ document.dispatchEvent(new Event('languagechange'))
+ dateFormats.clear()
+ theme(false)
+ if(!D)return
+ stop()
+ renderRun()
+ locationLabels(place)
+ $('localArea').textContent=placeName(place)
+ setArea(mapArea,true)
+ expand(layout.classList.contains('wide'))
+ updateChartLabels()
+ layerKey=lastDays=renderedDay=chartCache=null
+ buildDays()
+ show(i)
+ updateSolarClock()
+ renderEnvironment()
+})
 setupChoice('theme',b=>{appearance=b.dataset.theme;localStorage.theme=appearance;theme()})
 systemTheme.addEventListener('change',()=>{if(appearance==='auto')theme()})
 $('info').onclick=()=>{stop();$('about').showModal()}
@@ -398,9 +421,9 @@ function updateSolarClock(){
  const day=(origin-Date.parse(F.days[0].date+'T00:00Z'))/86400000
  const elapsed=(now-origin)/60000
  const offset=parts.hour*60+Number(parts.minute)-Math.floor(elapsed)
- const label='Now '+parts.hour+':'+parts.minute
+ const label=tr('Now')+' '+parts.hour+':'+parts.minute
  $('solarNow').textContent=label
- $('suntext').textContent=new Date(now).toLocaleDateString('en-GB',{timeZone,day:'numeric',month:'short'})
+ $('suntext').textContent=new Date(now).toLocaleDateString(locale(),{timeZone,day:'numeric',month:'short'})
  const clock=new Intl.DateTimeFormat('en-GB',{timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
  const sun=solarDay(day,x,y,m=>clock.format(origin+m*60000),offset)
  // Resolve each local midnight independently on clock-change days.
@@ -416,7 +439,7 @@ function updateSolarClock(){
  }
  const start=midnight(0),end=midnight(1440),base=(day+1)*1440
  if(!sun||base+start<10||base+end>=(F.directions.length-1)*10){
-  $('sun').textContent='Daylight data unavailable for today.'
+  $('sun').textContent=tr('Daylight data unavailable for today.')
   $('sun').title=''
   $('sun').removeAttribute('aria-label')
   return
@@ -424,7 +447,7 @@ function updateSolarClock(){
  const daylight=sun[6](elapsed)
  $('solarNow').innerHTML=glyph(daylight?'sun':'moon')+label
  $('solarNow').classList.toggle('afterDark',!daylight)
- $('suntext').textContent+=' · '+Math.floor(sun[3]/60)+'h '+sun[3]%60+'m'
+ $('suntext').textContent+=' · '+Math.floor(sun[3]/60)+(hu?' ó ':'h ')+sun[3]%60+(hu?' p':'m')
  if($('sun').clientWidth)sunPlot(sun,daylight,elapsed,start,end)
 }
 document.addEventListener('visibilitychange',updateSolarClock)
@@ -439,8 +462,8 @@ function sunPlot(sun,daylight,now,start,end){
   const m=start+(end-start)*j/240
   return x(m).toFixed(2)+','+y(m).toFixed(2)
  }).join(' ')
- const events=['Sunrise','Solar noon','Sunset']
- const polar=sun[3]===0?'Polar night':sun[3]===1440?'Midnight sun':''
+ const events=['Sunrise','Solar noon','Sunset'].map(tr)
+ const polar=sun[3]===0?tr('Polar night'):sun[3]===1440?tr('Midnight sun'):''
  const ticks=Array.from({length:Math.round((end-start)/60)+1},(_,j)=>
   `M${x(start+j*60)} ${horizon}v${j%6===0?5:2}`).join('')
  el.innerHTML=make(`<defs>
@@ -457,7 +480,7 @@ function sunPlot(sun,daylight,now,start,end){
  <circle cx="${cx}" cy="${cy}" r="5" fill="var(--accent)" stroke="var(--paper)" stroke-width="2"/>`, '0 0 '+w+' '+h)+
  '<div class="solarEvents">'+events.map((name,j)=>`<span>${name}<b>${sun[j]}</b></span>`).join('')+'</div>'
  el.title=polar||events.map((name,j)=>name+' '+sun[j]).join(' · ')
- el.setAttribute('aria-label',el.title+' · Local midnight to midnight · Sun currently '+(daylight?'above':'below')+' the horizon')
+ el.setAttribute('aria-label',hu?el.title+' · Helyi éjféltől éjfélig · A Nap jelenleg a horizont '+(daylight?'felett':'alatt')+' van':el.title+' · Local midnight to midnight · Sun currently '+(daylight?'above':'below')+' the horizon')
 }
 function windPlot(p){
  $('windtext').textContent=dir(p)+' · 12 UTC'
@@ -465,7 +488,7 @@ function windPlot(p){
  if(!$('wind').childElementCount){
   D.forEach((v,j)=>{
    const q=v.points[1],button=document.createElement('button')
-   button.title=local(v)+' · '+dir(q)+' · arrow shows flow'
+   button.title=local(v)+' · '+dir(q)+(hu?' · A nyíl a szél haladási irányát mutatja':' · arrow shows flow')
    button.setAttribute('aria-label',button.title)
    button.innerHTML=(arrow(q)||'<span class="calm">–</span>')+'<i><em style="height:'+round(100*q[3]/peak)+'%"></em></i>'+v.date.slice(8)
    button.onclick=()=>pick(j)
@@ -489,6 +512,18 @@ async function loadSnapshot(url='forecast.gz'){
  if(magic!==31)return JSON.parse(await blob.text())
  return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).json()
 }
+function renderRun(){
+ const first=F.days[0],last=F.days.at(-1),count=F.days.length
+ const run=local(first,{day:'numeric',month:'short',year:'numeric'})+' · '+F.cycle.slice(8)+' UTC'
+ $('run').textContent=$('cycle').textContent=run
+ if(Date.now()-Date.parse(first.date+'T00:00Z')>36*3600000)$('run').prepend((hu?'Korábbi futás · ':'Older run · '))
+ const span=first.date.slice(0,7)!==last.date.slice(0,7)
+ document.querySelector('.month h2').textContent=span?local(first,{month:'short'})+'–'+local(last,{month:'short'}):local(first,{month:'long'})
+ document.querySelector('.month span').textContent=first.date.slice(0,4)
+ $('spine').style.setProperty('--days',count)
+ $('sampleCount').textContent=count*4+(hu?' időpont / 6 óra / UTC':' samples / 6 h / UTC')
+ $('graph').setAttribute('aria-valuemax',count*4)
+}
 async function init(){
  const [snapshot,boundaries]=await Promise.all([loadSnapshot(),fetch('lines.json').then(r=>r.json())])
  F=snapshot;lines=boundaries
@@ -496,16 +531,7 @@ async function init(){
  weather=decodeBytes(F.globe)
  delete F.globe
  if(weather.length!==F.days.length*plane*3)throw Error('Incomplete globe fields')
- const first=F.days[0],last=F.days.at(-1),count=F.days.length
- const run=local(first,{day:'numeric',month:'short',year:'numeric'})+' · '+F.cycle.slice(8)+' UTC'
- $('run').textContent=$('cycle').textContent=run
- if(Date.now()-Date.parse(first.date+'T00:00Z')>36*3600000)$('run').prepend('Older run · ')
- const span=first.date.slice(0,7)!==last.date.slice(0,7)
- document.querySelector('.month h2').textContent=span?local(first,{month:'short'})+'–'+local(last,{month:'short'}):local(first,{month:'long'})
- document.querySelector('.month span').textContent=first.date.slice(0,4)
- $('spine').style.setProperty('--days',count)
- $('sampleCount').textContent=count*4+' samples / 6 h / UTC'
- $('graph').setAttribute('aria-valuemax',count*4)
+ renderRun()
  wire()
  setupLocations()
  Array.from($('tabs').children).forEach((el,k)=>el.onclick=()=>{L=k;instrument(D[i],D[i].points[mapSlot()]);draw()})
@@ -515,7 +541,7 @@ async function init(){
  new ResizeObserver(renderDial).observe($('clockFace'))
  $('play').disabled=false
  stop()
- $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label','Pause forecast');$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label',tr('Pause forecast'));$('play').setAttribute('aria-pressed',true);show(i+1)}}
  $('download').onclick=()=>{
   const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
   const start=Date.parse(D[0].date+'T00:00Z')
@@ -539,8 +565,8 @@ function buildDays(){
  hi=lo+4*step
  rmax=Math.max(1,Math.ceil(Math.max(...all.map(p=>p[2]))))
 
- $('change').textContent=place[0]
- $('periodText').textContent=local(D[0])+' — '+local(D.at(-1))+' '+D.at(-1).date.slice(0,4)
+ $('change').textContent=placeName(place)
+ $('periodText').textContent=hu?local(D[0],{year:'numeric',month:'short',day:'numeric'})+' – '+local(D.at(-1),{year:'numeric',month:'short',day:'numeric'}):local(D[0])+' — '+local(D.at(-1))+' '+D.at(-1).date.slice(0,4)
  $('wind').replaceChildren()
  $('days').innerHTML=D.map((d,k)=>{
  const p=d.points[1],temps=d.points.map(q=>q[1]),a=Math.min(...temps),b=Math.max(...temps)
@@ -554,12 +580,12 @@ function buildDays(){
   <td>${deg(b)}</td><td class="${d.rain>=.1?'wet':''}">${mm(d.rain)}</td>
   <td><span class="wind-dir">${arrow(p)}${dir(p)}</span></td><td><span class="secondary-icon">${glyph('cloud')}</span>${round(p[5])}%</td>
   <td>${round(p[6])} hPa</td><td><span class="secondary-icon">${glyph('sun')}</span>${duration(d)}</td>
-  <td class="snowCell"><span>Snowfall </span>${snowText(d.snowfall)}</td>
-  <td class="snowCell"><span>Snow depth </span>${snowText(depthCm(p[10]),true)}</td></tr>`
+  <td class="snowCell"><span>${tr('Snowfall')} </span>${snowText(d.snowfall)}</td>
+  <td class="snowCell"><span>${tr('Snow depth')} </span>${snowText(depthCm(p[10]),true)}</td></tr>`
  }).join('')
  Array.from($('days').children).forEach((el,k)=>el.onclick=()=>{pick(k);window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})
 }
-function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play');$('play').setAttribute('aria-label','Play forecast');$('play').setAttribute('aria-pressed',false)}
+function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play');$('play').setAttribute('aria-label',tr('Play forecast'));$('play').setAttribute('aria-pressed',false)}
 function pick(k){
  if(!D)return
  stop()
@@ -590,11 +616,11 @@ function show(k){
 }
 function renderDay(d,p){
  $('hours').innerHTML=d.points.map((q,j)=>{
-  const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',q[8].toFixed(2)+' kWh/m²']]
-  return `<article><button class="hourPick" aria-label="Inspect ${hh(j)} UTC" data-hour="${j}"><time>${q[0]}${q.shift?' <small>'+q.shift+'</small>':''}</time>${icon(q,q.light)}</button>
-  <span class="utc">${["06","12","18","00"][j]}:00 UTC${j===3?" +1 day":""}</span><div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
+  const facts=[['Snowfall',snowText(q[9])],['Snow depth',snowText(depthCm(q[10]),true)],['Wind',dir(q)],['Humidity',humidity(q)],['Cloud cover',round(q[5])+'%'],['Dew point',deg(q[7])+'C'],['Pressure',round(q[6])+' hPa'],['Solar',decimal(q[8].toFixed(2))+' kWh/m²']]
+  return `<article><button class="hourPick" aria-label="${hu?hh(j)+' UTC részletei':'Inspect '+hh(j)+' UTC'}" data-hour="${j}"><time>${q[0]}${q.shift?' <small>'+tr(q.shift)+'</small>':''}</time>${icon(q,q.light)}</button>
+  <span class="utc">${["06","12","18","00"][j]}:00 UTC${j===3?' '+tr('+1 day'):''}</span><div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
   <div class="water">${glyph("drop")}${mm(q[2])}</div>
-  <dl>${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
+  <dl>${facts.map(([name,value])=>`<div><dt>${tr(name)}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
  }).join('')
  renderEnvironment()
  Array.from($('days').children).forEach((el,j)=>{
@@ -612,7 +638,7 @@ grip.oninput=()=>layout.style.setProperty('--station',(100-grip.value)+'%')
 grip.ondblclick=()=>{grip.value=77;grip.oninput()}
 function expand(on){
  layout.classList.toggle('wide',on)
- $('expand').innerHTML=glyph(on?'restore':'expand');$('expand').title=on?'Restore map':'Expand map';$('expand').setAttribute('aria-label',$('expand').title)
+ $('expand').innerHTML=glyph(on?'restore':'expand');$('expand').title=on?tr('Restore map'):tr('Expand map');$('expand').setAttribute('aria-label',$('expand').title)
  $('expand').setAttribute('aria-pressed',on)
 }
 $('expand').onclick=()=>{
@@ -624,7 +650,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('picker').open&&
 // Let installation reuse the just-loaded snapshot via the HTTP cache.
 init().then(()=>{
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(console.warn)
-}).catch(err=>{console.error(err);$('run').textContent='Forecast unavailable · Reload to retry'})
+}).catch(err=>{console.error(err);$('run').textContent=tr('Forecast unavailable · Reload to retry')})
 // Refresh an open app when a new daily run is available.
 async function refresh(){
  if(document.hidden||!F)return

@@ -4,12 +4,12 @@ function renderReport(){
  if(!D||mode!=='report')return
  const d=D[i],p=d.points[sampleHour]
  $('stationPos').textContent=formatCoords(place[1],place[2])
- $('subDate').textContent='Day '+String(i+1).padStart(2,'0')+' / '+D.length+'   ·   T+'+String(i*24+(sampleHour+1)*6).padStart(3,'0')+' h   ·   '+hh(sampleHour)+':00 UTC'
+ $('subDate').textContent=(hu?String(i+1)+'. nap':'Day '+String(i+1).padStart(2,'0'))+' / '+D.length+'   ·   T+'+String(i*24+(sampleHour+1)*6).padStart(3,'0')+' h   ·   '+hh(sampleHour)+':00 UTC'
  $('dialTime').textContent=hh(sampleHour)+':00 UTC'
  $('dialSky').textContent=sky(p)
  $('dialNum').innerHTML=one(p[1])+'<sup>°C</sup>'
- $('localTime').textContent=p[0]+' '+d.tz+(p.shift?' '+p.shift:'')
- $('solarRow').innerHTML=[['Rise · '+d.tz,d.sun[0]],['Daylight',duration(d)],['Set · '+d.tz,d.sun[2]]].map(([label,v])=>'<span>'+label+'<b>'+v+'</b></span>').join('')
+ $('localTime').textContent=p[0]+' '+d.tz+(p.shift?' '+tr(p.shift):'')
+ $('solarRow').innerHTML=[[(hu?'Kel · ':'Rise · ')+d.tz,d.sun[0]],[tr('Daylight'),duration(d)],[(hu?'Nyugszik · ':'Set · ')+d.tz,d.sun[2]]].map(([label,v])=>'<span>'+label+'<b>'+v+'</b></span>').join('')
  Array.from($('hourTabs').children).forEach((el,j)=>{
   el.setAttribute('aria-pressed',j===sampleHour)
   el.setAttribute('aria-label',hh(j)+':00 UTC')
@@ -80,10 +80,14 @@ $('snowChart').onclick=()=>{
  snowMode=!snowMode
  $('snowChart').setAttribute('aria-pressed',snowMode)
  document.querySelector('.trend').classList.toggle('snow-mode',snowMode)
- $('lineKey').textContent=snowMode?'Est. depth (cm)':'Temperature (°C)'
- $('barKey').textContent=snowMode?'Est. snowfall (cm / 6 h)':'Precipitation (mm / 6 h)'
+ updateChartLabels()
  hideReading()
  if(D)plot()
+}
+function updateChartLabels(){
+ $('snowChart').setAttribute('aria-label',snowMode?(hu?'Hőmérséklet és csapadék megjelenítése':'Show temperature and precipitation'):tr('Show snow chart'))
+ $('lineKey').textContent=snowMode?tr('Est. depth (cm)'):tr('Temperature (°C)')
+ $('barKey').textContent=snowMode?tr('Est. snowfall (cm / 6 h)'):tr('Precipitation (mm / 6 h)')
 }
 let margin=32,chartCache
 function plot(){
@@ -132,7 +136,7 @@ function plot(){
  for(let j=0;j<=4;j++){
   const t=low+j*(high-low)/4
   svg+=path('M'+margin+' '+Y(t)+' H'+end,t===0?'var(--rule)':line)
-  svg+=label(margin-9,Y(t)+4,Number(t.toFixed(2))+(snowMode?'':'°'),grey,'end')
+  svg+=label(margin-9,Y(t)+4,decimal(Number(t.toFixed(2)))+(snowMode?'':'°'),grey,'end')
  }
  const trace=curve(temp,Y)
  if(temp.every(Number.isFinite)){
@@ -140,14 +144,14 @@ function plot(){
   for(let x=X(0);x<=end;x+=thin?3:4)svg+=path('M'+x+' '+top+' V'+z,a,thin?1:1.75,.28)
   svg+='</g>'
  }
- if(!temp.some(Number.isFinite))svg+=label((margin+end)/2,Y((low+high)/2),'Depth unavailable',grey,'middle')
+ if(!temp.some(Number.isFinite))svg+=label((margin+end)/2,Y((low+high)/2),tr('Depth unavailable'),grey,'middle')
  svg+=path(trace,a,2.4)
  for(let j=1;j<all.length;j+=4)if(temp[j]!=null)svg+=dot(X(j),Y(temp[j]),a,thin?2.3:3.4)
  svg+=label(0,z+15,barMax+(snowMode?' cm':' mm'),blue)
  svg+=label(margin-9,rainBase,'0',grey,'end')
  svg+=path('M'+margin+' '+rainBase+' H'+end,line)
- svg+=label(0,cloudTop+cloudH/2+4,thin?'CLD %':'CLOUD %',purple)
- svg+=label(0,windTop+6,thin?'WIND':'WIND',ink)
+ svg+=label(0,cloudTop+cloudH/2+4,hu?(thin?'FELHŐ %':'FELHŐZET %'):(thin?'CLD %':'CLOUD %'),purple)
+ svg+=label(0,windTop+6,hu?'SZÉL':'WIND',ink)
  svg+=label(0,windTop+20,windMax+(thin?'':' km/h'),grey)
  if(thin)svg+=label(0,windTop+32,'km/h',grey)
  svg+=label(margin-9,windBase,'0',grey,'end')
@@ -201,7 +205,7 @@ function reportText(n){
   [['Precip.',mm(p[2])]]
  readings.push(['Wind',dir(p)],['Cloud',round(p[5])+'%'],['Pressure',round(p[6])+' hPa'])
  return '<small>'+local(d)+' · '+hh(n%4)+':00 UTC</small><b>'+one(p[1])+' °C</b>'+
-  readings.map(([key,v])=>'<span>'+key+' <strong>'+v+'</strong></span>').join('')
+  readings.map(([key,v])=>'<span>'+tr(key)+' <strong>'+v+'</strong></span>').join('')
 }
 function hideReading(){$('tooltip').hidden=true}
 {

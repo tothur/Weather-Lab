@@ -6,23 +6,23 @@ const wrap=x=>((x+180)%360+360)%360-180
 const clamp=(x,low,high)=>Math.max(low,Math.min(high,x))
 
 let mapArea
-function setArea(area){
- if(mapArea===area)return
+function setArea(area,force=false){
+ if(!force&&mapArea===area)return
  mapArea=area
- let label='Custom view'
+ let label=hu?'Egyéni nézet':'Custom view'
  for(const button of $('areas').querySelectorAll('button')){
   const active=+button.dataset.preset===area
   button.setAttribute('aria-pressed',active)
   if(active)label=button.querySelector('span').firstChild.textContent
  }
  $('scope').querySelector('b').textContent=label
- $('scope').setAttribute('aria-label','Map area · '+label)
+ $('scope').setAttribute('aria-label',tr('Map area')+' · '+label)
 }
 function focusPlace(fromMap=false){
  const [,lon,lat]=place
  const span=isResort(place)?7:fromMap&&view.span<40?view.span:inside(lon,lat,1)?29:38
  view={lon,lat,span}
- $('localArea').textContent=place[0]
+ $('localArea').textContent=placeName(place)
  setArea(3)
  layout.dataset.area=3
 }
@@ -114,9 +114,10 @@ function setupMap(){
  const hint=()=>{
   const how=matchMedia('(pointer:coarse)').matches?
    (layout.classList.contains('wide')?'Drag to pan · Pinch to zoom':'Use two fingers to pan or zoom'):'Drag to pan · Pinch or use + / − to zoom'
-  $('mapHint').textContent=how+'. Tap a city or a point in Central Europe to select it.'
+  $('mapHint').textContent=tr(how)+(hu?'. Válassz várost vagy érints meg egy pontot Közép-Európában.':'. Tap a city or a point in Central Europe to select it.')
  }
  hint()
+ document.addEventListener('languagechange',hint)
  new MutationObserver(hint).observe(layout,{attributes:true,attributeFilter:['class']})
 }
 function mapPick(event){
@@ -164,13 +165,14 @@ function prepareLayer(d){
  }
 
  $('bar').style.background='linear-gradient(to right,'+palette.map((t,j)=>'#'+t+' '+(100*j/n)+'%'+(mode!=='region'&&L===0&&j===5?',#b7e4ed 68.75%':'')).join(',')+')'
- $('ticks').innerHTML=ticks.map((t,j)=>'<span>'+t+(j===n&&L!==3?'+':'')+'</span>').join('')
- $('scale').textContent=['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L].replace('24 h',currentFrame?'6 h':'24 h')
+ $('ticks').innerHTML=ticks.map((t,j)=>'<span>'+decimal(t)+(j===n&&L!==3?'+':'')+'</span>').join('')
+ const hours=currentFrame?6:24
+ $('scale').textContent=hu?['Hőmérséklet 2 m-en (°C)',hours+' órás csapadék (mm)','Szél 10 m-en (km/h)','Felhőzet (%)','Friss hó (cm / '+hours+' óra)','Becsült hóvastagság (cm)'][L]:['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L].replace('24 h',currentFrame?'6 h':'24 h')
  $('valid').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC())
- $('streams').title=$('flow').title='10 m wind flow · '+mapUTC()
+ $('streams').title=$('flow').title=(hu?'Szél 10 m-en · ':'10 m wind flow · ')+mapUTC()
  const source=currentFrame||d
  $('snowLegend').hidden=L<4
- $('snowLegend').textContent=L===4?'Fresh snow estimate · 100 kg/m³':'Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data'
+ $('snowLegend').textContent=L===4?tr('Fresh snow estimate · 100 kg/m³'):tr('Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data')
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
  // A single linear lookup in physical units keeps per-pixel rendering cheap.
  // Use finer steps below 1 mm. Only the displayed color saturates at 50.
@@ -331,12 +333,12 @@ function surface(ctx,W,H,west,north,dx,dy){
  for(let n=Math.ceil(west/spacing)*spacing;n<west+view.span;n+=spacing){
   const x=(n-west)*dx
   ctx.moveTo(x,0);ctx.lineTo(x,H)
-  if(x>45&&x<W-38)ctx.fillText(Math.abs(wrap(n))+'°'+(wrap(n)<0?'W':'E'),x+5,16)
+  if(x>45&&x<W-38)ctx.fillText(Math.abs(wrap(n))+'°'+(wrap(n)<0?tr('W'):tr('E')),x+5,16)
  }
  for(let n=Math.floor(north/spacing)*spacing;n>north-view.height;n-=spacing){
   const y=(north-n)*dy
   ctx.moveTo(0,y);ctx.lineTo(W,y)
-  if(y>32&&y<H-44)ctx.fillText(Math.abs(n)+'°'+(n<0?'S':'N'),7,y-5)
+  if(y>32&&y<H-44)ctx.fillText(Math.abs(n)+'°'+(n<0?tr('S'):tr('N')),7,y-5)
  }
  ctx.stroke();ctx.restore()
  isotherm(ctx,W,H)
@@ -380,7 +382,7 @@ function drawCities(ctx,W,H,dx,dy){
  }
  const limit=clamp(round(W*H/38400),5,30)
  function mark(city,selected=false){
-  const [name,lon,lat]=city,X=W/2+wrap(lon-view.lon)*dx,Y=H/2-(lat-view.lat)*dy
+  const [,lon,lat]=city,name=placeName(city),X=W/2+wrap(lon-view.lon)*dx,Y=H/2-(lat-view.lat)*dy
   if(X<5||Y<5||X>W-5||Y>H-5)return
   const v=mapValue(city),str=value(v,L)+(v==null?'':L===0?'°':L===3?'%':'')
   ctx.font=selected?'500 '+(compact?11:13)+'px Orbit,Inter':'550 '+(compact?11:13)+'px Inter,Arial'
@@ -428,7 +430,7 @@ function drawCities(ctx,W,H,dx,dy){
 function clearProbe(){
  $('probeMark').hidden=true
  const c=$('mapCursor');c.getContext('2d').clearRect(0,0,c.width,c.height)
- $('probe').textContent=showFlow?'10 m wind  /  '+mapUTC():'Move to sample'
+ $('probe').textContent=showFlow?(hu?'Szél 10 m-en / ':'10 m wind  /  ')+mapUTC():tr('Move to sample')
 }
 function wireMap(){
  $('freeze').onclick=()=>{$('freeze').setAttribute('aria-pressed',freezing=!freezing);draw()}
@@ -442,8 +444,8 @@ function wireMap(){
   const at=clamp(Math.floor(y/r.height*h),0,h-1)*w+clamp(Math.floor(x/r.width*w),0,w-1)
   const q=field[at],v=q<0?null:L===0?(q-140)/2:L===5?depthCm(Math.expm1(q/27)):q
   const lon=wrap(west+x/r.width*view.span),lat=north-y/r.height*view.height
-  const read=v==null?'—':'≈ '+(v>0&&v<.05&&L!==0?'&lt;0.1':one(v))+' '+units[L]
-  positionMark($('probeMark'),v,'Map estimate')
+  const read=v==null?'—':'≈ '+(v>0&&v<.05&&L!==0?decimal('&lt;0.1'):one(v))+' '+units[L]
+  positionMark($('probeMark'),v,tr('Map estimate'))
   $('probe').innerHTML='<b>'+read+'</b> &nbsp; '+formatCoords(lon,lat)
   const [c,W,H]=canvasSize($('mapCursor'),1.5)
   c.strokeStyle='#fff9';c.setLineDash([2,3]);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.moveTo(x,0);c.lineTo(x,H);c.stroke()
@@ -490,7 +492,7 @@ function regional(){
  const key=[mapKey(),L,night,mode].join('/')
  if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
  const area=mapArea
- const title=area===3?place[0]:$('scope').querySelector('b').textContent
+ const title=area===3?placeName(place):$('scope').querySelector('b').textContent
  canvas.setAttribute('aria-label',[title,$('scale').textContent,$('valid').textContent].join(' · '))
  const {span,lon}=view
  if(area===3||(area===4&&lastRatio!==W/H))view.height=mapHeight(span,view.lat)
