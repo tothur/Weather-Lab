@@ -5,15 +5,29 @@ let lastRatio,resortMarkers
 const wrap=x=>((x+180)%360+360)%360-180
 const clamp=(x,low,high)=>Math.max(low,Math.min(high,x))
 
+let mapArea
+function setArea(area){
+ if(mapArea===area)return
+ mapArea=area
+ let label='Custom view'
+ for(const button of $('areas').querySelectorAll('button')){
+  const active=+button.dataset.preset===area
+  button.setAttribute('aria-pressed',active)
+  if(active)label=button.querySelector('span').firstChild.textContent
+ }
+ $('scope').querySelector('b').textContent=label
+ $('scope').setAttribute('aria-label','Map area · '+label)
+}
 function focusPlace(fromMap=false){
  const [,lon,lat]=place
  const span=isResort(place)?7:fromMap&&view.span<40?view.span:inside(lon,lat,1)?29:38
  view={lon,lat,span}
- $('scope').selectedIndex=3
+ $('localArea').textContent=place[0]
+ setArea(3)
  layout.dataset.area=3
 }
-function mapPreset(){
- const area=$('scope').selectedIndex
+function mapPreset(area){
+ setArea(area)
  if(area===3)focusPlace()
  else{
   const [w,s,e,n]=F.bounds[area]
@@ -30,7 +44,7 @@ function mapHeight(span,lat){
 }
 function moveMap(lon,lat,span,height){
  view={lon:wrap(lon),lat:clamp(lat,height/2-90,90-height/2),span,height}
- $('scope').selectedIndex=4
+ setArea(4)
  if(span===360)layout.dataset.area=2
  if(!frame)frame=requestAnimationFrame(draw)
 }
@@ -44,11 +58,14 @@ function navigate(factor,x=.5,y=.5,toX=x,toY=y){
 function setupMap(){
  resortMarkers=F.catalog.filter(isResort)
  const canvas=$('map')
- $('scope').onchange=mapPreset
+ $('scope').disabled=false
+ setupChoice('scope',b=>mapPreset(+b.dataset.preset))
  $('centerMap').onclick=()=>{focusPlace();draw()}
  $('zoomIn').onclick=()=>navigate(1.6)
  $('zoomOut').onclick=()=>navigate(1/1.6)
- new ResizeObserver(regional).observe(canvas)
+ new ResizeObserver(()=>{
+  if(mode==='region'&&(canvas.clientWidth!==mapGrid?.width||canvas.clientHeight!==mapGrid?.height))regional()
+ }).observe(canvas)
  const keys={'+':()=>navigate(1.6),'=':()=>navigate(1.6),'-':()=>navigate(1/1.6),
   Home:()=>$('centerMap').click(),ArrowLeft:()=>navigate(1,.3,.5,.5,.5),ArrowRight:()=>navigate(1,.7,.5,.5,.5),
   ArrowUp:()=>navigate(1,.5,.3,.5,.5),ArrowDown:()=>navigate(1,.5,.7,.5,.5)}
@@ -121,8 +138,25 @@ const scales=[
  [[0,2,5,10,25,50,100,200],['161637','4931b4','2458f5','1cabea','0fd9df','a0fcff','ffe3ff','ff80cc']]
 ]
 let ramp
+const ramps=new Map()
+function layerScale(){
+ return mode==='region'&&L===0?thermal:scales[L]
+}
+// Uneven tick intervals must match the renderer, including on the snow layers.
+function scaleIndex(ticks,v){
+ let k=0
+ while(k<ticks.length-2&&v>ticks[k+1])k++
+ return clamp(k+(v-ticks[k])/(ticks[k+1]-ticks[k]),0,ticks.length-1)
+}
+function positionMark(el,v,label){
+ el.hidden=!Number.isFinite(v)
+ if(el.hidden)return
+ const [ticks]=layerScale()
+ el.style.left=100*scaleIndex(ticks,v)/(ticks.length-1)+'%'
+ el.title=label+' · '+value(v,L)+' '+units[L]
+}
 function prepareLayer(d){
- const [ticks,palette]=mode==='region'&&L===0?thermal:scales[L],n=ticks.length-1
+ const [ticks,palette]=layerScale(),n=ticks.length-1
  const colors=palette.map(v=>v.match(/../g).map(x=>parseInt(x,16)))
  const blend=t=>{
   const k=clamp(Math.floor(t),0,n-1),f=clamp(t-k,0,1)
@@ -136,74 +170,150 @@ function prepareLayer(d){
  $('snowLegend').hidden=L<4
  $('snowLegend').textContent=L===4?'Fresh snow estimate · 100 kg/m³':'Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data'
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
- // Sample the color ramp independently of zoom or forecast day.
- ramp=Array.from({length:256*32},(_,idx)=>{
-  const j=idx/32,v=L===0?(j-140)/2:L===1||L===4?Math.expm1(j/36):L===5?depthCm(Math.expm1(j/27)):j
-  let k=0
-  while(k<n-1&&v>ticks[k+1])k++
-  const t=clamp(k+(v-ticks[k])/(ticks[k+1]-ticks[k]),0,n-.0001)
-  const band=Math.floor(t*2)
-  const [r,g,b]=mode!=='region'&&L===0&&t>5&&t<6 ? (t<=5.5?colors[5]:colors[6]).map((v,m)=>round(v+(1-Math.abs(2*t-11))*([183,228,237][m]-v))):blend(t)
-  return [r,g,b,band]
- })
+ // A single linear lookup in physical units keeps per-pixel rendering cheap.
+ // Use finer steps below 1 mm. Only the displayed color saturates at 50.
+ const totals=L===1||L===4
+ const key=layerScale()
+ ramp=ramps.get(key)
+ if(!ramp){
+  ramp=Array.from({length:totals?5901:256*32},(_,idx)=>{
+   const j=idx/32,v=totals?(idx<=1000?idx/1000:(idx-900)/100):L===0?(j-140)/2:L===5?depthCm(Math.expm1(j/27)):j
+   const t=Math.min(scaleIndex(ticks,v),n-.0001)
+   const [r,g,b]=mode!=='region'&&L===0&&t>5&&t<6 ? (t<=5.5?colors[5]:colors[6]).map((v,m)=>round(v+(1-Math.abs(2*t-11))*([183,228,237][m]-v))):blend(t)
+   return [r,g,b]
+  })
+  ramps.set(key,ramp)
+ }
  rasters=F.bounds.map(([w,s,e,n,nx,ny],j)=>{
-  const raw=atob(d.maps[j]),count=nx*ny
-  return {w,s,e,n,nx,ny,values:Uint8Array.from(raw.slice(L*count,(L+1)*count),c=>c.charCodeAt(0))}
+  if(j===0)return nativeRegion(w,s,e,n)
+  const count=nx*ny
+  // Decode just one plane, even when its byte offset is not a base64 boundary.
+  const start=L*count,skip=start%3
+  const raw=atob(d.maps[j].slice(4*Math.floor(start/3),4*Math.ceil((start+count)/3)))
+  let values
+  if(j===2&&totals&&d.half){
+   const half=atob(d.half[L===1?0:1])
+   const width=nx*2-1,height=ny*2-1
+   values=new Float32Array(width*height)
+   let a=0,b=ny*(nx-1)
+   for(let y=0;y<height;y++){
+    const row=y*width
+    for(let x=0;x<width-1;x++){
+     const code=y%2?half.charCodeAt(b++):x%2?half.charCodeAt(a++):raw.charCodeAt(skip+y/2*nx+x/2)
+     values[row+x]=amount[code]
+    }
+    values[row+width-1]=values[row]
+   }
+   nx=width;ny=height
+  }else{
+   values=totals?new Float32Array(count):new Uint8Array(count)
+   for(let k=0;k<count;k++){
+    const code=raw.charCodeAt(skip+k)
+    values[k]=totals?amount[code]:code
+   }
+  }
+  return {w,s,e,n,nx,ny,values,dx:(nx-1)/(e-w),dy:(ny-1)/(n-s)}
  })
 }
-// Separable cubic B-spline display interpolation, bounded by the local samples.
-// Masked pack depths keep their nearest-node mask. Feather overlapping grids.
-function spline(t){
- const b=t*t,c=b*t
- return [(1-t)**3/6,(4-6*b+3*c)/6,(1+3*t+3*b-3*c)/6,c/6]
+// The coordinate picker already contains every Central European AIFS node
+// plus a one-degree halo. Longitude spacing changes on each latitude ring.
+let rings
+function nativeRegion(w,s,e,n){
+ if(!rings){
+  rings=[]
+  F.coords.forEach(([lon,lat],node)=>{
+   if(lon<w-1||lon>e+1||lat<s-1||lat>n+1)return
+   if(rings.at(-1)?.lat!==lat)rings.push({lat,west:lon,nodes:[]})
+   rings.at(-1).nodes.push(node)
+  })
+  for(const r of rings){
+   r.dx=(r.nodes.length-1)/(F.coords[r.nodes.at(-1)][0]-r.west)
+   r.values=new Float32Array(r.nodes.length)
+  }
+ }
+ for(const r of rings){
+  for(let j=0;j<r.nodes.length;j++){
+   const v=nodeValue(r.nodes[j])
+   r.values[j]=L===0?2*v+140:L===5?(v==null?-1:27*Math.log1p(v*3)):v
+  }
+ }
+ return {w,s,e,n,dy:(rings.length-1)/(rings[0].lat-rings.at(-1).lat)}
+}
+function ringValue(r,lon){
+ const x=(lon-r.west)*r.dx,k=x|0,t=x-k
+ return r.values[k]*(1-t)+r.values[k+1]*t
+}
+function nativeValue(lon,lat,dy){
+ const j=((rings[0].lat-lat)*dy)|0,a=rings[j],b=rings[j+1]
+ const f=(a.lat-lat)/(a.lat-b.lat)
+ if(L===5){
+  const r=f<.5?a:b
+  return r.values[round((lon-r.west)*r.dx)]
+ }
+ return ringValue(a,lon)*(1-f)+ringValue(b,lon)*f
+}
+const amount=Float32Array.from({length:256},(_,j)=>Math.expm1(j/36))
+const missingColor=[145,148,157]
+function mapColor(v){
+ if(v<0)return missingColor
+ return ramp[L===1||L===4?(v<1?round(v*1000):Math.min(5900,900+round(v*100))):round(v*32)]
+}
+// Both projections sample the same nested fields. Interpolate amounts after
+// decoding, keep depth masks discrete and blend only the outer cell at seams.
+function sampleMap(lon,lat){
+ let v=0,remaining=1
+ const local=rasters[0]
+ if(lon>=local.w&&lon<=local.e&&lat>=local.s&&lat<=local.n){
+  const weight=Math.min(1,3*Math.min(lon-local.w,local.e-lon,lat-local.s,local.n-lat))
+  const q=nativeValue(lon,lat,local.dy)
+  if(weight===1||L===5)return q
+  v=weight*q
+  remaining=1-weight
+ }
+ for(let area=1;area<3;area++){
+  if(area===2&&L===0)return v+remaining*lerpWind(i*3*plane,(lon<0?lon+360:lon)*2,(90-lat)*2)
+  const g=rasters[area]
+  if(lon<g.w||lon>g.e||lat>g.n||lat<g.s)continue
+  const x=(lon-g.w)*g.dx,y=(g.n-lat)*g.dy
+  const alpha=area===2?1:Math.min(1,x,y,g.nx-1-x,g.ny-1-y)
+  const a=g.values
+  if(L===5){
+   if(alpha<.5)continue
+   const depth=a[round(y)*g.nx+round(x)]
+   return depth===255?-1:depth
+  }
+  const col=Math.min(x|0,g.nx-2),row=Math.min(y|0,g.ny-2)
+  const k=row*g.nx+col,b=k+g.nx,t=x-col,f=y-row
+  const q=(a[k]*(1-t)+a[k+1]*t)*(1-f)+(a[b]*(1-t)+a[b+1]*t)*f
+  v+=remaining*alpha*q
+  if(alpha===1)return v
+  remaining*=1-alpha
+ }
+ return v
 }
 function field(ctx,width,height,west,north){
  const size=Math.min(1.5,Math.sqrt(1500000/(width*height)),Math.max(1,devicePixelRatio))
- const w=round(width*size),h=round(height*size),field=new Float32Array(w*h)
- for(let area=2;area>=0;area--){
-  const {w:a,s:b,e:c,n:d,nx,ny,values}=rasters[area]
-  if(north<b||north-view.height>d)continue
-  const columns=[]
-  for(let px=0;px<w;px++){
-   const lon=wrap(west+(px+.5)*view.span/w)
-   if(lon<a||lon>c)continue
-   const x=(lon-a)*(nx-1)/(c-a),ix=Math.floor(x)
-   columns.push([px,clamp(ix-1,0,nx-1),ix,Math.min(nx-1,ix+1),Math.min(nx-1,ix+2),...spline(x-ix),Math.min(x,nx-1-x)/3,round(x)])
-  }
-  if(!columns.length)continue
-  const row=new Float32Array(nx)
-  for(let py=0;py<h;py++){
-   const lat=north-(py+.5)*view.height/h
-   if(lat<b||lat>d)continue
-   const y=(d-lat)*(ny-1)/(d-b),iy=Math.floor(y),edge=Math.min(1,y/3,(ny-1-y)/3)
-   const z=spline(y-iy)
-   row.fill(0)
-   for(let j=0;j<4;j++){
-    const start=nx*clamp(iy-1+j,0,ny-1)
-    for(let x=0;x<nx;x++)row[x]+=values[start+x]*z[j]
-   }
-   for(let m=0;m<columns.length;m++){
-    const u=columns[m],idx=py*w+u[0],alpha=area===2?1:Math.min(edge,u[9])
-    let v=row[u[1]]*u[5]+row[u[2]]*u[6]+row[u[3]]*u[7]+row[u[4]]*u[8]
-    if(L===5){
-     const raw=values[round(y)*nx+u[10]]
-     v=raw===255?-1:raw
-    }
-    field[idx]=L===5?(alpha>.5?v:field[idx]):v*alpha+field[idx]*(1-alpha)
-   }
-  }
+ const w=round(width*size),h=round(height*size)
+ const key=[i,L,w,h,width,height,west,north,view.span,view.height].join('/')
+ if(mapGrid?.key===key){
+  ctx.drawImage(mapGrid.base,0,0,width,height)
+  return
  }
- mapGrid={field,w,h,width,height,west,north};const base=document.createElement('canvas');base.width=w;base.height=h
- const cc=base.getContext('2d'),im=cc.createImageData(w,h),pixels=im.data
- const bands=new Int16Array(w)
- for(let row=0;row<h;row++){
-  let last=-1
+ if(mapGrid?.w!==w||mapGrid?.h!==h){
+  const base=document.createElement('canvas')
+  base.width=w;base.height=h
+  mapGrid={w,h,base,field:new Float32Array(w*h),im:new ImageData(w,h)}
+ }
+ Object.assign(mapGrid,{key,width,height,west,north})
+ const {field,base,im}=mapGrid,cc=base.getContext('2d'),pixels=im.data
+ const longitude=Float64Array.from({length:w},(_,x)=>wrap(west+(x+.5)*view.span/w))
+ for(let y=0;y<h;y++){
+  const lat=north-(y+.5)*view.height/h
   for(let x=0;x<w;x++){
-   const j=row*w+x,k=j*4
-   const col=field[j]<0?[165,165,165,-1]:ramp[round(field[j]*32)]
-   const line=L===0&&view.span<55&&((x&&last!==col[3])||(row&&bands[x]!==col[3]))?.33:0
-   for(let m=0;m<3;m++)pixels[k+m]=col[m]*(1-line)+255*line
-   pixels[k+3]=255;bands[x]=last=col[3]
+   const j=y*w+x,k=j*4
+   field[j]=sampleMap(longitude[x],lat)
+   const col=mapColor(field[j])
+   pixels[k]=col[0];pixels[k+1]=col[1];pixels[k+2]=col[2];pixels[k+3]=255
   }
  }
  cc.putImageData(im,0,0);ctx.drawImage(base,0,0,width,height)
@@ -314,6 +424,7 @@ function drawCities(ctx,W,H,dx,dy){
  clearProbe()
 }
 function clearProbe(){
+ $('probeMark').hidden=true
  const c=$('mapCursor');c.getContext('2d').clearRect(0,0,c.width,c.height)
  $('probe').textContent=showFlow?'10 m wind  /  12 UTC':'Move to sample'
 }
@@ -327,9 +438,10 @@ function wireMap(){
   const r=$('map').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
   const {w,h,field,west,north}=mapGrid
   const at=clamp(Math.floor(y/r.height*h),0,h-1)*w+clamp(Math.floor(x/r.width*w),0,w-1)
-  const q=field[at],v=q<0?null:L===0?(q-140)/2:L===1||L===4?Math.expm1(q/36):L===5?depthCm(Math.expm1(q/27)):q
+  const q=field[at],v=q<0?null:L===0?(q-140)/2:L===5?depthCm(Math.expm1(q/27)):q
   const lon=wrap(west+x/r.width*view.span),lat=north-y/r.height*view.height
   const read=v==null?'—':'≈ '+(v>0&&v<.05&&L!==0?'&lt;0.1':one(v))+' '+units[L]
+  positionMark($('probeMark'),v,'Map estimate')
   $('probe').innerHTML='<b>'+read+'</b> &nbsp; '+formatCoords(lon,lat)
   const [c,W,H]=canvasSize($('mapCursor'),1.5)
   c.strokeStyle='#fff9';c.setLineDash([2,3]);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.moveTo(x,0);c.lineTo(x,H);c.stroke()
@@ -375,8 +487,8 @@ function regional(){
  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
  const key=[i,L,night,mode].join('/')
  if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
- const area=$('scope').selectedIndex
- const title=area===3?place[0]:$('scope').value
+ const area=mapArea
+ const title=area===3?place[0]:$('scope').querySelector('b').textContent
  canvas.setAttribute('aria-label',[title,$('scale').textContent,$('valid').textContent].join(' · '))
  const {span,lon}=view
  if(area===3||(area===4&&lastRatio!==W/H))view.height=mapHeight(span,view.lat)
@@ -409,17 +521,20 @@ function regional(){
  drawCities(ctx,W,H,dx,dy)
 }
 function mapValue(city){
- if(L===5)return depthCm(snowWater(city[6],i*4+1,true))
- if(L===4){
-  let total=0
-  for(let j=0;j<4;j++)total+=snowWater(city[6],i*4+j)
-  return total
- }
- if(city===place){
+ if(city===place&&L<4){
   const d=D[i],p=d.points[1]
   return [p[1],d.rain,p[3],p[5]][L]
  }
- const start=(city[6]*F.days.length*4+i*4)*16
+ return nodeValue(city[6])
+}
+function nodeValue(node){
+ if(L===5)return depthCm(snowWater(node,i*4+1,true))
+ if(L===4){
+  let total=0
+  for(let j=0;j<4;j++)total+=snowWater(node,i*4+j)
+  return total
+ }
+ const start=(node*F.days.length*4+i*4)*16
  if(L!==1)return packed.getInt16(start+16+2*[0,1,2,4][L],true)/100
  let rain=0
  for(let j=0;j<4;j++)rain+=packed.getInt16(start+j*16+2,true)**2/1e6

@@ -20,7 +20,7 @@ The city catalog is a filtered and adapted [GeoNames cities15000](https://downlo
 
 Local view centers the map on the selected place. Drag with a mouse, or pan and pinch with two fingers on a touch screen. Expand enables one-finger dragging. Use the target button to return to the selected place. With the map focused, use the arrow keys, +, − and Home. The area menu still offers Central Europe, Europe and World. Day and layer changes preserve the view.
 
-The map uses the same offline forecast grids and Natural Earth boundaries. Zooming enlarges the available data. The background is coarser outside Europe (1° globally), while city values use the nearest AIFS node. Exploring the map does not send coordinates to a server.
+The map uses the same offline forecast grids and Natural Earth boundaries. Zooming enlarges the available data. Both projections use the same nested fields. Global temperature, wind vectors, precipitation and snowfall have 0.5° spacing. Global wind speed, cloud cover and depth have 1° spacing. Finer grids cover Europe. Within Central Europe the renderer reads the packed point series directly, interpolating on each native latitude ring before blending across latitude. City values use the nearest AIFS node. Exploring the map does not send coordinates to a server.
 
 ## Alpine locations
 
@@ -30,15 +30,17 @@ Choose Austria or Switzerland under Ski resorts, or search for a village or ski 
 
 AIFS [snowfall (sf)](https://codes.ecmwf.int/grib/param-db/144) and [snow depth (sd)](https://codes.ecmwf.int/grib/param-db/141) are water equivalents. Each six-hour snowfall value covers the preceding interval. Daily snowfall sums four steps ending at 06, 12, 18 and 00 UTC. Snow depth is instantaneous, sampled at 12 UTC for daily rows and maps. Total precipitation already includes frozen precipitation.
 
-Open the snow row for water equivalents in mm or download the CSV. Physical depths in cm are illustrative estimates. We assume 100 kg/m³ for new snowfall (1 mm water ≈ 1 cm snow) and 300 kg/m³ for the snowpack (3 mm water ≈ 1 cm snow). AIFS does not supply density here. Real snow density, redistribution and melting vary. The snowfall total is not the change in snow depth. Missing depth and very high water equivalents (≥9 m, including the nominal glacier reservoir) are excluded.
+Download the CSV for snow water equivalents in mm. Physical depths in cm are illustrative estimates. We assume 100 kg/m³ for new snowfall (1 mm water ≈ 1 cm snow) and 300 kg/m³ for the snowpack (3 mm water ≈ 1 cm snow). AIFS does not supply density here. Real snow density, redistribution and melting vary. The snowfall total is not the change in snow depth. Missing depth and very high water equivalents (≥9 m, including the nominal glacier reservoir) are excluded.
 
 The snow block uses two little-endian uint16 values per location node per step, in the same order as the main series. Each is 500 times the square root of the water equivalent in mm, rounded, with 65535 reserved for missing data. Map grids append two byte layers, log1p of mm scaled by 36 for snowfall and 27 for snowpack. Depth code 255 represents missing data.
 
+Each day’s optional `half` array supplements the 1° global precipitation and snowfall layers in that order. Each base64 string contains the missing samples of a 721 × 361 grid, first odd columns on even rows, then odd rows without the duplicated last longitude. Both use the same 36 × log1p encoding. Older files fall back to 1°. Both projections decode amounts before bilinear interpolation, retain discrete snowpack masks and blend continuous fields across one cell at each nested boundary. This preserves grid values in the interior, but interpolated amounts are point estimates unsuitable for area totals.
+
 ## Optional environmental forecasts
 
-Choose **Enable** in the six-hour forecast once per browser. [Open-Meteo](https://open-meteo.com/en/docs) provides UV index (preceding hour) and visibility (shown in km or m). [CAMS ENSEMBLE via Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) provides the European Air Quality Index worldwide and PM2.5 and PM10 in µg/m³. These forecasts update separately from local AIFS. The summary uses 12 UTC. Cards and CSV match each six-hour timestamp, with visibility in metres in the CSV. Coverage varies, especially for air quality. Dashes and empty CSV cells indicate missing values.
+Environmental readings are on by default. Change this in **About this forecast**. [Open-Meteo](https://open-meteo.com/en/docs) provides UV index (preceding hour) and visibility (shown in km or m). [CAMS ENSEMBLE via Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) provides the European Air Quality Index worldwide and PM2.5 and PM10 in µg/m³. These forecasts update separately from local AIFS. Cards and CSV match each six-hour timestamp, with visibility in metres in the CSV. Coverage varies, especially for air quality. Dashes and empty CSV cells indicate missing values.
 
-When enabled, the browser sends Open-Meteo the selected catalog coordinates or the approximate AIFS grid point for GPS and entered coordinates. The browser caches up to 80 feed responses by location and forecast cycle. After three hours it tries to refresh on selection or reload, retaining matching cached data on failure. **Disable** clears these responses and stops requests. The morning job still runs entirely locally for inference.
+When enabled, the browser sends Open-Meteo the selected catalog coordinates or the approximate AIFS grid point for GPS and entered coordinates. The browser caches up to 80 feed responses by location and forecast cycle. After three hours it tries to refresh on selection or reload, retaining matching cached data on failure. Turning the setting off clears these responses and stops requests. The morning job still runs entirely locally for inference.
 
 ## Orbital 03
 

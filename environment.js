@@ -3,8 +3,7 @@ const feeds=[
  ['api','forecast',['uv_index','visibility'],16],
  ['air-quality-api','air-quality',['european_aqi','pm2_5','pm10'],7]
 ]
-const envPrompt=$('envNote').textContent,envLabel=$('envTitle').textContent
-let envEnabled=localStorage.environment==='on',envData=[],envRequest,envTimer
+let envEnabled=localStorage.environment!=='off',envData=[],envRequest,envTimer
 const envCache='weather-lab-env:'
 function cacheFeed(key,value){
  try{
@@ -63,30 +62,26 @@ function environmentValues(j){
 }
 function renderEnvironment(){
  document.querySelectorAll('.envFact').forEach(el=>el.remove())
- $('envToggle').textContent=envEnabled?'Disable':'Enable'
- $('envTitle').textContent=envLabel
- $('envParticles').textContent=''
- $('envNote').textContent=envPrompt
+ $('envToggle').checked=envEnabled
+ $('envSource').hidden=!envEnabled
+ $('envNote').textContent=''
  if(!envEnabled)return
  const loading=feeds.some((_,n)=>!envData[n])
  const failed=envData.some(d=>d.failed)
- const [uv,m,aq,pm,pm10]=environmentValues(i*4+1)
  const visibility=v=>v==null?'—':v<1000?round(v)+' m':+(v/1000).toFixed(1)+' km'
- const band=['Good','Fair','Moderate','Poor','Very poor','Extremely poor'][Math.min(5,Math.max(0,Math.ceil(aq/20)-1))]
- $('envTitle').textContent=loading?'Loading UV, visibility & air quality…':
-  '12 UTC · UV '+(uv??'—')+' · Visibility '+visibility(m)+' · EU AQI '+(aq==null?'—':aq+' ('+band+')')
  const times=envData.flatMap(d=>d.time?[d.time]:[])
  const stamp=times.length?'Fetched '+new Date(Math.min(...times)).toISOString().slice(0,16).replace('T',' ')+' UTC · ':''
- $('envParticles').textContent=pm!=null||pm10!=null?'PM2.5 '+(pm??'—')+' · PM10 '+(pm10??'—')+' µg/m³':''
- $('envNote').textContent=(failed?'Refresh failed · ':'')+stamp+(aq==null&&!loading?'Air quality unavailable for this time.':'Gaps shown as —')
+ $('envNote').textContent=(failed?'Refresh failed · ':'')+stamp+(loading?'Updating…':'Gaps shown as —')
  document.querySelectorAll('#hours article dl').forEach((dl,j)=>{
-  const [u,v,a]=environmentValues(i*4+j)
-  const facts=[['UV index',u],['Visibility',visibility(v)],['EU AQI',a]]
+  const [u,v,a,pm,pm10]=environmentValues(i*4+j)
+  const band=['Good','Fair','Moderate','Poor','Very poor','Extremely poor'][Math.min(5,Math.max(0,Math.ceil(a/20)-1))]
+  const aq=a==null||a===0?a:a+' · '+band
+  const facts=[['UV index',u],['Visibility',visibility(v)],['EU AQI',aq],['PM2.5 / PM10',(pm??'—')+' / '+(pm10??'—')]]
   dl.insertAdjacentHTML('beforeend',facts.map(([label,value])=>`<div class="envFact"><dt>${label}</dt><dd>${value??'—'}</dd></div>`).join(''))
  })
 }
-$('envToggle').onclick=()=>{
- envEnabled=!envEnabled
+$('envToggle').onchange=e=>{
+ envEnabled=e.target.checked
  localStorage.environment=envEnabled?'on':'off'
  if(!envEnabled)Object.keys(localStorage).filter(k=>k.startsWith(envCache)).forEach(k=>localStorage.removeItem(k))
  if(D){loadEnvironment();renderEnvironment()}

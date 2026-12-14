@@ -29,7 +29,7 @@ function formatCoords(x,y){
 }
 
 // Interpolate the dot product of the local zenith and Earth-fixed solar direction.
-function solarDay(day,x,y,clock,offset,minute=720){
+function solarDay(day,x,y,clock,offset){
  const zenith=[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]
  const dot=v=>v[0]*zenith[0]+v[1]*zenith[1]+v[2]*zenith[2]
  function altitude(minute){
@@ -58,12 +58,10 @@ function solarDay(day,x,y,clock,offset,minute=720){
   }
   return noon+sign*low
  }
- const rise=edge(-1),set=edge(1)+1
+ const rise=light(noon-720)?noon-720:edge(-1),set=edge(1)+1
  const minutes=peak<=-.833?0:Math.min(1440,set-rise)
- const arc=Array.from({length:81},(_,j)=>altitude(rise+(set-rise)*j/80))
- const fraction=(minute-rise)/(set-rise)
- const position=minutes===1440?(fraction+1)%1:fraction
- return [minutes&&minutes<1440?clock(rise):'—',clock(noon),minutes&&minutes<1440?clock(set):'—',minutes,arc,position,light]
+ const events=minutes>0&&minutes<1440
+ return [events?clock(rise):'—',clock(noon),events?clock(set):'—',minutes,altitude,noon,light]
 }
 // Stored in millimetres of water equivalent. 65535 is a missing sample.
 function snowWater(node,step,depth=false){
@@ -193,8 +191,8 @@ function openPicker(){
 let favorites=[]
 function cityKey(c){return (F.catalog.includes(c)?c[0]:'@')+c[1]+','+c[2]}
 function setupLocations(){
- packed=new DataView(Uint8Array.from(atob(F.series),ch=>ch.charCodeAt(0)).buffer)
- snowPacked=new DataView(Uint8Array.from(atob(F.snow),ch=>ch.charCodeAt(0)).buffer)
+ packed=new DataView(decodeBytes(F.series).buffer)
+ snowPacked=new DataView(decodeBytes(F.snow).buffer)
  delete F.snow
  if(snowPacked.byteLength!==F.coords.length*F.days.length*4*4)throw Error('Incomplete snow data')
  delete F.series

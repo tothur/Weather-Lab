@@ -2,10 +2,10 @@
 @font-face{font-family:Plex;src:url(fonts/plex.woff2);font-weight:500;font-display:swap}
 *{box-sizing:border-box}
 button,select,input{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;border-radius:0}
-button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{cursor:pointer;touch-action:manipulation}
 button{display:inline-flex;align-items:center;justify-content:center;gap:.45em;transition:background .15s,color .15s}
 button:disabled{opacity:.32;cursor:default}
-button:not(:disabled):hover,summary:hover,a:hover{color:var(--heat)}
+button:not(:disabled):hover,a:hover{color:var(--heat)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .glyph,.weather{width:1.28em;height:1.28em;vertical-align:middle;flex-shrink:0}
 .glyph{stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -15,7 +15,6 @@ h2{font-size:clamp(22px,2.1vw,36px)}
 h3{font-size:clamp(20px,1.65vw,30px)}
 p{font-size:14px;line-height:1.55;color:var(--muted);margin:14px 0}
 a{color:inherit;text-underline-offset:3px}
-.region span{position:absolute;right:8px;pointer-events:none}
 select{appearance:none;height:100%;padding:0 31px 0 12px;color-scheme:light}
 .map-tools{display:grid;gap:8px}
 .map-tools button{width:36px;height:36px;background:#fffdf6f7;display:flex}
@@ -34,11 +33,11 @@ select{appearance:none;height:100%;padding:0 31px 0 12px;color-scheme:light}
 .heading{gap:2.4vw;padding:clamp(16px,1.28vw,28px) 0}
 .nav{margin-left:auto;gap:4px}
 .nav button,.dates button{height:36px;min-width:38px;font-size:17px}
-#snowChart,#download,#envToggle{font-weight:600;font-size:15px;gap:7px}
+#snowChart,#download{font-weight:600;font-size:15px;gap:7px}
 #snowChart{padding:0 1em;margin-right:.75vw;border-right:1px solid var(--rule)}
 #snowChart[aria-pressed=true]{color:var(--heat)}
-#play,#envToggle{background:var(--ink);color:var(--paper);width:48px}
-#play:hover,#envToggle:hover{background:var(--accent);color:black}
+#play{background:var(--ink);color:var(--paper);width:48px}
+#play:hover{background:var(--accent);color:black}
 #play .glyph{width:18px;fill:currentColor;stroke-width:2.7px}
 .legendLine{display:flex;gap:2.2vw;font-size:clamp(12px,.97vw,17px)}
 .legendLine span{display:flex;align-items:center;gap:.65em}
@@ -74,10 +73,6 @@ article dl{margin-top:16px}
 article dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 article dd{font-weight:610;font-variant-numeric:tabular-nums}
 article dt{color:var(--muted)}
-#environment{padding-top:16px;border-top:1px solid var(--rule);display:flex;gap:16px;justify-content:space-between;align-items:center}
-#envTitle{font-size:18px}
-#environment p{margin:4px 0}
-#envToggle{width:auto;padding:10px 22px}
 .scroll{overflow:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:clamp(13px,1vw,17px);font-variant-numeric:tabular-nums}
 td,th{text-align:left;padding:13px 10px}
@@ -94,8 +89,6 @@ td svg{margin-right:5px}
 .range i{display:block;height:100%;background:var(--ink)}
 .selected .range i{background:var(--accent)}
 .snowCell span,.secondary-icon{display:none}
-footer{padding:26px 0 50px;display:flex;gap:15px;justify-content:space-between;font-size:13px;line-height:1.7}
-footer strong{font:720 20px Inter,Arial,sans-serif;letter-spacing:-.04em}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 dialog{background:var(--paper);color:var(--ink);width:min(540px,94vw);max-height:90svh;padding:24px;border:0}
 dialog::backdrop{background:#10101088}
@@ -116,7 +109,6 @@ header,.brand,.actions,nav,.row,.month,.transport,.atlasFoot,.globeTools,#extra,
 .row,.month,.analysisTitle{justify-content:space-between}
 header{height:var(--head);gap:1.55vw;position:relative;z-index:2}
 .brand{font-size:clamp(25px,2.1vw,48px);font-weight:690;letter-spacing:-.045em;gap:.45em;white-space:nowrap}
-#orbitMark{width:1.75em;height:1.15em}
 nav{position:absolute;left:48.6%;transform:translateX(-50%);gap:clamp(18px,2.8vw,60px)}
 nav button{font-size:clamp(15px,1.21vw,26px);height:40px;font-weight:530;letter-spacing:-.018em;position:relative;color:var(--muted)}
 nav button[aria-pressed=true]{color:var(--ink)}
@@ -127,7 +119,7 @@ nav button[aria-pressed=true]:after{transform:none}
 .actions{padding-left:1.1vw;border-left:1px solid var(--rule);gap:.5vw}
 .actions button,.globeTools button{width:34px;height:34px}
 .actions svg,.globeTools svg{width:22px;height:22px;stroke-width:1.65}
-.layout{display:grid;grid-template-columns:20.8% minmax(0,1fr) 23%;gap:1.72vw;height:max(640px,calc(100svh - var(--head)));max-height:73vw;padding:1.2vh 0 3.2vh}
+.layout{display:grid;grid-template-columns:20.8% minmax(0,1fr) 23%;gap:1.72vw;height:max(640px,calc(100svh - var(--head) - 36px));max-height:73vw;padding:1.2vh 0 3.2vh}
 .timeplot,#summary,.atlas{min-width:0;display:flex;flex-direction:column;min-height:0}
 .timeplot,#summary{padding-top:2.6vh}
 .month{margin-bottom:3.3vh;align-items:baseline}
@@ -175,8 +167,7 @@ nav button[aria-pressed=true]:after{transform:none}
 .layout[data-mode=region] .atlas{padding:2.6vh 0 0}
 .layout[data-mode=region] .atlasFoot{padding:2.8vh 1vw 1vh}
 .viewport{overflow:hidden}
-.region,.map-tools{position:absolute;top:10px;right:10px;color:#0c0d12}
-.region{left:10px;right:auto;display:flex;align-items:center;height:36px;background:#fff;font-size:14px}
+.map-tools{position:absolute;top:10px;right:10px;color:#0c0d12}
 .wide{display:block;max-height:none}
 .wide #summary,.wide .timeplot{display:none}
 .wide .atlas{height:100%}
@@ -207,31 +198,23 @@ h1{font-size:inherit}
 #more{font-size:clamp(14px,4.9cqw,25px);height:30px}
 #more span{transform:rotate(45deg);display:flex}
 #more svg{width:1.04em;height:1.04em}
-.analysis,footer{display:none}
+.analysis{display:none}
 body.detail .layout{display:none}
-body.detail .analysis,body.detail footer{display:block}
-body.detail footer{display:flex}
+body.detail .analysis{display:block}
 .analysisTitle{padding:4vh 0 3vh;align-items:flex-end;border-bottom:1px solid var(--rule)}
 #change{font-size:clamp(40px,6.5vw,120px);font-weight:590;letter-spacing:-.045em;line-height:1.14;text-align:left}
 .titleDay{padding-bottom:0}
 #dateDetail{color:var(--accent)}
 .heading{padding:21px 0}
-#snowInfo{padding:24px 0;border-bottom:1px solid var(--rule)}
-summary{display:flex;align-items:center;gap:20px}
-summary b{color:var(--accent)}
-summary .glyph{margin-right:8px}
-.snowNotes{color:var(--muted)}
-footer{color:var(--muted)}
-#envToggle{color:var(--paper)}
 #graph svg text{font-size:13px}
 #wind button,#graph svg text{font-variant-numeric:tabular-nums}
 #tooltip{background:var(--ink);color:var(--paper)}
-article dt,.eyebrow,footer,p{color:var(--muted)}
+article dt,.eyebrow,p{color:var(--muted)}
 #results button{overflow-wrap:anywhere}
 dialog{border:1px solid var(--rule)}
 dialog::backdrop{background:#000a}
 @media(min-width:1000px) and (max-height:740px){
- .layout{height:max(615px,calc(100svh - var(--head)));padding-top:0;padding-bottom:2vh}
+ .layout{height:max(615px,calc(100svh - var(--head) - 36px));padding-top:0;padding-bottom:2vh}
  #summary,.timeplot{padding-top:1.6vh}
  #tabs button{height:clamp(39px,6.2svh,48px)}
  #reading{font-size:min(49cqw,18vh);height:min(44cqw,16vh)}
@@ -288,7 +271,6 @@ dialog::backdrop{background:#000a}
  .legendLine{order:3;flex-basis:100%}
  .pair{grid-template-columns:1fr}
  #suntext,#windtext{font-size:12px}
- body.detail footer{display:grid}
 }
 @media(max-width:740px){
  :root{--gutter:16px;--head:auto}
@@ -359,10 +341,8 @@ dialog::backdrop{background:#000a}
  article time small{font-size:10px}
  article .weather{width:20px}
  .condition,.water{font-size:14px}
- #environment{display:grid;gap:12px}
  #detail,#download{font-size:12px}
- summary{gap:10px;font-size:12px}
- p,footer{font-size:13px}
+ p{font-size:13px}
  dialog{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -682,7 +662,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 :root{--display:Orbit,Inter,sans-serif;--paper:#050609;--accent:#deff2b;--muted:#a9b0c1;--rule:#393e48}
 .brand{font:650 clamp(17px,1.5vw,36px)/1 var(--display);text-transform:uppercase;letter-spacing:-.043em;gap:.55em}
 .brand em{font-weight:320;font-style:normal}
-#orbitMark{width:2.1em;height:1.4em}
+#orbitMark{width:1.87em;height:1.87em;flex:none}
 nav{gap:2.35vw}
 nav button{font:500 clamp(12px,.95vw,18px)/1 var(--display);text-transform:uppercase;letter-spacing:.015em;gap:.58em}
 nav sup{font:500 .78em/1 var(--mono);position:relative;top:-.37em}
@@ -753,10 +733,6 @@ nav button:after{bottom:1px;height:2px}
 .layout[data-mode=region] .atlas{grid-area:atlas;padding:0}
 .layout[data-mode=region] #summary{grid-area:summary;padding-top:1.8vh}
 .layout[data-mode=region] .maphead{display:flex;align-items:center;gap:1.1vw;height:clamp(35px,5vh,58px);font-size:clamp(11px,.84vw,16px);color:var(--ink);padding-bottom:10px}
-.maphead .region{position:relative;inset:auto;color:var(--ink);background:none;width:auto;height:32px;display:inline-flex;font:460 clamp(13px,1.05vw,19px) var(--display);text-transform:none;letter-spacing:-.02em}
-.maphead select{width:auto;padding:0 12px 0 0;background:none;color:var(--ink);border:0}
-.maphead option{color:#111;background:white}
-.maphead .region span{right:0;font-size:12px}
 #probe{flex:1;font-size:inherit;color:var(--muted);white-space:nowrap;letter-spacing:0;padding-left:1.1vw;border-left:1px solid var(--rule)}
 #probe b{color:var(--ink);font-weight:500}
 .maphead button{font:inherit;text-transform:uppercase;letter-spacing:.04em;height:32px;padding:0 .2em;align-items:center;color:var(--muted);gap:.6em}
@@ -801,7 +777,6 @@ nav button:after{bottom:1px;height:2px}
 @media(max-width:740px){
  .layout[data-mode=region]{display:flex;gap:0;padding-top:0}
  .layout[data-mode=region] .maphead{padding:0;height:40px;gap:14px}
- .maphead .region{margin-right:auto;font-size:13px}
  #probe{display:none}
  .layout[data-mode=region] .legend{display:block}
  .layout[data-mode=region] .caption{display:flex;margin-bottom:6px;font-size:10px}
@@ -827,7 +802,6 @@ nav button:after{bottom:1px;height:2px}
 }
 @media(max-width:740px){
  .layout[data-mode=region] .maphead{gap:9px;font-size:10px}
- .maphead .region{font-size:11px}
  .maphead button{gap:4px;padding:0}
  #freeze:before{width:7px}
 }
@@ -880,13 +854,14 @@ nav button:after{bottom:1px;height:2px}
 .analysis .heading{padding:2.8vh 0}
 .analysis .heading h2{font-size:clamp(18px,1.85vw,46px);letter-spacing:-.052em;font-weight:470}
 #hours{gap:2.6vw}
-#hours article{border-top:1px solid var(--rule);padding:16px 0 0}
+#hours article{border-top:1px solid var(--rule);padding:6px 0 0}
 #hours .selected{border-color:var(--accent);box-shadow:inset 0 1px var(--accent)}
 #hours .selected time,#hours .selected .reading{color:var(--accent)}
 #hours time{font-weight:450;font-size:clamp(18px,1.48vw,35px)}
 #hours time small{font:500 .68em var(--mono);letter-spacing:0}
-#hours .reading{font-size:clamp(28px,3vw,75px);font-weight:370;letter-spacing:-.032em;margin:12px 0 4px}
-#hours dl div{font-size:clamp(12px,1vw,19px)}
+#hours .reading{font-size:clamp(28px,3vw,75px);font-weight:370;letter-spacing:-.032em;margin:6px 0 2px}
+#hours dl{margin-top:9px}
+#hours dl div{padding:4px 0;font-size:clamp(12px,1vw,19px)}
 #hours dd,td{font-variant-numeric:tabular-nums}
 #hours dd{font-weight:530}
 #days .range i{border-radius:0;background-image:linear-gradient(90deg,var(--blue),var(--accent))}
@@ -928,7 +903,7 @@ nav button:after{bottom:1px;height:2px}
  #graph #chart text{font-size:9px}
  .board #graph{height:clamp(350px,48vh,460px);flex:none}
  .sourceRow,#periodText{font-size:clamp(9px,2.45vw,12px);letter-spacing:-.045em}
- #hours{gap:18px 4vw}
+ #hours{gap:12px 4vw}
  #hours .reading{font-size:7.7vw}
  #hours dl div{font-size:clamp(10px,2.85vw,14px)}
  .analysis .heading h2{font-size:clamp(14px,3.9vw,22px)}
@@ -953,10 +928,27 @@ nav button:after{bottom:1px;height:2px}
 #hours .condition,#hours .water{font-size:clamp(13px,1.14vw,22px)}
 #hours .weather{height:1.9em;width:1.9em}
 #hours article{display:grid;grid-template-rows:auto auto auto auto auto 1fr}
-#hours .condition{margin-bottom:4px}
+#hours .condition{margin-bottom:2px}
 #hours .water{font:500 clamp(12px,.97vw,21px) var(--mono);letter-spacing:-.035em}
-@media(min-width:1000px){
+@media(min-width:600px){
  #hours{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:999px){
+ #hours{gap:0 1.6vw}
+ #hours article{grid-row:span 6;grid-template-rows:subgrid}
+ #hours .reading{font-size:clamp(23px,3.6vw,32px)}
+ #hours .condition,#hours .water{font-size:13px;margin-right:0}
+ #hours dl div{font-size:clamp(11px,1.45vw,12px)}
+ #hours dl dd{gap:3px}
+ #hours .weather{width:22px;height:22px}
+ #hours .utc{font-size:11px}
+}
+@media(min-width:600px) and (max-width:740px){
+ #hours dl div{flex-direction:column;gap:2px}
+ #hours dl dd{font-size:12px}
+ #hours time{font-size:16px}
+}
+@media(min-width:1000px){
  #clockFace{margin:1.25vh auto}
  .dial{justify-content:space-between}
  #stationPos{margin-bottom:auto}
@@ -988,7 +980,12 @@ body{--cloud:#c5adff}body.light{--cloud:#7359aa}
 .pair{display:grid;grid-template-columns:1fr 1.65fr;gap:3vw;padding:26px 0;border-bottom:1px solid var(--rule)}
 .pair h3{display:flex;align-items:center;gap:8px;font:450 16px var(--display)}
 .pair section{min-width:0}
-#sun svg{max-height:135px}
+#sun{margin-top:12px}
+.solarEvents{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4px;color:var(--muted);font:500 10px/1.35 var(--mono);text-transform:uppercase}
+.solarEvents span:nth-child(2){text-align:center}
+.solarEvents span:last-child{text-align:right}
+.solarEvents b{display:block;color:var(--ink);font:500 13px var(--mono);letter-spacing:-.03em}
+#wind{margin-top:12px}
 #wind{display:flex;gap:0}
 #wind button{flex:1;min-width:0}
 #wind button[aria-pressed=true]{color:var(--accent)}
@@ -1072,3 +1069,125 @@ body{--cloud:#c5adff}body.light{--cloud:#7359aa}
  [data-mode=orb] .transport button:not(#today,#play){width:clamp(31px,9vw,42px)}
  [data-mode=orb] .transport{gap:1vw}
 }
+
+/* A shared reading mark for the maps and the noon temperature ranges. */
+#bar,.range div{position:relative;overflow:visible}
+#stationMark,.noon,#probeMark{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+#stationMark,.noon{background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+#stationMark{width:12px;height:12px;border:2px solid var(--ink);background:var(--paper);box-shadow:0 0 0 1.5px var(--paper);z-index:1}
+#probeMark{width:2px;height:15px;background:white;box-shadow:0 0 0 1px #050609;border-radius:0;pointer-events:none}
+#ticks{color:var(--muted);font-variant-numeric:tabular-nums}
+#ticks span:before{left:0}
+#valid{white-space:nowrap;letter-spacing:0}
+#tabs button svg{opacity:.75}
+#tabs button:is(:hover,:focus-visible,[aria-pressed=true]) svg{opacity:1}
+#tabs button[aria-pressed=true]{border-color:var(--accent)}
+#tabs button[aria-pressed=true] b{font-weight:525}
+#extra{font-variant-numeric:tabular-nums}
+#more{justify-content:space-between}
+#more span{transition:transform .18s ease-out}
+#more:hover span{transform:translate(2px,-2px)}
+#theme:focus-visible,.map-tools button:focus-visible{outline-offset:-2px}
+#choose:focus-visible,#tabs button:focus-visible,#more:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+#graph #tooltip{top:12%;min-width:174px;padding:12px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-top:2px solid var(--accent);font-size:12px;line-height:1.55}
+#tooltip small{letter-spacing:.035em;text-transform:uppercase;font-size:11px}
+#graph #tooltip b{display:block;color:var(--accent);font:440 21px/1.3 var(--display);letter-spacing:-.04em;margin:4px 0 9px}
+#tooltip span{display:flex;justify-content:space-between;gap:14px;color:var(--muted)}
+#tooltip strong{color:var(--ink);font-weight:500;white-space:nowrap}
+#graph:has(#tooltip:not([hidden])):after{background:var(--ink);opacity:.5}
+#hourTabs button:focus-visible{outline-offset:-2px}
+#hours .hourPick{min-height:36px}
+.ledger table{border-spacing:0;border-collapse:separate}
+.ledger th,.ledger td{text-align:right}
+.ledger :is(th,td):nth-child(-n+2),.ledger th:nth-child(4){text-align:left}
+.ledger th{font:500 clamp(10px,.8vw,15px)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--rule)}
+.ledger td:not(:first-child,:nth-child(2)){font:500 clamp(12px,.94vw,17px) var(--mono);letter-spacing:-.025em}
+.ledger :is(th,td):first-child{z-index:1;border-right:1px solid var(--line);padding-left:10px}
+.ledger td:first-child button{display:grid;grid-template-columns:3ch auto;gap:12px;font:500 .9em var(--mono);text-transform:uppercase}
+.ledger #days td:first-child button span{font-size:1em;text-align:left;text-transform:none}
+.ledger tr.selected td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.ledger .range{min-width:120px}
+.range div{height:4px}
+.range .noon{width:7px;height:7px}
+.selected .noon{background:var(--accent)}
+.ledger .scroll,#results{scrollbar-color:var(--rule) var(--paper);scrollbar-width:thin}
+/* Location search and model notes */
+dialog{padding:clamp(18px,2.1vw,36px);width:min(580px,94vw);overscroll-behavior:contain}
+dialog .row:first-child{border-bottom:1px solid var(--rule);padding-bottom:12px}
+dialog h2{font:490 clamp(20px,2vw,32px) var(--display);letter-spacing:-.05em}
+dialog h3{font:450 16px var(--display);letter-spacing:-.03em}
+dialog p{font-size:14px;line-height:1.55}
+dialog .row:first-child button{color:var(--muted);font:300 28px Inter,sans-serif}
+.searchLine{display:flex;align-items:center;gap:12px;color:var(--muted);border-bottom:1px solid var(--rule)}
+.searchLine:focus-within{color:var(--accent);border-bottom-color:currentColor}
+.searchLine #search{margin:0;border:0;outline:none;color:var(--ink);font:500 clamp(16px,1.3vw,20px) Inter,sans-serif;letter-spacing:-.025em;caret-color:var(--accent)}
+#search::placeholder{color:var(--muted)}
+.pickerActions{margin:10px 0 0}
+.pickerActions button,.resort-links button{min-height:38px;text-decoration:none;font-size:14px;letter-spacing:-.02em}
+.pickerActions button .glyph{color:var(--accent)}
+.resort-links{border-block:1px solid var(--line);gap:18px}
+.resort-links strong{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+#message:empty{display:none}
+#results{margin-top:12px;overscroll-behavior:contain}
+#results button{padding:14px 8px;gap:16px;border-color:var(--line);font-size:17px;font-weight:540;letter-spacing:-.035em}
+#results button:first-child{border-top:0}
+#results button:is(:hover,:focus-visible){background:var(--focus);color:var(--accent);outline-offset:-2px}
+#results small{color:var(--muted);font-size:11px;letter-spacing:0;flex-shrink:0;max-width:52%}
+@media(max-width:740px){
+ .map-tools button{width:37px;height:37px}
+ .actions button,.globeTools button{min-height:38px}
+ #stationMark{width:10px;height:10px}
+ #ticks{font-size:clamp(9px,2.45vw,12px)}
+ #valid{font-size:clamp(9px,2.35vw,11px)}
+ #more{min-height:44px}
+ #hourTabs button{min-height:38px}
+ #graph #tooltip{min-width:150px;padding:9px;font-size:11px}
+ .ledger td,.ledger th{padding:12px 7px}
+ .ledger td:first-child button{display:flex;flex-direction:column;align-items:start;gap:2px}
+ .ledger .range{min-width:84px}
+ #picker p{font-size:12px}
+ #picker button:not(#closePicker){font-size:13px}
+ #picker #results button{font-size:15px;min-height:48px}
+ #results small{font-size:10px;overflow-wrap:normal}
+ .resort-links{gap:9px}
+}
+@media(max-width:480px){
+ #picker #results button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 8px}
+ #results small{max-width:100%;text-align:left}
+}
+
+.envSetting{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#envToggle{width:18px;height:18px;accent-color:var(--accent);flex:none}
+#hours .envFact dd{white-space:normal;text-align:right}
+
+/* Map extent and appearance controls */
+.choice{position:relative;flex:none}
+.choice [aria-expanded=true],#scope:hover{color:var(--accent)}
+#scope{display:flex;gap:8px;color:var(--ink);font:460 clamp(13px,1.05vw,19px) var(--display);letter-spacing:-.03em;text-transform:none;padding:0}
+#scope b{font-weight:inherit}
+#scope span:first-child{color:var(--accent)}
+#scope span:last-child{font-size:11px}
+#scope[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+#probe{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.choices{position:absolute;top:calc(100% + 5px);z-index:6;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-top:2px solid var(--accent);width:min(290px,calc(100vw - 32px));padding:0 14px;max-height:65svh;overflow:auto;box-shadow:0 14px 28px #0002;text-align:left}
+#themes{right:0;width:210px}
+.choices strong,.choices small{display:block;color:var(--muted);font:500 11px/1.35 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+.choices strong{padding:12px 0;letter-spacing:.1em}
+.choice .choices button{display:flex;align-items:center;justify-content:start;text-align:left;width:100%;height:auto;min-height:46px;gap:12px;padding:11px 3px;border-top:1px solid var(--line);font:450 14px/1.4 var(--display);letter-spacing:-.025em;text-transform:none;color:var(--ink);outline-offset:-2px}
+.choice .choices button[aria-pressed=true],.choice .choices button:hover{color:var(--accent)}
+.choices button[aria-pressed=true]:after{content:'';margin-left:auto;background:currentColor;width:6px;height:6px;flex:none;border-radius:50%}
+.choices button>span{min-width:0}
+#areas small{margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choices .glyph{width:20px;height:20px;stroke-width:1.55}
+#theme path{stroke-width:1.65}
+#theme:has(+ #themes [data-theme=auto][aria-pressed=true]) path{fill:currentColor;fill-rule:evenodd}
+.notice{border-top:1px solid var(--line);padding:10px 0;text-align:center;color:var(--muted);font:480 clamp(11px,.87vw,14px)/1.4 Inter,sans-serif;letter-spacing:0}
+.notice a{color:var(--ink);font-weight:600}
+.notice a:hover{color:var(--accent)}
+@media(max-width:740px){
+ .maphead .choice{margin-right:auto}
+ #scope{font-size:11px;gap:5px;height:38px}
+ #scope span svg{display:inline-block}
+ .notice{font-size:12px;text-wrap:balance;padding:14px 0}
+}
+@media(max-width:375px){#scope span:first-child{display:none}}

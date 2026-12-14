@@ -1,19 +1,22 @@
 const name='weather-lab-orbital-03'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- await c.addAll(['./','style.css','locations.js','map.js','environment.js','app.js','globe.js','forecast.js','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','icon.svg','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','lines.json','forecast.gz'])
+ await c.addAll(['./','style.css','locations.js','map.js','environment.js','app.js','globe.js','forecast.js','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','favicon.svg?v=4','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','manifest.webmanifest','lines.json','forecast.gz'])
  await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil(clients.claim())
 self.onfetch=e=>{
  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
- e.respondWith((async()=>{
- const c=await caches.open(name)
- try{
- const r=await fetch(e.request,{cache:'no-cache'})
- if(!r.ok)throw Error()
- await c.put(e.request,r.clone())
- return r
- }catch{return await c.match(e.request)||Response.error()}
- })())
+ // Deliver the network response immediately, keeping the worker alive for
+ // the offline copy. A storage quota error must not discard a fresh run.
+ const cache=caches.open(name)
+ const network=fetch(e.request,{cache:'no-cache'}).then(response=>{
+  if(!response.ok)throw Error('Network response '+response.status)
+  return response
+ })
+ e.waitUntil(network.then(response=>{
+  const copy=response.clone()
+  return cache.then(c=>c.put(e.request,copy))
+ }).catch(()=>{}))
+ e.respondWith(network.catch(async()=>await (await cache).match(e.request)||Response.error()))
 }

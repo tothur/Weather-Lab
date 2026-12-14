@@ -49,6 +49,11 @@ def grid(w,s,e,n,nx,ny):
  return first[k]+np.rint(np.linspace(w,e,nx)%360*count[k]/360).astype(int)%count[k]
 bounds=[[8,44,26,54,65,37],[-26,32,55,72,220,121],[-180,-90,180,90,361,181]]
 grids=[grid(*b) for b in bounds]
+# Add only the interleaved half-degree samples. Integer degrees already
+# live in the global grid. Keep the original three rasters for older clients.
+fine=grid(-180,-90,180,90,721,361)
+assert np.array_equal(fine[::2,::2],grids[2])
+extra=np.concatenate([fine[::2,1::2].ravel(),fine[1::2,:-1].ravel()])
 location=EarthLocation.from_geodetic(19.04,47.498)
 def sun(date):
  times=Time(date)+np.arange(1440)*u.minute
@@ -101,7 +106,10 @@ for j in range(15):
   vals=np.stack([fields[0][g]*2+140,36*np.log1p(rain[g]),fields[2][g],fields[3][g],
                  36*np.log1p(snowfall[g]),np.where(np.isnan(depth),255,27*np.log1p(depth))])
   maps.append(base64.b64encode(vals.round().clip(0,255).astype('uint8')).decode())
- days.append(dict(date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
+ # Separate strings allow decoding only the selected layer and day.
+ half=[base64.b64encode(np.rint(36*np.log1p(a[extra])).clip(0,255).astype('uint8')).decode()
+       for a in (rain,snowfall)]
+ days.append(dict(half=half,date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
 payload=json.dumps(dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
  catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
  series=base64.b64encode(series.tobytes()).decode()),allow_nan=False,separators=(',',':')).encode()

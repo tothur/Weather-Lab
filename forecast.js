@@ -17,6 +17,8 @@ function renderReport(){
   if(article){
    article.classList.toggle('selected',j===sampleHour)
    article.querySelector('button').setAttribute('aria-pressed',j===sampleHour)
+   if(article.dataset.formatted)return
+   article.dataset.formatted='1'
    const cols=article.querySelectorAll('dd'),q=d.points[j]
    cols[2].innerHTML=arrow(q)+dir(q)
    for(const [k,v,color] of [[3,parseFloat(humidity(q)),'var(--blue)'],[4,q[5],'var(--cloud)']]){
@@ -83,11 +85,17 @@ $('snowChart').onclick=()=>{
  hideReading()
  if(D)plot()
 }
-let margin=32
+let margin=32,chartCache
 function plot(){
+ if(mode!=='report')return
  const graph=$('graph'),w=graph.clientWidth,h=graph.clientHeight
  if(!D||!w||!h)return
  const small=w<615,thin=w<445,n=4*i+sampleHour
+ const key=[w,h,night,snowMode].join('/')
+ if(chartCache?.data===all&&chartCache.key===key){
+  chartCache.select(n)
+  return
+ }
  margin=thin?44:small?56:78
  const end=w-(thin?6:11),u=(end-margin)/all.length,top=thin?35:50,z=round(h*.49),rainBase=round(h*.635),cloudTop=round(h*.66),cloudH=round(h*.051),windTop=round(h*.75),windBase=round(h*.855),prTop=round(h*.89),bot=h-6
  const X=k=>margin+(k+.5)*u
@@ -112,12 +120,12 @@ function plot(){
   }
   return v.map((y,k)=>y==null?'':v[k-1]==null?'M'+X(k)+' '+y:'C'+(X(k-1)+u/3)+' '+(v[k-1]+slope(k-1)/3)+' '+(X(k)-u/3)+' '+(y-slope(k)/3)+' '+X(k)+' '+y).join(' ')
  }
- svg+=rect(margin+i*4*u,0,u*4,h,'var(--focus)')
+ svg+='<rect id="dayShade" width="'+u*4+'" height="'+h+'" fill="var(--focus)"/>'
  D.forEach((d,k)=>{
-  const x=margin+(k*4+2)*u,color=k===i?a:ink
+  const x=margin+(k*4+2)*u
   svg+=path('M'+(x-u*2)+' 0 V'+h,line)
-  if(!thin)svg+=label(x,12,local(d,{weekday:'short'}).toUpperCase(),k===i?a:grey,'middle','week')
-  svg+=label(x,thin?17:33,d.date.slice(8),color,'middle','dayNum')
+  if(!thin)svg+=label(x,12,local(d,{weekday:'short'}).toUpperCase(),grey,'middle','week')
+  svg+=label(x,thin?17:33,d.date.slice(8),ink,'middle','dayNum')
  })
  svg+=path('M'+end+' 0 V'+h,line)
  svg+=label(0,thin?17:33,'UTC',grey)
@@ -156,19 +164,44 @@ function plot(){
   if(k%4===1&&p[3]>=.5)svg+='<g transform="translate('+x+' '+(windTop-3)+') rotate('+(p[4]+180)+') scale('+(thin?.72:1)+')">'+path('M0 7 V-7 M-4 -2 L0 -7 L4 -2',ink,1.55)+'</g>'
  })
  svg+=path(curve(pressure,P),ink,1.5)
- svg+=path('M'+X(n)+' '+(top-9)+' V'+h,a,1.15,.88)
- svg+='<path d="M'+(X(n)-5)+' '+(top-10)+' h10 l-5 7z" fill="'+a+'"/>'
- if(temp[n]!=null)svg+=dot(X(n),Y(temp[n]),a,5.5)
- svg+=dot(X(n),P(pressure[n]),a,4.3)
- $('chart').setAttribute('viewBox','0 0 '+w+' '+h)
- $('chart').innerHTML=svg
- graph.setAttribute('aria-valuenow',n+1)
- graph.setAttribute('aria-valuetext',reportText(n).replace(/<[^>]+>/g,' '))
+ const chart=$('chart')
+ chart.setAttribute('viewBox','0 0 '+w+' '+h)
+ chart.innerHTML=svg+'<g id="sampleCursor"></g>'
  graph.style.setProperty('--dx',u+'px')
+ // Only the selection changes while scrubbing through a location's run.
+ const days=chart.querySelectorAll('.dayNum'),weeks=chart.querySelectorAll('.week')
+ let previous=-1
+ function select(index){
+  if(previous===index)return
+  const day=Math.floor(index/4),old=Math.floor(previous/4)
+  if(day!==old){
+   if(old>=0){
+    days[old].style.fill=ink
+    if(!thin)weeks[old].style.fill=grey
+   }
+   days[day].style.fill=a
+   if(!thin)weeks[day].style.fill=a
+   $('dayShade').setAttribute('x',margin+day*4*u)
+  }
+  previous=index
+  const x=X(index)
+  $('sampleCursor').innerHTML=path('M'+x+' '+(top-9)+' V'+h,a,1.15,.88)+
+   '<path d="M'+(x-5)+' '+(top-10)+' h10 l-5 7z" fill="'+a+'"/>'+
+   (temp[index]==null?'':dot(x,Y(temp[index]),a,5.5))+dot(x,P(pressure[index]),a,4.3)
+  graph.setAttribute('aria-valuenow',index+1)
+  graph.setAttribute('aria-valuetext',reportText(index).replace(/<[^>]+>/g,' ').replaceAll('&lt;','<'))
+ }
+ chartCache={data:all,key,select}
+ select(n)
 }
 function reportText(n){
  const d=D[Math.floor(n/4)],p=all[n]
- return '<small>'+local(d)+' · '+hh(n%4)+' UTC</small><br><b>'+deg(p[1])+'C</b> &nbsp; '+mm(p[2])+'<br>'+dir(p)+' · '+round(p[5])+'% cloud<br>'+round(p[6])+' hPa'+(snowMode?'<br>Snow '+snowText(p[9])+' · Depth '+snowText(depthCm(p[10]),true):'')
+ const readings=snowMode?
+  [['Snowfall',snowText(p[9])],['Depth',snowText(depthCm(p[10]),true)]]:
+  [['Precip.',mm(p[2])]]
+ readings.push(['Wind',dir(p)],['Cloud',round(p[5])+'%'],['Pressure',round(p[6])+' hPa'])
+ return '<small>'+local(d)+' · '+hh(n%4)+':00 UTC</small><b>'+one(p[1])+' °C</b>'+
+  readings.map(([key,v])=>'<span>'+key+' <strong>'+v+'</strong></span>').join('')
 }
 function hideReading(){$('tooltip').hidden=true}
 {
@@ -182,15 +215,18 @@ function hideReading(){$('tooltip').hidden=true}
   const n=clamp(labels?4*Math.floor(x/4)+1:Math.floor(x),0,all.length-1)
   if(select){if(n!==i*4+sampleHour)go(n);else stop();return}
   if(e.pointerType==='touch')return
+  if(!tip.hidden&&tip.dataset.sample===String(n))return
+  tip.dataset.sample=n
   tip.innerHTML=reportText(n);tip.hidden=false
   const at=margin+u*(n+.5)
   g.style.setProperty('--cursor',at+'px')
-  tip.style.left=(at+tip.offsetWidth+20>box.width?at-tip.offsetWidth-12:at+12)+'px'
+  tip.style.left=clamp(at+tip.offsetWidth+20>box.width?at-tip.offsetWidth-12:at+12,0,box.width-tip.offsetWidth)+'px'
  }
  g.onpointerdown=e=>{if(e.button===0){g.setPointerCapture(e.pointerId);hideReading();inspect(e,true)}}
  g.onpointermove=e=>inspect(e,g.hasPointerCapture(e.pointerId))
  g.onpointerleave=g.onpointercancel=g.onblur=hideReading
  g.onkeydown=e=>{
+  if(e.key==='Escape')return hideReading()
   const n=i*4+sampleHour,k={Home:0,End:all.length-1,ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n+4,ArrowDown:n-4}[e.key]
   if(k!=null){e.preventDefault();go(clamp(k,0,all.length-1))}
  }
