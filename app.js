@@ -74,6 +74,45 @@ function mini(j){
  if(j===1||j===4)bars=a.map((v,n)=>v==null?'':'<path d="M'+x(n)+' 24 V'+y(v)+'" stroke="currentColor" stroke-width="3"/>').join('')
  return '<svg viewBox="0 0 100 28" aria-hidden="true">'+(bars?bars+'<path d="M4 24 H96" stroke="currentColor" opacity=".3"/>':'<path d="'+t+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>')+(a[i]==null?'':'<circle cx="'+x(i)+'" cy="'+y(a[i])+'" r="3" fill="currentColor"/>')+'</svg>'
 }
+// All map fields are keyed to the UTC calendar, including daily totals.
+function dayAnchor(days,now=new Date()){
+ const date=now.toISOString().slice(0,10)
+ const index=days.findIndex(d=>d.date===date)
+ if(index>=0)return {index,label:'Today',current:true}
+ const before=date<days[0].date
+ return {index:before?0:days.length-1,label:before?'First':'Last',current:false}
+}
+function syncToday(){
+ if(!D)return
+ const {index,label,current}=dayAnchor(D)
+ const control=$('today')
+ control.disabled=false
+ control.querySelector('span').textContent=label
+ const date=local(D[index])
+ control.title=(current?'Today':'Today outside run · '+label+' day')+' · '+date+' UTC (T)'
+ control.setAttribute('aria-label',current?'Today':'Go to '+label.toLowerCase()+' available day')
+ for(const [j,button] of Array.from($('daylist').children).entries()){
+  if(current&&index===j)button.setAttribute('aria-current','date')
+  else button.removeAttribute('aria-current')
+ }
+}
+function returnToday(){
+ if(!D)return
+ pick(dayAnchor(D).index)
+}
+function updateEdges(){
+ const strip=$('spine')
+ strip.classList.toggle('earlier',strip.scrollLeft>1)
+ strip.classList.toggle('later',strip.scrollLeft+strip.clientWidth<strip.scrollWidth-1)
+}
+function revealDay(){
+ const list=$('spine'),button=$('daylist').children[i]
+ if(mode!=='orb'||!compactDays.matches||!button||!list.clientWidth||list.scrollWidth<=list.clientWidth)return
+ const left=button.offsetLeft-list.scrollLeft
+ if(left<0||left+button.offsetWidth>list.clientWidth){
+  list.scrollLeft=button.offsetLeft+(button.offsetWidth-list.clientWidth)/2
+ }
+}
 let lastDays
 function instrument(d,p){
  const v=samples(d),num=value(v[L],L)
@@ -99,13 +138,21 @@ function instrument(d,p){
   D.forEach((day,j)=>{
    const a=day.points.map(p=>p[1]),el=document.createElement('button')
    const low=one(Math.min(...a)),high=one(Math.max(...a))
-   el.innerHTML='<span>'+local(day,{weekday:'short'})+' <b>'+day.date.slice(8)+'</b></span><span>'+low+' <em>/</em> '+high+'</span>'
+   el.innerHTML='<span>'+local(day,{weekday:'short'})+' <b>'+day.date.slice(8)+'</b></span><span><i>'+low+'</i><em> / </em><i>'+high+'</i></span>'
    el.setAttribute('aria-label',local(day)+' · '+low+' to '+high+' °C')
    el.onclick=()=>pick(j)
+   el.title=local(day,{weekday:'short',day:'numeric',month:'short'})+' UTC · '+low+' / '+high+' °C'
    $('daylist').append(el)
   })
  }
- Array.from($('daylist').children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ $('dateNumber').textContent=d.date.slice(8)
+ $('weekday').textContent=local(d,{weekday:'long'})
+ $('calendarMonth').textContent=local(d,{month:'short',year:'numeric'})+' · UTC'
+ Array.from($('daylist').children).forEach((el,j)=>{
+  el.setAttribute('aria-pressed',i===j)
+  el.tabIndex=i===j?0:-1
+ })
+ revealDay()
  $('mobileDate').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})
  fitText();chronograph();updateSolarClock()
 }
@@ -121,28 +168,51 @@ function chronograph(){
  if(!D)return
  const setup=canvasSize($('trace'))
  if(!setup)return
- const [c,w,h]=setup,mobile=mode==='region'||matchMedia('(max-width:999px)').matches,step=(mobile?w:h)/D.length
+ const [c,w,h]=setup,mobile=horizontalDays(),step=(mobile?w:h)/D.length
+ const globeView=mode==='orb'
  const ink=night?'#f3f5ff':'#181b23',neon=night?'#e1ff29':'#435e00'
  const X=t=>6+(mobile?h-12:w-12)*(t-lo)/(hi-lo)
  const Y=t=>t*step
- if(mobile){
+ if(globeView){
+  // The range under each day's trace is the min/max of its four samples.
+  D.forEach((day,j)=>{
+   const temps=day.points.map(p=>p[1])
+   const low=X(Math.min(...temps)),high=X(Math.max(...temps))
+   const center=Y(j+.5)
+   c.fillStyle=j===i?(mobile?(night?'#deff2b24':'#47640020'):'#0002'):(night?'#bac8ff24':'#34456722')
+   if(mobile){
+    if(j===i)c.fillRect(j*step,0,step,h)
+    c.fillStyle=night?'#bac8ff24':'#34456722'
+    c.fillRect(center-step*.24,h-high,step*.48,Math.max(1,high-low))
+   }else c.fillRect(low,center-step*.21,Math.max(1,high-low),step*.42)
+  })
+ }
+ if(mobile&&!globeView){
   c.font='500 10px Plex,monospace';c.fillStyle=night?'#ced4df':'#37405c'
   c.fillText(hi+'°',1,10);c.fillText(lo+'°',1,h-2)
  }
- const move=(fn,x,y)=>mobile?c[fn](y,h-x):c[fn](x,y)
- $('domain').innerHTML=[lo,(hi+lo)/2,hi].map(x=>'<b>'+x+'°</b>').join('')
+ const xy=(x,y)=>mobile?[y,h-x]:[x,y]
+ $('domain').innerHTML=[lo,hi].map(x=>'<b>'+x+'°</b>').join('')
  c.lineWidth=.8
  c.strokeStyle=night?'#5c606d':'#adaeb5';c.setLineDash([1,4])
  for(let n=0;n<=4;n++){
   c.beginPath();const x=X(lo+n*(hi-lo)/4)
-  move('moveTo',x,0);move('lineTo',x,Y(D.length));c.stroke()
+  c.moveTo(...xy(x,0));c.lineTo(...xy(x,Y(D.length)));c.stroke()
  }
  c.setLineDash([])
  c.lineWidth=1.6;c.lineJoin='round';c.lineCap='round'
- c.beginPath();all.forEach((p,j)=>move(j?'lineTo':'moveTo',X(p[1]),Y((j+1)/4)))
- c.strokeStyle=ink;c.stroke()
+ const trace=new Path2D()
+ all.forEach((p,j)=>trace[j?'lineTo':'moveTo'](...xy(X(p[1]),Y((j+1)/4))))
+ c.strokeStyle=ink;c.stroke(trace)
+ if(globeView&&!mobile){
+  c.save();c.beginPath();c.rect(0,i*step,w,step);c.clip()
+  c.strokeStyle=night?'#080a11':'#fff';c.lineWidth=2;c.stroke(trace);c.restore()
+ }
  const x=X(D[i].points[1][1]),y=Y(i+.5)
- c.beginPath();c.fillStyle=neon;c.strokeStyle='#10131b';c.lineWidth=1.5
+ c.beginPath()
+ c.fillStyle=globeView&&!mobile?(night?'#050609':'#fff'):neon
+ c.strokeStyle=globeView&&!mobile?neon:(night?'#10131b':'white')
+ c.lineWidth=1.5
  c.arc(mobile?y:x,mobile?h-x:y,4.6,0,2*Math.PI);c.fill();c.stroke()
 }
 function switchView(next){
@@ -156,31 +226,56 @@ function switchView(next){
  if(next!=='region')expand(false)
  window.scrollTo(0,0)
  if(!D)return
- fitText();chronograph();draw();renderReport();plot();updateSolarClock()
+ fitText();chronograph();revealDay();draw();renderReport();plot();updateSolarClock()
 }
+const compactDays=matchMedia('(max-width:999px)')
+const horizontalDays=()=>mode==='region'||compactDays.matches
 function wire(){
+ $('today').onclick=returnToday
+ $('spine').onscroll=updateEdges
 
  const label=document.createElement('span');label.id='mobileDate';$('play').before(label)
  const el=$('spine')
  const move=e=>{
-  const box=el.getBoundingClientRect()
-  const t=(mode==='region'||matchMedia('(max-width:999px)').matches)?(e.clientX-box.left)/box.width:(e.clientY-box.top)/box.height
+  const box=$('daylist').getBoundingClientRect()
+  const t=horizontalDays()?(e.clientX-box.left)/box.width:(e.clientY-box.top)/box.height
   const day=clamp(Math.floor(t*D.length),0,D.length-1)
   if(i!==day)pick(day);else stop()
  }
- el.onpointerdown=e=>{if(e.button===0&&D){el.setPointerCapture(e.pointerId);dragDay=true;move(e)}}
+ el.onpointerdown=e=>{
+  if(e.button!==0||!D||!e.isPrimary)return
+  // Leave native scrolling and taps to the phone's date strip.
+  if(mode==='orb'&&compactDays.matches&&e.target.closest('button'))return
+  el.setPointerCapture(e.pointerId);dragDay=true;move(e)
+ }
  el.onpointermove=e=>{if(dragDay)move(e)}
  el.onpointercancel=el.onlostpointercapture=el.onpointerup=()=>{if(dragDay){dragDay=false;draw()}}
  for(const n of ['orb','region','report'])$(n).onclick=()=>switchView(n)
  $('more').onclick=()=>switchView('report')
  $('change').onclick=openPicker
  document.addEventListener('keydown',e=>{
-  if(!D||$('picker').open||$('about').open||['graph','map','earth','scope','grip'].includes(e.target.id)||e.altKey||e.ctrlKey||e.metaKey)return
+  if(!D||$('picker').open||$('about').open||e.altKey||e.ctrlKey||e.metaKey)return
+  if(mode==='orb'&&e.key.toLowerCase()==='t'){
+   e.preventDefault();returnToday()
+   if($('daylist').contains(e.target))$('daylist').children[i].focus({preventScroll:true})
+   return
+  }
+  if(['graph','map','earth','scope','grip'].includes(e.target.id))return
+  if(mode!=='report'&&$('daylist').contains(e.target)){
+   const n={Home:0,End:D.length-1,ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i-1,ArrowDown:i+1}[e.key]
+   if(n!=null){
+    e.preventDefault();pick(clamp(n,0,D.length-1))
+    $('daylist').children[i].focus({preventScroll:true})
+   }
+   return
+  }
   const delta={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1}[e.key]
   if(mode!=='report'&&delta){e.preventDefault();pick(clamp(i+delta,0,D.length-1))}
  })
  new ResizeObserver(()=>{fitText();chronograph()}).observe($('summary'))
- new ResizeObserver(()=>{chronograph();fitText()}).observe($('trace'))
+ const redrawCalendar=new ResizeObserver(()=>{chronograph();revealDay();updateEdges();fitText()})
+ redrawCalendar.observe($('trace'))
+ redrawCalendar.observe($('spine'))
  wireReport();wireMap();setupGlobe()
 }
 function theme(){
@@ -200,6 +295,7 @@ $('closeAbout').onclick=()=>$('about').close()
 let solarTimer
 function updateSolarClock(){
  if(D&&mode==='report')renderDial()
+ syncToday()
  clearTimeout(solarTimer)
  if(!place||document.hidden)return
  const now=Date.now(),[,x,y,timeZone]=place
@@ -285,7 +381,7 @@ async function init(){
  const span=first.date.slice(0,7)!==last.date.slice(0,7)
  document.querySelector('.month h2').textContent=span?local(first,{month:'short'})+'–'+local(last,{month:'short'}):local(first,{month:'long'})
  document.querySelector('.month span').textContent=first.date.slice(0,4)
- $('daylist').style.setProperty('--days',count)
+ $('spine').style.setProperty('--days',count)
  $('sampleCount').textContent=count*4+' samples / 6 h / UTC'
  $('graph').setAttribute('aria-valuemax',count*4)
  wire()
@@ -309,6 +405,7 @@ async function init(){
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
  }
+ i=dayAnchor(F.days).index
  selectPlace(F.catalog[0]);route()
 }
 function buildDays(){

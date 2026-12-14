@@ -1001,3 +1001,74 @@ body{--cloud:#c5adff}body.light{--cloud:#7359aa}
  #grip::-webkit-slider-thumb{appearance:none;width:2px;height:44px;background:var(--rule)}
  #grip::-moz-range-thumb{width:2px;height:44px;background:var(--rule);border:0}
 }
+
+/* Globe calendar. One vertical UTC day per trace interval on large screens. */
+.calendarDate,#today,[data-mode=orb] .month{display:none}
+[data-mode=orb] .timeplot{container-type:inline-size}
+[data-mode=orb] #today{
+ display:inline-flex;align-items:center;width:auto;gap:.55em;margin-right:auto;
+ color:var(--ink);font:500 clamp(11px,.94vw,19px) var(--display);letter-spacing:-.025em
+}
+[data-mode=orb] #today svg{width:1.55em;height:1.55em;color:var(--accent);stroke-width:1.8}
+[data-mode=orb] #today:hover,[data-mode=orb] .transport button:not(#play):enabled:hover{color:var(--accent)}
+[data-mode=orb] .transport{gap:clamp(3px,3cqw,20px)}
+[data-mode=orb] #daylist button{cursor:pointer;transition:background-color .12s,color .12s}
+[data-mode=orb] #daylist button:hover{background:var(--focus)}
+[data-mode=orb] #daylist button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+[data-mode=orb] #daylist button[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:transparent}
+[data-mode=orb] #daylist button:before{display:none}
+[data-mode=orb] #daylist button[aria-current=date]:after{
+ content:'';position:absolute;left:2.1%;width:5px;height:5px;border-radius:50%;background:var(--accent)
+}
+[data-mode=orb] #daylist button[aria-current=date][aria-pressed=true]:after{background:currentColor}
+@media(min-width:1000px){
+ [data-mode=orb] .calendarDate{display:flex;align-items:center;gap:5cqw;margin:0 0 clamp(12px,2.7vh,36px)}
+ #dateNumber{font:400 min(25cqw,8.6vh)/.94 var(--display);letter-spacing:-.056em}
+ .calendarDate b{display:block;font:480 min(6.6cqw,2.35vh)/1.2 var(--display);letter-spacing:-.046em}
+ .calendarDate span{display:block;margin-top:.42em;color:var(--muted);font:500 clamp(10px,4.35cqw,21px)/1.2 var(--mono);letter-spacing:.015em;text-transform:uppercase}
+ [data-mode=orb] .axis{grid-template-columns:31% 34% 35%;font-size:clamp(9px,3.8cqw,17px);margin-bottom:1vh;letter-spacing:0}
+ [data-mode=orb] .axis>span:first-child{padding-left:4.7cqw}
+ [data-mode=orb] #trace{left:31%;width:34%}
+ [data-mode=orb] #daylist button{padding:0 2cqw 0 5.9cqw}
+ [data-mode=orb] #daylist button>span:first-child{width:26%;align-items:center;justify-content:flex-end;flex-direction:row-reverse;gap:2.2cqw;font-size:clamp(10px,4.35cqw,21px);color:var(--muted)}
+ [data-mode=orb] #daylist button>span:first-child b{width:2.38ch;text-align:center;color:var(--ink);font:485 clamp(13px,min(5.75cqw,2.2vh),28px) var(--display);letter-spacing:-.055em}
+ [data-mode=orb] #daylist button>span:nth-child(2){width:35%;display:flex;justify-content:space-between;font-size:clamp(10px,4.6cqw,22px);letter-spacing:-.055em}
+ #daylist i{font-style:normal}
+ [data-mode=orb] #daylist i:first-child{color:var(--muted);text-align:right;width:44%}
+ [data-mode=orb] #daylist em{display:none}
+ [data-mode=orb] #daylist button[aria-pressed=true] span:first-child b,
+ [data-mode=orb] #daylist button[aria-pressed=true] :is(span,i){color:inherit}
+ [data-mode=orb] .axis>span:last-child{display:flex;justify-content:space-between;padding:0 2cqw 0 4cqw;white-space:nowrap}
+ [data-mode=orb] .transport{padding:2vh 0 .45vh}
+ [data-mode=orb] .transport button:not(#play,#today){width:13cqw}
+ [data-mode=orb] #play{width:min(20cqw,6.1vh)}
+}
+@media(max-width:999px){
+ [data-mode=orb] .timeplot{flex-direction:column-reverse;position:relative}
+ [data-mode=orb] .axis{display:block;position:absolute;left:0;bottom:58px;width:30px;margin:0;font:500 10px var(--mono)}
+ [data-mode=orb] .axis>span:not(#domain){display:none}
+ [data-mode=orb] #domain{height:58px;flex-direction:column-reverse}
+ [data-mode=orb] #domain:after{content:"°C";position:absolute;top:22px;left:0}
+ [data-mode=orb] .transport{padding:6px 0 9px;gap:clamp(1px,1.3vw,12px)}
+ [data-mode=orb] #today{height:42px;font-size:clamp(11px,3vw,14px)}
+ [data-mode=orb] #mobileDate{order:-1;font:475 clamp(12px,3.35vw,19px) var(--display);letter-spacing:-.035em;margin-right:auto;white-space:nowrap}
+ [data-mode=orb] #spine{
+  --width:max(100%,calc(44px * var(--days)));--start:black;--end:black;
+  height:116px;margin-left:30px;touch-action:auto;overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  mask-image:linear-gradient(to right,var(--start),black 6%,black 94%,var(--end))
+ }
+ [data-mode=orb] #spine.earlier{--start:transparent}
+ [data-mode=orb] #spine.later{--end:transparent}
+ [data-mode=orb] #trace{height:58px;width:var(--width);touch-action:pan-y;pointer-events:auto}
+ [data-mode=orb] #daylist{position:absolute;bottom:0;left:0;width:var(--width);height:54px}
+ [data-mode=orb] #daylist button{scroll-snap-align:start;flex:1;align-items:center;padding:0;border-top:1px solid var(--line)}
+ [data-mode=orb] #daylist button>span:first-child{font-size:10px;gap:2px}
+ [data-mode=orb] #daylist button>span:first-child b{font-size:14px}
+ [data-mode=orb] #daylist button[aria-current=date]:after{left:8%;top:7px;width:4px;height:4px}
+}
+@media(max-width:740px){
+ [data-mode=orb] .axis{bottom:66px}
+ [data-mode=orb] #spine{--width:calc(max(44px,13.3333%) * var(--days))}
+ [data-mode=orb] .transport button:not(#today,#play){width:clamp(31px,9vw,42px)}
+ [data-mode=orb] .transport{gap:1vw}
+}
