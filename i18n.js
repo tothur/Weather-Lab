@@ -53,8 +53,9 @@ const hungarian={
  'Local times relative to the selected UTC date. Precipitation, snowfall and solar energy cover the preceding six hours. Snow depths are estimates.':'Az időpontok helyi idő szerint értendők. A napeltolódás a kiválasztott UTC-dátumhoz viszonyít. A csapadék, a friss hó és a besugárzás az előző hat órára vonatkozik. A hóvastagság becsült érték.',
  'PM2.5 and PM10 in µg/m³.':'A PM2,5 és a PM10 koncentrációja µg/m³-ben.',
  'Village forecast without elevation correction. Conditions on the slopes may differ.':'Az előrejelzés a településre vonatkozik, magassági korrekció nélkül. A sípályákon eltérő lehet az időjárás.',
- 'Experimental forecast. Always follow official forecasts and warnings':'Kísérleti előrejelzés. Mindig a hivatalos előrejelzéseket és figyelmeztetéseket kövesd',
- '— in Hungary,':'– Magyarországon a','Close':'Bezárás',
+ 'Weather Lab is an experimental weather dashboard. Regular updates are not guaranteed. Always consult forecasts reviewed by meteorologists and follow':'A Weather Lab egy kísérleti időjárási dashboard, aminek rendszeres frissítése nem garantált. Mindig meteorológusok által ellenőrzött előrejelzésekből tájékozódj, és kövesd a',
+ 'HungaroMet’s official weather warnings':'HungaroMet hivatalos veszélyjelzéseit',
+ 'Close':'Bezárás',
  'City, ski resort or coordinates':'Település, síterep vagy koordináták','Use my location':'Saját helyzetem','Save favorite':'Kedvencekhez adás','Remove favorite':'Törlés a kedvencekből',
  'Any point from 44–54° N, 8–26° E, plus major cities worldwide. Exact GPS coordinates stay on this device.':'A 44–54° északi szélesség és a 8–26° keleti hosszúság közötti terület bármely pontját, illetve a világ nagyvárosait választhatod. A pontos GPS-koordináták a készülékeden maradnak.',
  'Ski resorts':'Síterepek','Austria':'Ausztria','Switzerland':'Svájc',
@@ -113,8 +114,6 @@ for(const attr of ['aria-label','title','placeholder']){
 function translatePage(){
  document.documentElement.lang=hu?'hu':'en'
  for(const update of translations)update()
- const official=document.querySelector('.notice a')
- official.href=official.href.replace(/met\.hu\/(en\/)?/,'met.hu/'+(hu?'':'en/'))
  const picker=document.getElementById('language')
  picker.firstChild.textContent=hu?'HU':'EN'
  picker.title=tr('Language')

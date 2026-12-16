@@ -1181,14 +1181,14 @@ dialog .row:first-child button{color:var(--muted);font:300 28px Inter,sans-serif
 .choices .glyph{width:20px;height:20px;stroke-width:1.55}
 #theme path{stroke-width:1.65}
 #theme:has(+ #themes [data-theme=auto][aria-pressed=true]) path{fill:currentColor;fill-rule:evenodd}
-.notice{border-top:1px solid var(--line);padding:10px 0;text-align:center;color:var(--muted);font:480 clamp(11px,.87vw,14px)/1.4 Inter,sans-serif;letter-spacing:0}
+.notice{text-wrap:balance;border-top:1px solid var(--line);padding:10px 0;text-align:center;color:var(--muted);font:480 clamp(11px,.87vw,14px)/1.4 Inter,sans-serif;letter-spacing:0}
 .notice a{color:var(--ink);font-weight:600}
 .notice a:hover{color:var(--accent)}
 @media(max-width:740px){
  .maphead .choice{margin-right:auto}
  #scope{font-size:11px;gap:5px;height:38px}
  #scope span svg{display:inline-block}
- .notice{font-size:12px;text-wrap:balance;padding:14px 0}
+ .notice{font-size:12px;padding:14px 0}
 }
 @media(max-width:375px){#scope span:first-child{display:none}}
 
@@ -1199,11 +1199,9 @@ dialog .row:first-child button{color:var(--muted);font:300 28px Inter,sans-serif
 #language .glyph{width:13px;height:13px}
 #languages{right:0;width:165px}
 #languages button{font-family:Inter,sans-serif;font-weight:550}
-html[lang=en] .notice [lang=hu]{display:none}
 html[lang=hu] #tabs button>span{letter-spacing:-.03em}
 html[lang=hu] #hours dl div{gap:4px}
 html[lang=hu] #hours dd{white-space:normal;text-align:right}
-html[lang=hu] .notice{font-size:11px}
 html[lang=hu] #themes{width:246px}
 @media(min-width:741px){
  header nav{left:45%;gap:2vw}
