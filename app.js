@@ -547,7 +547,7 @@ async function init(){
   const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
   const start=Date.parse(D[0].date+'T00:00Z')
   const rows=all.map((p,j)=>[new Date(start+21600000*(j+1)).toISOString(),...p.slice(1,9),
-   p[9].toFixed(4),p[10]?.toFixed(4),p[9].toFixed(2),depthCm(p[10])?.toFixed(2),...environmentValues(j)].join(','))
+   p[9]?.toFixed(4),p[10]?.toFixed(4),p[9]?.toFixed(2),depthCm(p[10])?.toFixed(2),...environmentValues(j)].join(','))
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([[header,...rows].join('\n')],{type:'text/csv'}))
   a.download=(F.catalog.includes(place)?place[0]:place[2].toFixed(3)+'_'+place[1].toFixed(3))+'-'+F.cycle+'.csv'
