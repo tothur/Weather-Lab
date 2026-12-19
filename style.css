@@ -1227,3 +1227,9 @@ html[lang=hu] #themes{width:246px}
  .actions>button,#theme{width:29px}
  #language{min-width:35px;font-size:12px}
 }
+
+#delayNotice:not([hidden]){padding:7px 12px;text-align:center;background:var(--ink);color:var(--paper);font:500 13px/1.4 var(--mono)}
+
+.atlas.waiting canvas,.atlas.waiting .legend,.atlas.waiting #probe{visibility:hidden}
+#mapStatus:not(:empty){position:absolute;top:45%;width:100%;text-align:center;color:var(--muted);font:500 13px var(--mono)}
+#saveOffline{padding:10px 12px;border:1px solid var(--rule);border-radius:8px}

@@ -64,7 +64,7 @@ function setupMap(){
  $('zoomIn').onclick=()=>navigate(1.6)
  $('zoomOut').onclick=()=>navigate(1/1.6)
  new ResizeObserver(()=>{
-  if(mode==='region'&&(canvas.clientWidth!==mapGrid?.width||canvas.clientHeight!==mapGrid?.height))regional()
+  if(mode==='region'&&(canvas.clientWidth!==mapGrid?.width||canvas.clientHeight!==mapGrid?.height))draw()
  }).observe(canvas)
  const keys={'+':()=>navigate(1.6),'=':()=>navigate(1.6),'-':()=>navigate(1/1.6),
   Home:()=>$('centerMap').click(),ArrowLeft:()=>navigate(1,.3,.5,.5,.5),ArrowRight:()=>navigate(1,.7,.5,.5,.5),
@@ -156,7 +156,7 @@ function positionMark(el,v,label){
  el.style.left=100*scaleIndex(ticks,v)/(ticks.length-1)+'%'
  el.title=label+' · '+value(v,L)+' '+units[L]
 }
-function prepareLayer(d){
+function prepareLayer(){
  const [ticks,palette]=layerScale(),n=ticks.length-1
  const colors=palette.map(v=>v.match(/../g).map(x=>parseInt(x,16)))
  const blend=t=>{
@@ -170,7 +170,8 @@ function prepareLayer(d){
  $('scale').textContent=hu?['Hőmérséklet 2 m-en (°C)',hours+' órás csapadék (mm)','Szél 10 m-en (km/h)','Felhőzet (%)','Friss hó (cm / '+hours+' óra)','Becsült hóvastagság (cm)'][L]:['2 m temperature (°C)','24 h precipitation (mm)','10 m wind (km/h)','Cloud cover (%)','Est. 24 h snowfall (cm)','Est. snow depth (cm)'][L].replace('24 h',currentFrame?'6 h':'24 h')
  $('valid').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC())
  $('streams').title=$('flow').title=(hu?'Szél 10 m-en · ':'10 m wind flow · ')+mapUTC()
- const source=currentFrame||d
+ if(dailyFallback&&!currentFrame)$('valid').textContent+=(hu?' · Napi nézet':' · Daily fallback')
+ const source=activeMap()
  $('snowLegend').hidden=L<4
  $('snowLegend').textContent=L===4?tr('Fresh snow estimate · 100 kg/m³'):tr('Snowpack estimate · 300 kg/m³ · Grey indicates unavailable data')
  Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===L))
@@ -275,7 +276,7 @@ function sampleMap(lon,lat){
   remaining=1-weight
  }
  for(let area=1;area<3;area++){
-  if(area===2&&L===0)return v+remaining*lerpWind(mapBase(),(lon<0?lon+360:lon)*2,(90-lat)*2)
+  if(area===2&&L===0)return v+remaining*lerpWind(0,(lon<0?lon+360:lon)*2,(90-lat)*2)
   const g=rasters[area]
   if(lon<g.w||lon>g.e||lat>g.n||lat<g.s)continue
   const x=(lon-g.w)*g.dx,y=(g.n-lat)*g.dy
@@ -344,10 +345,10 @@ function surface(ctx,W,H,west,north,dx,dy){
  isotherm(ctx,W,H)
  if(!showFlow||dragDay)return
  // Project the same instantaneous east/north velocities used on the globe.
- const base=mapBase(),velocity=(x,y)=>{
+ const velocity=(x,y)=>{
   const lat=north-y/dy,lon=((west+x/dx+720)%360)*2
   if(Math.abs(lat)>89.5)return [0,0]
-  const u=(lerpWind(base+plane,lon,(90-lat)*2)-128)/2,v=(lerpWind(base+plane*2,lon,(90-lat)*2)-128)/2
+  const u=(lerpWind(plane,lon,(90-lat)*2)-128)/2,v=(lerpWind(plane*2,lon,(90-lat)*2)-128)/2
   const a=u/Math.cos(lat*rad),b=-v*dy/dx,z=Math.hypot(a,b)
   const speed=Math.hypot(u,v)
   if(z<.2)return [0,0]
@@ -438,7 +439,7 @@ function wireMap(){
  $('streams').onclick=()=>{$('streams').setAttribute('aria-pressed',showFlow=!showFlow);draw()}
  $('map').addEventListener('pointerleave',clearProbe)
  $('map').addEventListener('pointermove',e=>{
-  if(!mapGrid||e.buttons||e.pointerType==='touch'||innerWidth<741)return
+  if(!activeMap()||!mapGrid||e.buttons||e.pointerType==='touch'||innerWidth<741)return
   const r=$('map').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
   const {w,h,field,west,north}=mapGrid
   const at=clamp(Math.floor(y/r.height*h),0,h-1)*w+clamp(Math.floor(x/r.width*w),0,w-1)
@@ -490,7 +491,7 @@ function regional(){
  const ctx=canvas.getContext('2d')
  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
  const key=[mapKey(),L,night,mode].join('/')
- if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
+ if(key!==layerKey){prepareLayer();layerKey=key}
  const area=mapArea
  const title=area===3?placeName(place):$('scope').querySelector('b').textContent
  canvas.setAttribute('aria-label',[title,$('scale').textContent,$('valid').textContent].join(' · '))

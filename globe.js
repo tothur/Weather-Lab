@@ -6,10 +6,19 @@ function orient(city){
 }
 function draw(){
  if(!D)return
+ if(mode!=='report'&&!activeMap()){
+  cancelAnimationFrame(loop)
+  resumeWind=null
+  frame=0
+  mapStatus(hu?'Térkép betöltése…':'Loading map…')
+  if((!following||dailyFallback)&&!dragDay)requestDay(i)
+  return
+ }
+ mapStatus()
  if(mode==='region'){cancelAnimationFrame(loop);regional();return}
  if(mode!=='orb'){cancelAnimationFrame(loop);return}
  const key=[mapKey(),L,night,mode].join('/')
- if(key!==layerKey){prepareLayer(D[i]);layerKey=key}
+ if(key!==layerKey){prepareLayer();layerKey=key}
  globe(dragDay)
 }
 function setupGlobe(){
@@ -68,7 +77,7 @@ function setupGlobe(){
  reduced.addEventListener('change',draw)
 }
 function lerpWind(base,x,y){
- const field=currentFrame?currentFrame.wind:weather
+ const field=activeMap().wind
  const a=x|0,b=Math.min(359,y|0),j=base+720*b+a,k=a===719?j-719:j+1,t=x-a,f=y-b
  return (field[j]*(1-t)+field[k]*t)*(1-f)+(field[j+720]*(1-t)+field[k+720]*t)*f
 }
@@ -77,7 +86,7 @@ function globe(fast=false){
  cancelAnimationFrame(loop)
  resumeWind=null
  const target=$('earth'),w=target.clientWidth,h=target.clientHeight
- if(!w||!h||!weather||!rasters)return
+ if(!w||!h||!activeMap()||!rasters)return
  globeWidth=w;globeHeight=h
  const position=[w,h,...origin].join('/')
  const ratio=fast ? .68 : clamp(1250/Math.min(w,h),1,2)
@@ -86,7 +95,7 @@ function globe(fast=false){
  const cx=w/2,cy=h/2,R=Math.floor(Math.min(w/2-(w<460?9:40),h/2-9))
  globeCenter=[cx,cy];globeRadius=R
  const s=Math.sin(origin[1]*rad),q=Math.cos(origin[1]*rad)
- const A=mapBase(),n=Math.floor(R*ratio)*2
+ const n=Math.floor(R*ratio)*2
  if(n<4)return
  const texture=document.createElement('canvas');texture.width=texture.height=n
  const tc=texture.getContext('2d'),im=tc.createImageData(n,n),pix=im.data
@@ -188,7 +197,7 @@ function globe(fast=false){
    const X=(u*grid-cx)/R,Y=(cy-v*grid)/R
    if(X*X+Y*Y>.9998)continue
    const Z=Math.sqrt(1-X*X-Y*Y),dl=Math.atan2(X,q*Z-s*Y),phi=Math.asin(s*Z+q*Y),lon=(origin[0]+dl/rad+360)%360,lat=90-phi/rad
-   const east=(lerpWind(A+plane,lon*2,lat*2)-128)/2,north=(lerpWind(A+plane*2,lon*2,lat*2)-128)/2
+   const east=(lerpWind(plane,lon*2,lat*2)-128)/2,north=(lerpWind(plane*2,lon*2,lat*2)-128)/2
    const j=2*(v*windW+u)
    windGrid[j]=east*Math.cos(dl)-north*Math.sin(phi)*Math.sin(dl)
    windGrid[j+1]=-east*s*Math.sin(dl)-north*(q*Math.cos(phi)+s*Math.sin(phi)*Math.cos(dl))

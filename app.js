@@ -63,8 +63,9 @@ function local(d,opt={day:'numeric',month:'short'}){
 const make=(content,box='0 0 320 86')=>'<svg viewBox="'+box+'">'+content+'</svg>'
 let F,D,lines,all,i=0,L=0,timer,lo,hi,rmax,night
 const systemTheme=matchMedia('(prefers-color-scheme: dark)')
-let appearance=['light','dark'].includes(localStorage.theme)?localStorage.theme:'auto'
-let mode='orb',weather,cloudFlow=true,dragDay=false
+const savedTheme=settings.get('theme')
+let appearance=['light','dark'].includes(savedTheme)?savedTheme:'auto'
+let mode='orb',cloudFlow=true,dragDay=false
 const controls=['Temperature','Precipitation','Wind','Cloud cover','Snowfall','Snow depth']
 const units=['°C','mm','km/h','%','cm','cm']
 const samples=d=>{
@@ -104,7 +105,43 @@ const mapSlot=()=>currentFrame?currentFrame.step%4:1
 const mapTimestamp=()=>Date.parse(D[i].date+'T00:00Z')+(mapSlot()+1)*sixHours
 const mapUTC=()=>['06','12','18','00'][mapSlot()]+' UTC'
 const mapKey=()=>currentFrame?'step'+currentFrame.step:'day'+i
-const mapBase=()=>currentFrame?0:i*3*plane
+const dailyMaps=new Map()
+const loadingMaps=new Map()
+const activeMap=()=>currentFrame||dailyMaps.get(i)
+let dailyFallback=false
+const atlas=document.querySelector('.atlas')
+function mapStatus(message=''){
+ atlas.classList.toggle('waiting',!!message)
+ $('mapStatus').textContent=message
+}
+function unpackMap(data){
+ const wind=decodeBytes(data.globe)
+ if(data.cycle!==F.cycle||wind.length!==3*plane||data.maps?.length!==3||data.half?.length!==2)throw Error('Incomplete or outdated map')
+ return {wind,maps:data.maps,half:data.half}
+}
+function dailyURL(index){
+ return 'frames/day-'+String(index+1).padStart(2,'0')+'.gz?cycle='+F.cycle
+}
+async function loadDay(index){
+ if(dailyMaps.has(index))return
+ if(loadingMaps.has(index))return loadingMaps.get(index)
+ const request=loadSnapshot(dailyURL(index),data=>{
+  if(data.date!==F.days[index].date)throw Error('Incorrect map date')
+  return unpackMap(data)
+ }).then(map=>dailyMaps.set(index,map)).finally(()=>loadingMaps.delete(index))
+ loadingMaps.set(index,request)
+ return request
+}
+function requestDay(index){
+ loadDay(index).then(()=>{
+  if(i===index&&!currentFrame&&mode!=='report')draw()
+ }).catch(error=>{
+  if(i!==index||currentFrame||mode==='report')return
+  stop()
+  mapStatus(hu?'A térkép nem érhető el. Válaszd újra a napot.':'Map unavailable. Select the day to retry.')
+  console.warn(error)
+ })
+}
 function mapDate(){
  return new Date(mapTimestamp()).toLocaleDateString(locale(),{timeZone:'UTC',day:'numeric',month:'short'})
 }
@@ -131,23 +168,23 @@ async function followClock(){
   if(lastFrame?.step!==step){
    $('today').setAttribute('aria-busy','true')
    const lead=(step+1)*6
-   const frame=await loadSnapshot('frames/'+String(lead).padStart(3,'0')+'.gz?cycle='+F.cycle)
-   if(frame.cycle!==F.cycle||frame.lead!==lead)throw Error('Map cycle mismatch')
-   const wind=decodeBytes(frame.globe)
-   if(wind.length!==3*plane)throw Error('Incomplete map')
-   lastFrame={step,wind,maps:frame.maps,half:frame.half}
+   lastFrame=await loadSnapshot('frames/'+String(lead).padStart(3,'0')+'.gz?cycle='+F.cycle,data=>{
+    if(data.lead!==lead)throw Error('Incorrect map lead')
+    return {...unpackMap(data),step}
+   })
   }
   if(!following||mode==='report'||nearestStep(D)!==step)return
+  dailyFallback=false
   currentFrame=lastFrame
   show(Math.floor(step/4))
   syncToday()
  }catch(err){
   if(!following||mode==='report')return
   console.warn('Six-hour map unavailable, using daily overview',err)
+  dailyFallback=true
   currentFrame=null
   show(Math.floor(step/4))
   syncToday()
-  $('valid').textContent+=(hu?' · Napi nézet':' · Daily fallback')
  }finally{
   pendingStep=null
   $('today').removeAttribute('aria-busy')
@@ -160,6 +197,7 @@ function returnToday(){
  followClock()
 }
 function dailyMode(){
+ dailyFallback=false
  following=false
  if(currentFrame){currentFrame=null;syncToday()}
 }
@@ -383,7 +421,7 @@ setupChoice('language',button=>{
  const language=button.dataset.language
  if(language===document.documentElement.lang)return
  hu=language==='hu'
- try{localStorage.weatherLanguage=language}catch{}
+ settings.set('weatherLanguage',language)
  translatePage()
  document.dispatchEvent(new Event('languagechange'))
  dateFormats.clear()
@@ -402,7 +440,7 @@ setupChoice('language',button=>{
  updateSolarClock()
  renderEnvironment()
 })
-setupChoice('theme',b=>{appearance=b.dataset.theme;localStorage.theme=appearance;theme()})
+setupChoice('theme',b=>{appearance=b.dataset.theme;settings.set('theme',appearance);theme()})
 systemTheme.addEventListener('change',()=>{if(appearance==='auto')theme()})
 $('info').onclick=()=>{stop();$('about').showModal()}
 $('closeAbout').onclick=()=>$('about').close()
@@ -411,6 +449,7 @@ function updateSolarClock(){
  syncToday()
  clearTimeout(solarTimer)
  if(!place||document.hidden)return
+ updateFreshness()
  const now=Date.now(),[,x,y,timeZone]=place
  solarTimer=setTimeout(updateSolarClock,60000-now%60000+20)
  if(mode!=='report'){followClock();return}
@@ -504,20 +543,91 @@ function decodeBytes(encoded){
  for(let k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k)
  return bytes
 }
-async function loadSnapshot(url='forecast.gz'){
- const res=await fetch(url,{cache:'no-cache'})
- if(!res.ok)throw Error('Missing forecast')
- // Some hosts serve the file with transparent HTTP decompression.
- const blob=await res.blob()
+const dataCache='weather-lab-forecasts-v1'
+async function decodeSnapshot(blob){
  const [magic]=new Uint8Array(await blob.slice(0,1).arrayBuffer())
  if(magic!==31)return JSON.parse(await blob.text())
  return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+// Only store files after checking the cycle, time and payload. The first
+// visit is not yet controlled by the service worker.
+async function loadSnapshot(url,validate){
+ let cache
+ try{cache=await caches.open(dataCache)}catch{}
+ const cached=cache&&await cache.match(url).catch(()=>null)
+ if(cached&&url.includes('?cycle=')){
+  try{return validate(await decodeSnapshot(await cached.blob()))}catch{await cache.delete(url).catch(()=>{})}
+ }
+ try{
+  const res=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout?.(45000)})
+  if(!res.ok)throw Error('Missing '+url)
+  const blob=await res.blob()
+  const result=validate(await decodeSnapshot(blob))
+  if(cache){
+   try{
+    await cache.put(url,new Response(blob))
+    if(url==='core.gz'){
+     // Drop obsolete map files only after saving a usable new forecast.
+     for(const request of await cache.keys()){
+      const cycle=new URL(request.url).searchParams.get('cycle')
+      if(cycle&&cycle<result.cycle)await cache.delete(request)
+     }
+    }
+   }catch{}
+  }
+  return result
+ }catch(error){
+  if(!cached||cached.bodyUsed)throw error
+  return validate(await decodeSnapshot(await cached.blob()))
+ }
+}
+function unpackCore(data){
+ if(!/^\d{8}00$/.test(data.cycle)||!data.days?.length||!data.catalog?.length||!data.coords?.length)throw Error('Missing forecast')
+ const series=decodeBytes(data.series),snow=decodeBytes(data.snow)
+ const count=data.coords.length*data.days.length*4
+ if(series.length!==count*16||snow.length!==count*4)throw Error('Incomplete location data')
+ packed=new DataView(series.buffer)
+ snowPacked=new DataView(snow.buffer)
+ delete data.series
+ delete data.snow
+ return data
+}
+async function saveOffline(){
+ const button=$('saveOffline')
+ button.disabled=true
+ try{
+  if(!navigator.serviceWorker?.controller)throw Error('Offline storage unavailable')
+  const cache=await caches.open(dataCache)
+  const saved=await cache.match('core.gz')
+  if(!saved||(await decodeSnapshot(await saved.blob())).cycle!==F.cycle)throw Error('Missing saved forecast')
+  for(let j=0;j<F.days.length;j++){
+   button.textContent=(hu?'Mentés… ':'Saving… ')+(j+1)+' / '+F.days.length
+   await loadDay(j)
+   if(!await cache.match(dailyURL(j)))throw Error('Map storage unavailable')
+  }
+  button.textContent=hu?'Mind a 15 napi térkép mentve':'All 15 daily maps saved'
+ }catch{
+  button.textContent=hu?'Sikertelen mentés · Újra':'Could not save maps · Retry'
+  button.disabled=false
+ }
+}
+$('saveOffline').onclick=saveOffline
+const budapestClock=new Intl.DateTimeFormat('sv-SE',{
+ timeZone:'Europe/Budapest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+})
+function updateFreshness(now=new Date()){
+ const parts=Object.fromEntries(budapestClock.formatToParts(now).map(p=>[p.type,p.value]))
+ const day=parts.year+'-'+parts.month+'-'+parts.day
+ const cutoff=(parts.hour+parts.minute)>='1030'?day:new Date(Date.parse(day+'T00:00Z')-86400000).toISOString().slice(0,10)
+ const notice=$('delayNotice')
+ notice.hidden=F.days[0].date>=cutoff
+ if(!notice.hidden)notice.textContent=(hu?'A frissítés késik. A megjelenített futás ideje: ':'Update delayed. Showing the run from ')+$('cycle').textContent
 }
 function renderRun(){
  const first=F.days[0],last=F.days.at(-1),count=F.days.length
  const run=local(first,{day:'numeric',month:'short',year:'numeric'})+' · '+F.cycle.slice(8)+' UTC'
  $('run').textContent=$('cycle').textContent=run
- if(Date.now()-Date.parse(first.date+'T00:00Z')>36*3600000)$('run').prepend((hu?'Korábbi futás · ':'Older run · '))
+ updateFreshness()
  const span=first.date.slice(0,7)!==last.date.slice(0,7)
  document.querySelector('.month h2').textContent=span?local(first,{month:'short'})+'–'+local(last,{month:'short'}):local(first,{month:'long'})
  document.querySelector('.month span').textContent=first.date.slice(0,4)
@@ -526,12 +636,8 @@ function renderRun(){
  $('graph').setAttribute('aria-valuemax',count*4)
 }
 async function init(){
- const [snapshot,boundaries]=await Promise.all([loadSnapshot(),fetch('lines.json').then(r=>r.json())])
+ const [snapshot,boundaries]=await Promise.all([loadSnapshot('core.gz',unpackCore),fetch('lines.json').then(r=>r.json())])
  F=snapshot;lines=boundaries
- if(!F.globe)throw Error('Missing globe fields')
- weather=decodeBytes(F.globe)
- delete F.globe
- if(weather.length!==F.days.length*plane*3)throw Error('Incomplete globe fields')
  renderRun()
  wire()
  setupLocations()
@@ -542,7 +648,7 @@ async function init(){
  new ResizeObserver(renderDial).observe($('clockFace'))
  $('play').disabled=false
  stop()
- $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>show(i+1),1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label',tr('Pause forecast'));$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>{if(mode==='report'||activeMap())show(i+1)},1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label',tr('Pause forecast'));$('play').setAttribute('aria-pressed',true);show(i+1)}}
  $('download').onclick=()=>{
   const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
   const start=Date.parse(D[0].date+'T00:00Z')
@@ -648,15 +754,19 @@ $('expand').onclick=()=>{
  document.querySelector('.atlas').scrollIntoView({block:'nearest'})
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('picker').open&&layout.classList.contains('wide'))expand(false)})
-// Let installation reuse the just-loaded snapshot via the HTTP cache.
+
 init().then(()=>{
- if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(console.warn)
-}).catch(err=>{console.error(err);$('run').textContent=tr('Forecast unavailable · Reload to retry')})
+ try{navigator.serviceWorker?.register('sw.js').catch(console.warn)}catch{}
+}).catch(err=>{
+ console.error(err)
+ $('delayNotice').hidden=false
+ $('delayNotice').textContent=$('run').textContent=tr('Forecast unavailable · Reload to retry')
+})
 // Refresh an open app when a new daily run is available.
 async function refresh(){
  if(document.hidden||!F)return
  try{
- const r=await fetch('forecast.gz',{method:'HEAD',cache:'no-store'})
+ const r=await fetch('core.gz',{method:'HEAD',cache:'no-store'})
  if(r.ok && +new Date(r.headers.get('last-modified'))>performance.timeOrigin)location.reload()
  }catch{}
 }

@@ -1,0 +1,33 @@
+name: WeatherLab public forecast
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '0 10 * * *'
+      timezone: Europe/Budapest
+    - cron: '30 10 * * *'
+      timezone: Europe/Budapest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+          sparse-checkout-cone-mode: false
+      - name: Install browser driver for the runner's Chrome
+        run: npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
+      - name: Check public cycle, forecast table and current map
+        env:
+          CHECK_SCHEDULE: ${{ github.event.schedule }}
+          DEPLOYMENT: ${{ github.event.workflow_run.conclusion }}
+        run: node .github/check-forecast.cjs

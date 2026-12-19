@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
   <meta name="theme-color" content="#050609">
   <title>Weather Lab · Budapest</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
   <link rel="manifest" href="manifest.webmanifest">
@@ -41,6 +41,7 @@
 <button data-theme="dark" data-icon="moon">Dark</button>
 </div></div></div>
 </header>
+<div role="status" id="delayNotice" hidden></div>
 <main>
 <div class="layout" data-mode="orb">
 <section class="timeplot" aria-label="Forecast navigator">
@@ -53,6 +54,7 @@
 <button id="back" aria-label="Previous forecast day" data-icon="left"></button><button id="play" aria-label="Play forecast" disabled></button><button id="forward" data-icon="right" aria-label="Next forecast day"></button></div>
 </section>
 <section class="atlas" aria-label="Forecast maps">
+<span id="mapStatus" role="status"></span>
 <div class="space">
 <canvas id="earth" tabindex="0" role="img" aria-label="Drag to rotate the globe, select a location or use the arrow keys"></canvas><canvas id="current" aria-hidden="true"></canvas><canvas id="geo" aria-hidden="true"></canvas>
 </div>
@@ -153,15 +155,16 @@
 <p data-help="wind">White streamlines follow 10 m wind at the displayed time. Motion indicates direction, with speed compressed for visibility. These are instantaneous flow lines, not trajectories. The globe uses orthographic projection and latitude marks at the limb. Regional maps include the nearest model node for each city.</p><p data-help="totals">In Now mode precipitation and snowfall cover the preceding six hours. Daily overview maps use the full UTC day. Snow estimates assume 100 kg/m³ for fresh snow and 300 kg/m³ for settled snow. Actual densities vary. Daily totals add the four intervals ending at 06, 12, 18 and 00 UTC the next day. Precipitation includes snow as water equivalent. Wind labels indicate where the wind comes from. Arrows point downwind.</p>
 <p data-help="grids">City labels use nearest model nodes. Both maps use the same fields. Global temperature, wind traces, precipitation and snowfall use a 0.5° grid. Wind speed colors, cloud and depth use a 1° grid globally. Finer grids cover Europe. In Central Europe both maps use the model nodes directly for interpolation. The cyan 0 °C line follows the interpolated 2 m air temperature. Wind arrows on the forecast chart point downwind at 12 UTC. Sunrise and sunset are in local time. The scale bar applies along the central parallel. Precipitation and snowfall are interpolated in water equivalent before coloring. Map estimates can differ from city readings. Grey on the depth map indicates missing data. A fixed scale per layer keeps days comparable. The ring on the scale marks the selected location. On Region, a narrow line marks the pointer reading. Values outside the scale sit at its ends.</p>
 <p data-help="gestures">Use the map controls to recenter, resize or expand. Drag to pan, pinch to zoom. With the map focused, use the arrow keys, +, − and Home.</p>
+<button id="saveOffline">Save 15 daily maps offline</button>
 <h3>Environmental data</h3>
 <label class="envSetting"><input type="checkbox" id="envToggle"> Include UV, visibility and air quality</label>
 <p>These forecasts use <a href="https://open-meteo.com/en/docs">Open-Meteo</a> and <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a>. When enabled, Open-Meteo receives the selected city coordinates or approximate grid point. Exact GPS stays on this device. Turning this off clears cached environmental readings.</p>
 <p id="envNote"></p></dialog>
-<script src="i18n.js"></script>
-<script src="locations.js"></script>
-<script src="map.js"></script>
-<script src="environment.js"></script>
-<script src="globe.js"></script>
+<script src="i18n.js?v=4"></script>
+<script src="locations.js?v=4"></script>
+<script src="map.js?v=4"></script>
+<script src="environment.js?v=4"></script>
+<script src="globe.js?v=4"></script>
 <script src="forecast.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body></html>

@@ -196,14 +196,8 @@ function openPicker(){
 let favorites=[]
 function cityKey(c){return (F.catalog.includes(c)?c[0]:'@')+c[1]+','+c[2]}
 function setupLocations(){
- packed=new DataView(decodeBytes(F.series).buffer)
- snowPacked=new DataView(decodeBytes(F.snow).buffer)
- delete F.snow
- if(snowPacked.byteLength!==F.coords.length*F.days.length*4*4)throw Error('Incomplete snow data')
- delete F.series
- if(packed.byteLength!==F.coords.length*F.days.length*4*16)throw Error('Incomplete location data')
  searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc,cityHU[cc+':'+name]||name].join('|')))
- try{favorites=JSON.parse(localStorage.weatherFavorites||'[]').filter(v=>typeof v==='string')}catch{}
+ try{favorites=JSON.parse(settings.get('weatherFavorites')||'[]').filter(v=>typeof v==='string')}catch{}
  $('choose').disabled=false
  $('choose').onclick=openPicker
  $('closePicker').onclick=()=>$('picker').close()
@@ -219,7 +213,7 @@ function setupLocations(){
  $('savePlace').onclick=()=>{
   const key=cityKey(place),exists=favorites.includes(key)
   favorites=exists?favorites.filter(k=>k!==key):[key,...favorites]
-  try{localStorage.weatherFavorites=JSON.stringify(favorites)}catch{$('message').textContent=tr('Saved for this session only.')}
+  if(!settings.set('weatherFavorites',JSON.stringify(favorites)))$('message').textContent=tr('Saved for this session only.')
   $('savePlace').textContent=exists?tr('Save favorite'):tr('Remove favorite')
   results()
  }

@@ -127,6 +127,15 @@ for j in range(15):
  fields=[noon[0],rain,noon[1],noon[2]]
  maps,half=map_fields(*fields,noon[3],snowfall)
  days.append(dict(half=half,date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
-write_snapshot(Path('forecast.gz'),dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
+snapshot=dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
  catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
- series=base64.b64encode(series.tobytes()).decode()))
+ series=base64.b64encode(series.tobytes()).decode())
+
+# Preserve the original single-file download for existing clients.
+write_snapshot(Path('forecast.gz'),snapshot)
+del snapshot['globe']
+for index,day in enumerate(days):
+ write_snapshot(frames/f'day-{index+1:02}.gz',dict(
+  cycle=cycle,date=day['date'],maps=day.pop('maps'),half=day.pop('half'),
+  globe=base64.b64encode(globe[index*len(wind):(index+1)*len(wind)]).decode()))
+write_snapshot(Path('core.gz'),snapshot)

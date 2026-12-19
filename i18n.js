@@ -1,5 +1,33 @@
+// Storage can throw even on reads. Keep changes usable for this page session.
+const settings={
+ fallback:new Map(),
+ get(key){
+  if(this.fallback.has(key))return this.fallback.get(key)
+  try{return localStorage.getItem(key)}catch{return null}
+ },
+ set(key,value){
+  try{
+   localStorage.setItem(key,value)
+   this.fallback.delete(key)
+   return true
+  }catch{
+   this.fallback.set(key,value)
+   return false
+  }
+ },
+ keys(prefix){
+  const keys=new Set(this.fallback.keys())
+  try{for(const key of Object.keys(localStorage))keys.add(key)}catch{}
+  return [...keys].filter(key=>key.startsWith(prefix))
+ },
+ remove(key){
+  this.fallback.delete(key)
+  try{localStorage.removeItem(key)}catch{this.fallback.set(key,null)}
+ }
+}
+
 // English is the source language. Only display strings pass through this layer.
-let hu=localStorage.weatherLanguage==='hu'
+let hu=settings.get('weatherLanguage')==='hu'
 const locale=()=>hu?'hu-HU':'en-GB'
 const decimal=v=>hu?String(v).replace('.',','):String(v)
 const tr=s=>hu&&Object.hasOwn(hungarian,s)?hungarian[s]:s
@@ -25,6 +53,7 @@ function placeName([name,,,,cc]){
  return (cityHU[cc+':'+base]||base)+(near?' környéke':'')
 }
 const hungarian={
+ 'Save 15 daily maps offline':'A 15 napi térkép mentése offline használatra',
  'Language':'Nyelv','View':'Nézet','Globe':'Földgömb','Region':'Térkép','Forecast':'Előrejelzés',
  'Loading forecast…':'Az előrejelzés betöltése…','About this forecast':'Az előrejelzésről',
  'Appearance':'Megjelenés','Auto':'Automatikus','System':'Rendszer','Light':'Világos','Dark':'Sötét',

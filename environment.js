@@ -3,13 +3,13 @@ const feeds=[
  ['api','forecast',['uv_index','visibility'],16],
  ['air-quality-api','air-quality',['european_aqi','pm2_5','pm10'],7]
 ]
-let envEnabled=localStorage.environment!=='off',envData=[],envRequest,envTimer
+let envEnabled=settings.get('environment')!=='off',envData=[],envRequest,envTimer
 const envCache='weather-lab-env:'
 function cacheFeed(key,value){
  try{
-  const keys=Object.keys(localStorage).filter(k=>k.startsWith(envCache))
-  if(keys.length>=80)localStorage.removeItem(keys[0])
-  localStorage.setItem(key,JSON.stringify(value))
+  const keys=settings.keys(envCache)
+  if(keys.length>=80)settings.remove(keys[0])
+  settings.set(key,JSON.stringify(value))
  }catch{} // Storage may be full or disabled.
 }
 function loadEnvironment(){
@@ -24,7 +24,7 @@ function loadEnvironment(){
  envTimer=setTimeout(()=>feeds.forEach(async([host,path,fields,days],n)=>{
   const key=envCache+[start,longitude,latitude,host].join('/')
   let cached
-  try{cached=JSON.parse(localStorage.getItem(key))}catch{}
+  try{cached=JSON.parse(settings.get(key))}catch{}
   if(cached?.rows && Date.now()-cached.time<3*3600000){
    envData[n]=cached
    renderEnvironment()
@@ -82,7 +82,7 @@ function renderEnvironment(){
 }
 $('envToggle').onchange=e=>{
  envEnabled=e.target.checked
- localStorage.environment=envEnabled?'on':'off'
- if(!envEnabled)Object.keys(localStorage).filter(k=>k.startsWith(envCache)).forEach(k=>localStorage.removeItem(k))
+ settings.set('environment',envEnabled?'on':'off')
+ if(!envEnabled)settings.keys(envCache).forEach(k=>settings.remove(k))
  if(D){loadEnvironment();renderEnvironment()}
 }
