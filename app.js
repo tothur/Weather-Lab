@@ -727,8 +727,9 @@ function renderDay(d,p){
   return `<article><button class="hourPick" aria-label="${hu?hh(j)+' UTC részletei':'Inspect '+hh(j)+' UTC'}" data-hour="${j}"><time>${q[0]}${q.shift?' <small>'+tr(q.shift)+'</small>':''}</time>${icon(q,q.light)}</button>
   <span class="utc">${["06","12","18","00"][j]}:00 UTC${j===3?' '+tr('+1 day'):''}</span><div class="reading">${deg(q[1])}C</div><div class="condition">${sky(q)}</div>
   <div class="water">${glyph("drop")}${mm(q[2])}</div>
-  <dl>${facts.map(([name,value])=>`<div><dt>${tr(name)}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
+  <dl>${facts.map(([name,value])=>name==='Cloud cover'?cloudRow(j,value):`<div><dt>${tr(name)}</dt><dd>${value}</dd></div>`).join('')}</dl></article>`
  }).join('')
+ displayClouds()
  renderEnvironment()
  Array.from($('days').children).forEach((el,j)=>{
   el.classList.toggle('selected',j===i)

@@ -1,12 +1,12 @@
-const name='weather-lab-orbital-04'
+const name='weather-lab-orbital-05'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- await c.addAll(['./','style.css?v=4','i18n.js?v=4','locations.js?v=4','map.js?v=4','environment.js?v=4','app.js?v=4','globe.js?v=4','forecast.js','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','favicon.svg?v=5','favicon-32.png','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','manifest.webmanifest','lines.json'])
+ await c.addAll(['./','style.css?v=6','i18n.js?v=6','locations.js?v=4','map.js?v=6','environment.js?v=4','app.js?v=6','globe.js?v=6','forecast.js?v=6','atmosphere.js?v=6','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','favicon.svg?v=5','favicon-32.png','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','manifest.webmanifest','lines.json'])
  await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  await clients.claim()
- await caches.delete('weather-lab-orbital-03')
+ await caches.delete('weather-lab-orbital-04')
 })())
 self.onfetch=e=>{
  if(new URL(e.request.url).pathname.endsWith('.gz'))return

@@ -47,3 +47,9 @@ When enabled, the browser sends Open-Meteo the selected catalog coordinates or t
 The Globe, Region and Forecast views share the selected location and UTC day. The forecast chart uses the actual number of samples in the run. The daylight dial follows the selected date, while the separate live solar graph tracks the current local day. The final sample at 24 UTC is midnight of the following day.
 
 The exporter includes a base64 globe block in forecast.gz. For each day at noon UTC it stores three 361 × 720 byte grids from north to south and eastward from Greenwich. Temperature uses (byte − 140) / 2 °C and both eastward and northward winds use (byte − 128) / 2 m/s. These are interpolated display fields. Regional map probes sample the rendered field, while location readings retain the model node values. Deploy the new snapshot and app together.
+
+### Cloud layers and jet streams
+
+Expand Cloud cover in any six-hour reading to compare low, middle and high cloud cover across all four times. Each layer is a percentage of sky cover. The layers can overlap. The optional `clouds.gz` stores AIFS lcc, mcc and hcc as whole percentages in node, time, layer order.
+
+Jet switches both map views to 250 hPa streamlines where the interpolated horizontal wind speed reaches 30 m/s (108 km/h). This is a fixed-pressure visualization of strong winds. The altitude of an actual jet core varies. The selected surface layer is still shown underneath. Daily maps use 12 UTC and Now uses the nearest six-hour forecast time. Each `frames/jet-NNN.gz` contains signed eastward and northward winds in whole m/s on a 360 × 181 grid from Greenwich, north to south. Both optional datasets load on demand and are cached by cycle after use.

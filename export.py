@@ -38,6 +38,7 @@ coords=np.column_stack((lon[nodes],lat[nodes])).astype(float).round(6).tolist()
 series=np.empty((len(nodes),60,8),dtype='<i2')
 # Separate block preserves the existing point series and older offline clients.
 snow=np.empty((len(nodes),60,2),dtype='<u2')
+cloud_layers=np.empty((len(nodes),60,3),dtype='uint8')
 # Earth-fixed solar direction at 10-minute intervals, padded for all time zones.
 times=Time(start)+np.arange(-144,17*144+1)*10*u.minute
 vectors=get_sun(times).transform_to(ITRS(obstime=times)).cartesian.xyz.value.T
@@ -111,6 +112,14 @@ for j in range(15):
    t=t-273.15
    v=np.hypot(x,y)*3.6
    lead=24*j+h
+   layers=np.column_stack([z[key][nodes] for key in ('lcc','mcc','hcc')])
+   if not np.isfinite(layers).all():raise ValueError(f'Cloud layers missing at +{lead}h')
+   cloud_layers[:,lead//6-1]=np.rint(layers.clip(0,1)*100)
+   # One-degree grid from Greenwich, north to south. Store signed m/s.
+   jet=np.stack([globe_grid.sample(z[key])[::2,::2] for key in ('u_250','v_250')])
+   if not np.isfinite(jet).all() or np.abs(jet).max()>127:raise ValueError(f'Invalid wind at +{lead}h')
+   write_snapshot(frames/f'jet-{lead:03}.gz',dict(cycle=cycle,lead=lead,
+                  wind=base64.b64encode(np.rint(jet).astype('int8').tobytes()).decode()))
    maps,half=map_fields(t,p*1000,v,c*100,sd,sf)
    write_snapshot(frames/f'{lead:03}.gz',dict(cycle=cycle,lead=lead,maps=maps,half=half,
                   globe=base64.b64encode(wind).decode()))
@@ -127,6 +136,8 @@ for j in range(15):
  fields=[noon[0],rain,noon[1],noon[2]]
  maps,half=map_fields(*fields,noon[3],snowfall)
  days.append(dict(half=half,date=d.date().isoformat(),sun=sun(d),points=points,maps=maps,cities=np.stack([q[idx] for q in fields],1).astype(float).round(2).tolist()))
+write_snapshot(Path('clouds.gz'),dict(cycle=cycle,coords=coords,
+ layers=base64.b64encode(cloud_layers.tobytes()).decode()))
 snapshot=dict(cycle=cycle,globe=base64.b64encode(globe).decode(),bounds=bounds,places=places,days=days,
  catalog=catalog,coords=coords,directions=directions,snow=base64.b64encode(snow.tobytes()).decode(),
  series=base64.b64encode(series.tobytes()).decode())

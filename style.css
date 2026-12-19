@@ -1233,3 +1233,23 @@ html[lang=hu] #themes{width:246px}
 .atlas.waiting canvas,.atlas.waiting .legend,.atlas.waiting #probe{visibility:hidden}
 #mapStatus:not(:empty){position:absolute;top:45%;width:100%;text-align:center;color:var(--muted);font:500 13px var(--mono)}
 #saveOffline{padding:10px 12px;border:1px solid var(--rule);border-radius:8px}
+
+#hours .cloudToggle{font:inherit;gap:.35em;color:inherit;margin:-4px 0;padding:4px 0}
+#hours .cloudToggle svg{width:1em;height:1em;color:var(--accent)}
+#hours .cloudToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#hours .cloudRow{position:relative}
+#hours .cloudToggle:after{content:'';position:absolute;inset:0}
+#hours .cloudLevel[hidden]{display:none}
+#hours dl .cloudLevel{border:0;padding:2px 0 4px .7em;color:var(--muted)}
+#hours .cloudLevel .micro i{background:var(--cloud)}
+.globeTools .jetToggle{width:auto;padding:0 4px;font:500 12px var(--mono);text-transform:uppercase}
+.jetToggle[aria-pressed=true]{color:var(--accent)}
+#jetNote:not([hidden]){position:absolute;top:3%;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;white-space:nowrap;background:#061533e8;color:#98ffff;border-radius:4px;padding:5px 9px;font:500 clamp(10px,.8vw,14px) var(--mono)}
+.layout[data-mode=region] #jetNote{top:clamp(42px,6vh,64px)}
+.atlas.waiting #jetNote{display:none}
+@media(max-width:600px){
+ .layout[data-mode=region] .maphead{gap:7px}
+ #streams svg{display:none}
+ .globeTools .jetToggle{font-size:10px}
+ #scope b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:28vw}
+}

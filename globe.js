@@ -6,6 +6,7 @@ function orient(city){
 }
 function draw(){
  if(!D)return
+ if(mode!=='report')updateJets()
  if(mode!=='report'&&!activeMap()){
   cancelAnimationFrame(loop)
   resumeWind=null
@@ -23,7 +24,7 @@ function draw(){
 }
 function setupGlobe(){
  const canvas=$('earth')
- $('flow').onclick=()=>{cloudFlow=!cloudFlow;$('flow').setAttribute('aria-pressed',cloudFlow);draw()}
+ $('flow').onclick=()=>{cloudFlow=jetsOn||!cloudFlow;setJets(false)}
  $('closer').onclick=()=>{focusPlace();switchView('region')}
  $('focus').onclick=()=>{origin=[place[1],place[2]];draw()}
  new ResizeObserver(()=>{
@@ -32,7 +33,7 @@ function setupGlobe(){
  new IntersectionObserver(([entry])=>{
   globeVisible=entry.isIntersecting
   if(!globeVisible)cancelAnimationFrame(loop)
-  else if(mode==='orb'&&cloudFlow&&!reduced.matches&&resumeWind)resumeWind()
+  else if(mode==='orb'&&(jetsOn||cloudFlow)&&!reduced.matches&&resumeWind)resumeWind()
  }).observe(canvas)
  function pos(e){
   const r=canvas.getBoundingClientRect()
@@ -185,9 +186,10 @@ function globe(fast=false){
   c.strokeStyle='#121418';c.lineWidth=2;c.fillStyle='#e1ff29';c.beginPath();c.arc(px,py,6.6,0,turn);c.fill();c.stroke()
  }
  target.setAttribute('aria-label',placeName(place)+' · '+$('scale').textContent+' · '+$('valid').textContent+(hu?'. Húzással vagy a nyílbillentyűkkel forgathatod. A Home középre igazít, a + megnyitja a térképet.':'. Drag or use arrows to rotate. Home centers. Plus opens regional map.'))
- if(fast||!cloudFlow)return
+ const jet=jetField()
+ if(fast||(jetsOn?!jet:!cloudFlow))return
  // All six layers share one wind field per valid time and camera.
- const key=position+'/'+mapKey()
+ const key=position+'/'+mapKey()+(jet?'/jet':'/surface')
  if(windCache?.key!==key){
   // Express east and north velocities in the screen tangent basis at each seed.
   const grid=2.3
@@ -197,14 +199,17 @@ function globe(fast=false){
    const X=(u*grid-cx)/R,Y=(cy-v*grid)/R
    if(X*X+Y*Y>.9998)continue
    const Z=Math.sqrt(1-X*X-Y*Y),dl=Math.atan2(X,q*Z-s*Y),phi=Math.asin(s*Z+q*Y),lon=(origin[0]+dl/rad+360)%360,lat=90-phi/rad
-   const east=(lerpWind(plane,lon*2,lat*2)-128)/2,north=(lerpWind(plane*2,lon*2,lat*2)-128)/2
+   const [east,north]=jet?jetVector(jet,lon,90-lat):
+    [(lerpWind(plane,lon*2,lat*2)-128)/2,(lerpWind(plane*2,lon*2,lat*2)-128)/2]
    const j=2*(v*windW+u)
    windGrid[j]=east*Math.cos(dl)-north*Math.sin(phi)*Math.sin(dl)
    windGrid[j+1]=-east*s*Math.sin(dl)-north*(q*Math.cos(phi)+s*Math.sin(phi)*Math.cos(dl))
   }
   const particles=[]
   const batches=24,paths=Array.from({length:batches},()=>new Path2D())
-  for(let j=0;j<Math.max(1450,R*R*.063);j++){
+  const tips=new Path2D()
+  const seeds=jet?Math.max(480,R*R*.016):Math.max(1450,R*R*.063)
+  for(let j=0;j<seeds;j++){
    const theta=random()*turn,r=R*Math.sqrt(random())*.995
    let x=cx+Math.cos(theta)*r,y=cy+Math.sin(theta)*r
    const a=[x,y],offset=Math.floor(random()*batches)
@@ -214,27 +219,41 @@ function globe(fast=false){
     const vx=(g[j]*(1-t)+g[j+2]*t)*(1-f)+(g[z]*(1-t)+g[z+2]*t)*f
     const vy=(g[j+1]*(1-t)+g[j+3]*t)*(1-f)+(g[z+1]*(1-t)+g[z+3]*t)*f
     const speed=Math.hypot(vx,vy)
-    if(speed<.26)break
+    if(speed<(jet?4:.26))break
     const stride=(R/270)*.54/Math.sqrt(speed),xx=x+vx*stride,yy=y+vy*stride
     if((xx-cx)**2+(yy-cy)**2>=R*R)break
     paths[(offset+k)%batches].moveTo(x,y);paths[(offset+k)%batches].lineTo(xx,yy)
+    if(jet&&k===14&&j%6===0){
+     const u=vx/speed,v=vy/speed
+     tips.moveTo(xx-4*u-2.5*v,yy-4*v+2.5*u)
+     tips.lineTo(xx,yy)
+     tips.lineTo(xx-4*u+2.5*v,yy-4*v-2.5*u)
+    }
     x=xx;y=yy;a.push(x,y)
    }
    if(a.length>=10&&j%3===0)particles.push([a,random()*100])
   }
-  windCache={key,paths,particles,batches}
+  windCache={key,paths,particles,batches,tips}
  }
- const {paths,particles,batches}=windCache
+ const {paths,particles,batches,tips}=windCache
  ctx.save();ctx.lineWidth=R<200?.46:.57;ctx.lineCap='round'
- paths.forEach((path,j)=>{ctx.strokeStyle='rgba(245,254,255,'+(.055+.19*j/batches)+')';ctx.stroke(path)})
+ if(jet){
+  ctx.strokeStyle='rgba(4,17,50,.28)'
+  ctx.lineWidth=2.4
+  for(const path of paths)ctx.stroke(path)
+  ctx.stroke(tips)
+  ctx.lineWidth=1.1
+ }
+ paths.forEach((path,j)=>{ctx.strokeStyle=jet?'rgba(110,255,255,'+(.22+.46*j/batches)+')':'rgba(245,254,255,'+(.055+.19*j/batches)+')';ctx.stroke(path)})
+ if(jet){ctx.strokeStyle='#e0ffff';ctx.stroke(tips)}
  ctx.restore()
  prevTime=0
  if(reduced.matches)return
  function drift(time){
-  if(!globeVisible||document.hidden||mode!=='orb'||!cloudFlow)return
+  if(!globeVisible||document.hidden||mode!=='orb'||(!jetsOn&&!cloudFlow))return
   loop=requestAnimationFrame(drift)
   if(time-prevTime<40)return
-  prevTime=time;motion.clearRect(0,0,w,h);motion.lineWidth=R<200?.6:.8;motion.lineCap='round'
+  prevTime=time;motion.clearRect(0,0,w,h);motion.lineWidth=jet?1.75:R<200?.6:.8;motion.lineCap='round'
   for(let b=0;b<3;b++){
    motion.beginPath()
    for(const [a,offset] of particles){

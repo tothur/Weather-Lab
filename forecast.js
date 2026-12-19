@@ -63,6 +63,7 @@ function renderDial(){
 }
 function wireReport(){
  $('hours').onclick=e=>{
+  if(e.target.closest('.cloudToggle'))return toggleClouds()
   const b=e.target.closest('.hourPick')
   if(!b)return
   sampleHour=+b.dataset.hour;pick(i)

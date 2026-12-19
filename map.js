@@ -343,12 +343,14 @@ function surface(ctx,W,H,west,north,dx,dy){
  }
  ctx.stroke();ctx.restore()
  isotherm(ctx,W,H)
- if(!showFlow||dragDay)return
+ const jet=jetField()
+ if(dragDay||(jetsOn?!jet:!showFlow))return
  // Project the same instantaneous east/north velocities used on the globe.
  const velocity=(x,y)=>{
   const lat=north-y/dy,lon=((west+x/dx+720)%360)*2
   if(Math.abs(lat)>89.5)return [0,0]
-  const u=(lerpWind(plane,lon,(90-lat)*2)-128)/2,v=(lerpWind(plane*2,lon,(90-lat)*2)-128)/2
+  const [u,v]=jet?jetVector(jet,lon/2,lat):
+   [(lerpWind(plane,lon,(90-lat)*2)-128)/2,(lerpWind(plane*2,lon,(90-lat)*2)-128)/2]
   const a=u/Math.cos(lat*rad),b=-v*dy/dx,z=Math.hypot(a,b)
   const speed=Math.hypot(u,v)
   if(z<.2)return [0,0]
@@ -358,16 +360,33 @@ function surface(ctx,W,H,west,north,dx,dy){
  let seed=73727
  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
  const paths=Array.from({length:6},()=>new Path2D())
- for(let j=0;j<W*H/190;j++){
+ const tips=new Path2D()
+ const areaPerSeed=jet?clamp(780*75/view.span,255,780):190
+ for(let j=0;j<W*H/areaPerSeed;j++){
   let x=rand()*W,y=rand()*H
   for(let k=0;k<18;k++){
    const [u,v]=velocity(x,y),path=paths[Math.floor(k/3)]
+   if(!u&&!v)break
    path.moveTo(x,y);x+=u;y+=v;path.lineTo(x,y)
+   if(jet&&k===12){
+    tips.moveTo(x-.7*u-.4*v,y-.7*v+.4*u)
+    tips.lineTo(x,y)
+    tips.lineTo(x-.7*u+.4*v,y-.7*v-.4*u)
+   }
    if(x<0||x>W||y<0||y>H)break
   }
  }
  ctx.lineCap='round'
- paths.forEach((path,j)=>{ctx.lineWidth=.45+.075*j;ctx.strokeStyle='rgba(255,255,255,'+(.065+.043*j)+')';ctx.stroke(path)})
+ if(jet){
+  ctx.lineWidth=3
+  ctx.strokeStyle='rgba(4,17,50,.5)'
+  for(const path of paths)ctx.stroke(path)
+  ctx.stroke(tips)
+  ctx.lineWidth=1.3
+  paths.forEach((path,j)=>{ctx.strokeStyle='rgba(110,255,255,'+(.3+.12*j)+')';ctx.stroke(path)})
+  ctx.strokeStyle='#e0ffff'
+  ctx.stroke(tips)
+ }else paths.forEach((path,j)=>{ctx.lineWidth=.45+.075*j;ctx.strokeStyle='rgba(255,255,255,'+(.065+.043*j)+')';ctx.stroke(path)})
  ctx.restore()
 }
 function drawCities(ctx,W,H,dx,dy){
@@ -431,12 +450,12 @@ function drawCities(ctx,W,H,dx,dy){
 function clearProbe(){
  $('probeMark').hidden=true
  const c=$('mapCursor');c.getContext('2d').clearRect(0,0,c.width,c.height)
- $('probe').textContent=showFlow?(hu?'Szél 10 m-en / ':'10 m wind  /  ')+mapUTC():tr('Move to sample')
+ $('probe').textContent=showFlow&&!jetsOn?(hu?'Szél 10 m-en / ':'10 m wind  /  ')+mapUTC():tr('Move to sample')
 }
 function wireMap(){
  $('freeze').onclick=()=>{$('freeze').setAttribute('aria-pressed',freezing=!freezing);draw()}
  $('names').onclick=()=>{$('names').setAttribute('aria-pressed',showCities=!showCities);draw()}
- $('streams').onclick=()=>{$('streams').setAttribute('aria-pressed',showFlow=!showFlow);draw()}
+ $('streams').onclick=()=>{showFlow=jetsOn||!showFlow;setJets(false)}
  $('map').addEventListener('pointerleave',clearProbe)
  $('map').addEventListener('pointermove',e=>{
   if(!activeMap()||!mapGrid||e.buttons||e.pointerType==='touch'||innerWidth<741)return
