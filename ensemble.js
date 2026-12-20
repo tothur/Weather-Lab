@@ -63,7 +63,7 @@ const ENS=(()=>{
   $('ensPlace').setAttribute('aria-label',tr('Choose location')+' · '+name)
   $('ensRetry').hidden=true
   if(!run){
-   $('ensStatus').textContent=hu?'Az együttes előrejelzés betöltése…':'Loading ensemble…'
+   $('ensStatus').textContent=hu?'Az Ensemble előrejelzés betöltése…':'Loading ensemble…'
    $('ensContent').hidden=true
    if(loading)return
    try{
@@ -72,7 +72,7 @@ const ENS=(()=>{
    }catch(error){
     if(mode==='ensemble'){
      $('run').textContent='—'
-     $('ensStatus').textContent=hu?'Az együttes előrejelzés nem érhető el.':'Ensemble forecast unavailable.'
+     $('ensStatus').textContent=hu?'Az Ensemble előrejelzés nem érhető el.':'Ensemble forecast unavailable.'
      $('ensRetry').hidden=false
      console.warn(error)
     }
@@ -170,7 +170,7 @@ const ENS=(()=>{
   const values=[
    [s.hour+' UTC',clock.format(s.end)],
    [tr('Median'),one(s.median)+'°C'],
-   [hu?'Tartomány':'Range',one(s.low)+' – '+one(s.high)+'°C'],
+   ['Min–max',one(s.low)+' – '+one(s.high)+'°C'],
    [tr('Precipitation'),(minRain===maxRain?minRain:minRain+' – '+maxRain)+' mm']
   ]
   if(member>=0)values.splice(1,3,[tr('Member'),pad(run.members[member])],[tr('Temperature'),one(s.temp[member])+'°C'],[tr('Precipitation'),amount(s.rain[member])+' mm'])
@@ -233,8 +233,29 @@ const ENS=(()=>{
    }
   }
   if(!rain){
+   // Member dots are offset horizontally for visibility. Keep the range
+   // constant across each cluster and connect only between clusters.
+   const last=run.members.length-1
+   const edge=(field,k,reverse)=>{
+    ctx.lineTo(x(k,reverse?last:0),y(steps[k][field]))
+    ctx.lineTo(x(k,reverse?0:last),y(steps[k][field]))
+   }
+   ctx.save()
+   ctx.beginPath()
+   for(let k=0;k<steps.length;k++)edge('high',k,false)
+   for(let k=steps.length-1;k>=0;k--)edge('low',k,true)
+   ctx.closePath()
+   ctx.fillStyle=colors.accent
+   ctx.globalAlpha=.32
+   ctx.fill()
+   ctx.strokeStyle=colors.accent
+   ctx.globalAlpha=.82
+   ctx.lineWidth=1.3
+   ctx.lineJoin='round'
+   ctx.stroke()
+   ctx.restore()
    ctx.strokeStyle=colors.ink;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.beginPath()
-   steps.forEach((s,k)=>ctx.lineTo(cell*(k+.5),y(s.median)))
+   for(let k=0;k<steps.length;k++)edge('median',k,false)
    ctx.stroke()
   }
   const radius=Math.min(6.5,gap*.405)
