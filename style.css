@@ -1253,3 +1253,13 @@ html[lang=hu] #themes{width:246px}
  .globeTools .jetToggle{font-size:10px}
  #scope b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:28vw}
 }
+
+/* Prevent WebKit from independently enlarging wide text blocks. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#condition:has(svg){display:flex;align-items:center;gap:.32em;font-weight:540}
+#condition .wetSymbol{display:flex;color:var(--rain)}
+#condition small{font:500 .68em/1.2 var(--mono);letter-spacing:0;color:var(--muted);white-space:nowrap}
+@media(max-width:740px){
+ #condition:has(svg){justify-content:flex-end}
+ .notice,.short>p,.ledger>p{font-size:12px;line-height:1.45}
+}

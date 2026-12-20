@@ -98,6 +98,7 @@ const hungarian={
  'Include UV, visibility and air quality':'UV-index, látástávolság és levegőminőség megjelenítése',
  'These forecasts use':'Az adatok forrása az',
  '. When enabled, Open-Meteo receives the selected city coordinates or approximate grid point. Exact GPS stays on this device. Turning this off clears cached environmental readings.':'. Ha bekapcsolod ezt a funkciót, az Open-Meteo megkapja a kiválasztott település vagy a közeli rácspont koordinátáit. A pontos GPS-helyzeted a készülékeden marad. Kikapcsoláskor a mentett környezeti adatok törlődnek.',
+ 'Rain':'Eső','Rain and snow':'Eső és hó','Sunny':'Napos',
  'Overcast':'Borult','Cloudy':'Felhős','Partly cloudy':'Közepesen felhős','Clear':'Derült','Calm':'Szélcsend',
  'Daily precipitation':'Napi csapadék','6 h precipitation':'6 órás csapadék','Est. 6 h snowfall':'Friss hó · 6 óra','Est. daily snowfall':'Napi friss hó','Est. snow depth':'Becsült hóvastagság',
  'Humidity':'Páratartalom','Dew point':'Harmatpont','Solar':'Besugárzás','UV index':'UV-index','Visibility':'Látástávolság',

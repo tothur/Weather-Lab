@@ -20,6 +20,7 @@ const paths={
  extent:'M9 4H3v5M15 4h6v5M3 15v5h6M21 15v5h-6M8 9h8v6H8z',
  continent:'M3 5h18v14H3zM3 12h18M12 5v14',
  world:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ mixed:'M6 4C5 7 2 10 2 13a4 4 0 0 0 8 0C10 10 7 7 6 4Z M17 6v14m-5-10 10 6m-10 0 10-6',
  snow:'M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M7 19l1-4-4-1M20 10l-4-1 1-4',
  depth:'M3 19h18M3 15q5-4 10-1t8-1M12 2v9M9 5l3-3 3 3M9 8l3 3 3-3',
  left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',
@@ -216,13 +217,23 @@ function revealDay(){
  }
 }
 let lastDays
+// Total precipitation and snowfall water equivalent share the same six-hour window.
+function temperatureCondition(p){
+ if(p[2]>=.1){
+  const fraction=p[9]==null?null:p[9]/p[2]
+  const label=fraction==null?'Precipitation':fraction>=.8?'Snowfall':fraction<=.2?'Rain':'Rain and snow'
+  const symbol=label==='Snowfall'?'snow':label==='Rain and snow'?'mixed':'drop'
+  return '<span class="wetSymbol">'+glyph(symbol)+'</span>'+tr(label)+'<small>'+(hu?'6 óra':'6 h')+'</small>'
+ }
+ return icon(p,p.light)+(p.light&&p[5]<=20?tr('Sunny'):sky(p))
+}
 function instrument(d,p){
  const v=samples(d),num=value(v[L],L)
  positionMark($('stationMark'),v[L],placeName(place))
  $('coords').textContent=formatCoords(place[1],place[2])
  $('date').textContent=mapDate()+(!currentFrame&&(L===1||L===4)?' · 00–00 UTC':' · '+mapUTC()+' / '+timeLabel(p))
  $('reading').innerHTML='<span id="big">'+num+(v[L]==null?'':'<sup>'+units[L]+'</sup>')+'</span>'
- $('condition').innerHTML=[sky(p), currentFrame?tr('6 h precipitation'):tr('Daily precipitation'),(p[3]<.5?tr('Calm'):dir(p).split(' ')[0]+(hu?'-i szél':' wind')),sky(p),currentFrame?tr('Est. 6 h snowfall'):tr('Est. daily snowfall'),tr('Est. snow depth')][L]
+ $('condition').innerHTML=L===0?temperatureCondition(p):['', currentFrame?tr('6 h precipitation'):tr('Daily precipitation'),(p[3]<.5?tr('Calm'):dir(p).split(' ')[0]+(hu?'-i szél':' wind')),sky(p),currentFrame?tr('Est. 6 h snowfall'):tr('Est. daily snowfall'),tr('Est. snow depth')][L]
  $('extra').innerHTML='<span>RH '+humidity(p)+'</span><span>'+round(p[6])+' hPa</span><span>'+dir(p).split(' ')[0]+' '+arrow(p)+'</span>'
  Array.from($('tabs').children).forEach((el,j)=>{
   el.setAttribute('aria-pressed',j===L)
@@ -320,7 +331,6 @@ function switchView(next){
  }
  if(next==='report'&&mapView()&&currentFrame)sampleHour=mapSlot()
  $('ensView').hidden=next!=='ensemble'
- $('modelName').textContent=next==='ensemble'?'ECMWF AIFS ENS 2.0':'ECMWF AIFS Single 2.0'
  $('run').textContent=next==='ensemble'?'…':$('cycle').textContent
  stop();mode=next;syncURL(next)
  layout.dataset.mode=next

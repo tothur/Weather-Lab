@@ -138,3 +138,14 @@
  #ensReadout b,#ensReadout div:first-child{font-size:clamp(12px,3.65vw,18px)}
  #ensReadout div:first-child b{font-size:11px}
 }
+
+/* Each model caption spans the views it supplies. */
+header nav,html[lang=hu] header nav{display:grid;grid-template-columns:repeat(4,auto);row-gap:0}
+header .model{display:flex;align-items:center;gap:.65em;color:var(--muted);font:500 clamp(10px,.8vw,15px)/1.2 var(--mono);letter-spacing:.025em;text-transform:uppercase;white-space:nowrap}
+header .model:before,header .model:after{content:'';flex:1;height:1px;background:var(--rule)}
+#singleModel{grid-column:1/4}
+#ensModel{grid-column:4}
+@media(max-width:740px){
+ header .model{font-size:clamp(9px,2.4vw,11px);gap:.3em}
+ header nav{margin-top:5px}
+}
