@@ -1263,3 +1263,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #condition:has(svg){justify-content:flex-end}
  .notice,.short>p,.ledger>p{font-size:12px;line-height:1.45}
 }
+#about .warningBox{border-left:3px solid var(--accent);background:var(--panel);margin-top:16px;padding:14px 16px;font:500 14px/1.5 Inter,sans-serif}
+#about .warningBox p{color:var(--ink);margin:5px 0}
+#about h3{border-top:1px solid var(--line);padding-top:16px}
+#about p{margin:10px 0}
+#about #gridInfo{font-size:12px}

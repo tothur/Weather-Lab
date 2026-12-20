@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=4">
   <meta name="theme-color" content="#050609">
   <title>Weather Lab · Budapest</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="ensemble.css?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
@@ -182,25 +182,40 @@
   <div id="results"></div>
 </dialog>
 <dialog id="about"><div class="row"><h2>Weather Lab</h2><button id="closeAbout" aria-label="Close">×</button></div>
-<h3>Orbital 03</h3>
-<p>ECMWF AIFS Single 2.0 · Local Apple Metal inference<br>Initialized <span id="cycle"></span>. One deterministic run. Uncertainty increases with lead time. This experimental forecast is unsuitable for safety decisions.</p>
-<p data-help="ensemble">AIFS ENS 2.0 runs separately. Each dot represents one member. The line follows the median temperature. Shading shows the full member range for temperature at each time and precipitation in each six-hour interval. Precipitation includes snow as water equivalent over the previous six hours. Change the threshold to count members reaching that amount. These counts are uncalibrated. Use arrow keys to select a time and open Member readings for exact values.</p>
+<div class="warningBox">
+<strong data-help="warning">Experimental forecast</strong>
+<p data-help="safety">Updates may be late or missing. Never rely on Weather Lab for safety decisions. Check your local weather service for official warnings.</p>
+<a data-help="warnings" href="https://www.met.hu/idojaras/veszelyjelzes/">Official warnings for Hungary</a>
+</div>
+<h3 data-help="models">Why are there two forecasts?</h3>
+<p data-help="intro">Weather Lab runs two AI weather models from ECMWF, the European Centre for Medium-Range Weather Forecasts. Both use what we know about the atmosphere at a starting time to predict what happens next.</p>
+<p data-help="single">AIFS Single 2.0 gives one forecast. The first three pages show it at different scales, from the whole world down to one place.</p>
+<p data-help="ens">AIFS ENS 2.0 produces several possible forecasts. Each is called a member. Comparing them can help you see how uncertain a forecast is. The two models can start at different times.</p>
+<h3 data-help="globeTitle">01 · Globe</h3>
+<p data-help="globe">Drag the globe to turn it. Tap a place name to search for a city. Choose temperature, wind or precipitation to see the pattern around the world.</p>
+<p data-help="now">Now selects the forecast closest to the current time. Even if you see a rain icon, it may be dry outside. The icon covers the six hours ending at the time shown.</p>
+<h3 data-help="regionTitle">02 · Region</h3>
+<p data-help="region">Zoom in to compare nearby places. Match the map colours to the numbers on the scale. The model calculates weather at points several kilometres apart, so conditions on your street or on a mountainside may differ.</p>
+<p data-help="maps">On either map, choosing a day shows the temperature at noon UTC and the total precipitation and snowfall for that day. UTC is the same time everywhere. In Hungary, noon UTC is 1 pm in winter and 2 pm in summer.</p>
+<h3 data-help="forecastTitle">03 · Forecast</h3>
+<p data-help="forecast">Choose a day and a time to see the forecast for one place. The chart shows values six hours apart. Each precipitation bar covers the previous six hours. For example, the bar at 12 UTC covers 06 to 12 UTC.</p>
+<p data-help="snow">Precipitation includes rain and the water you would get if the snow melted. Snowfall in centimetres is an estimate. The daily highs and lows come from four readings, so they can miss a peak between them.</p>
+<h3 data-help="ensembleTitle">04 · Ensemble</h3>
+<p data-help="spread">Each dot represents one member. The shaded band runs from the lowest to the highest forecast. A wider band means the forecasts disagree more. The actual weather can still fall outside the band.</p>
+<p data-help="median">The temperature line shows the median. Imagine sorting the forecasts from coldest to warmest. The median is the middle value, or the average of the two middle values.</p>
+<p data-help="count">Under precipitation, choose an amount. If you choose 1 mm and see 7/10, seven of ten members predict at least 1 mm in those six hours. That alone does not mean a 70% chance of rain.</p>
+<h3 data-help="settingsTitle">Data and settings</h3>
+<span data-help="start">AIFS Single starting time</span>
+<br><span id="cycle"></span>
 <p id="gridInfo"></p>
 <h3>Data sources</h3>
 <p><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF Open Data</a> and <a href="https://www.geonames.org/">GeoNames</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Natural Earth boundaries</p>
-<h3>Reading the forecast</h3>
-<p data-help="views">Drag the planet to rotate it. On Region, move the pointer over the map to read the interpolated field. City readings come directly from model nodes. Regional and globe temperature scales have different labeled ranges. Pick a point, or search for a place using the location name. Region opens the zoomable map. Forecast gives the full six-hour series, daylight, snow charts and export.</p>
-<p data-help="timeline">Select a date or drag across the temperature trace. On smaller screens, swipe the dates to scroll through the run. Shaded bars show the range of four temperature samples per UTC day. Globe and Region follow the six-hour sample nearest your device time. Now (T) resumes tracking after manual navigation. Midnight ends the preceding UTC forecast day. The navigation line traces six-hourly temperature. In Forecast the dial shows the local daylight interval in UTC, with midnight at the top. Choose one of the four sample times to inspect the point forecast. Selecting a day manually shows noon conditions and daily totals. The final time of each day is labeled 24 UTC and corresponds to 00 UTC the next day. Violet intensity on the cloud strip increases from 0% to 100%. The layer selectors chart the full run of values at the displayed interval on independent scales. The dot marks the selected day.</p>
-<p data-help="layers">Select Cloud cover to compare low, middle and high clouds. Layers can overlap. Jet highlights winds of at least 108 km/h at 250 hPa. The map colors and location readings still show the selected surface variable.</p>
-<p data-help="wind">White streamlines follow 10 m wind at the displayed time. Motion indicates direction, with speed compressed for visibility. These are instantaneous flow lines, not trajectories. The globe uses orthographic projection and latitude marks at the limb. Regional maps include the nearest model node for each city.</p><p data-help="totals">In Now mode precipitation and snowfall cover the preceding six hours. Daily overview maps use the full UTC day. Snow estimates assume 100 kg/m³ for fresh snow and 300 kg/m³ for settled snow. Actual densities vary. Daily totals add the four intervals ending at 06, 12, 18 and 00 UTC the next day. Precipitation includes snow as water equivalent. Wind labels indicate where the wind comes from. Arrows point downwind.</p>
-<p data-help="grids">City labels use nearest model nodes. Both maps use the same fields. Global temperature, wind traces, precipitation and snowfall use a 0.5° grid. Wind speed colors, cloud and depth use a 1° grid globally. Finer grids cover Europe. In Central Europe both maps use the model nodes directly for interpolation. The cyan 0 °C line follows the interpolated 2 m air temperature. Wind arrows on the forecast chart point downwind at 12 UTC. Sunrise and sunset are in local time. The scale bar applies along the central parallel. Precipitation and snowfall are interpolated in water equivalent before coloring. Map estimates can differ from city readings. Grey on the depth map indicates missing data. A fixed scale per layer keeps days comparable. The ring on the scale marks the selected location. On Region, a narrow line marks the pointer reading. Values outside the scale sit at its ends.</p>
-<p data-help="gestures">Use the map controls to recenter, resize or expand. Drag to pan, pinch to zoom. With the map focused, use the arrow keys, +, − and Home.</p>
 <button id="saveOffline">Save 15 daily maps offline</button>
 <h3>Environmental data</h3>
 <label class="envSetting"><input type="checkbox" id="envToggle"> Include UV, visibility and air quality</label>
-<p>These forecasts use <a href="https://open-meteo.com/en/docs">Open-Meteo</a> and <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a>. When enabled, Open-Meteo receives the selected city coordinates or approximate grid point. Exact GPS stays on this device. Turning this off clears cached environmental readings.</p>
+<p>These forecasts use <a href="https://open-meteo.com/en/docs">Open-Meteo</a> and <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a>. If you turn this on, we send Open-Meteo the location of your chosen city or a nearby point. Your exact GPS location stays on this device. Turning this off deletes the saved environmental data.</p>
 <p id="envNote"></p></dialog>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
 <script src="locations.js?v=4"></script>
 <script src="map.js?v=6"></script>
 <script src="environment.js?v=4"></script>
@@ -208,5 +223,5 @@
 <script src="forecast.js?v=6"></script>
 <script src="atmosphere.js?v=6"></script>
 <script src="ensemble.js?v=4"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body></html>

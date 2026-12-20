@@ -462,7 +462,7 @@ setupChoice('language',button=>{
 })
 setupChoice('theme',b=>{appearance=b.dataset.theme;settings.set('theme',appearance);theme()})
 systemTheme.addEventListener('change',()=>{if(appearance==='auto')theme()})
-$('info').onclick=()=>{stop();$('about').showModal()}
+$('info').onclick=()=>{stop();$('about').showModal();$('about').scrollTop=0}
 $('closeAbout').onclick=()=>$('about').close()
 let solarTimer
 function updateSolarClock(){

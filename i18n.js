@@ -90,14 +90,11 @@ const hungarian={
  'City, ski resort or coordinates':'Település, síterep vagy koordináták','Use my location':'Saját helyzetem','Save favorite':'Kedvencekhez adás','Remove favorite':'Törlés a kedvencekből',
  'Any point from 44–54° N, 8–26° E, plus major cities worldwide. Exact GPS coordinates stay on this device.':'A 44–54° északi szélesség és a 8–26° keleti hosszúság közötti terület bármely pontját, illetve a világ nagyvárosait választhatod. A pontos GPS-koordináták a készülékeden maradnak.',
  'Ski resorts':'Síterepek','Austria':'Ausztria','Switzerland':'Svájc',
- 'ECMWF AIFS Single 2.0 · Local Apple Metal inference':'ECMWF AIFS Single 2.0 · Helyi modellfuttatás Apple Metal használatával',
- 'Initialized':'A modellfutás kezdőidőpontja',
- '. One deterministic run. Uncertainty increases with lead time. This experimental forecast is unsuitable for safety decisions.':'. Az előrejelzés egyetlen determinisztikus modellfutáson alapul. Minél távolabbi időpontra szól, annál nagyobb a bizonytalansága. Biztonsági döntéseket ne alapozz erre a kísérleti előrejelzésre.',
  'Data sources':'Adatforrások','and':'és','adapted under':'felhasználásával, a','· Natural Earth boundaries':'licenc alapján · Országhatárok: Natural Earth',
  'Reading the forecast':'Az előrejelzés értelmezése','Environmental data':'Környezeti adatok',
  'Include UV, visibility and air quality':'UV-index, látástávolság és levegőminőség megjelenítése',
  'These forecasts use':'Az adatok forrása az',
- '. When enabled, Open-Meteo receives the selected city coordinates or approximate grid point. Exact GPS stays on this device. Turning this off clears cached environmental readings.':'. Ha bekapcsolod ezt a funkciót, az Open-Meteo megkapja a kiválasztott település vagy a közeli rácspont koordinátáit. A pontos GPS-helyzeted a készülékeden marad. Kikapcsoláskor a mentett környezeti adatok törlődnek.',
+ '. If you turn this on, we send Open-Meteo the location of your chosen city or a nearby point. Your exact GPS location stays on this device. Turning this off deletes the saved environmental data.':'. Ha bekapcsolod ezt a funkciót, az Open-Meteo megkapja a kiválasztott település vagy a közeli rácspont koordinátáit. A pontos GPS-helyzeted a készülékeden marad. Kikapcsoláskor a mentett környezeti adatok törlődnek.',
  'Rain':'Eső','Rain and snow':'Eső és hó','Sunny':'Napos',
  'Overcast':'Borult','Cloudy':'Felhős','Partly cloudy':'Közepesen felhős','Clear':'Derült','Calm':'Szélcsend',
  'Daily precipitation':'Napi csapadék','6 h precipitation':'6 órás csapadék','Est. 6 h snowfall':'Friss hó · 6 óra','Est. daily snowfall':'Napi friss hó','Est. snow depth':'Becsült hóvastagság',
@@ -121,15 +118,29 @@ const hungarian={
  'N':'É','S':'D','W':'Ny','E':'K','+1 day':'+1 nap','−1 day':'−1 nap'
 }
 const helpHU={
- ensemble:'Az AIFS ENS 2.0 külön fut. Minden pont egy tagot jelöl. A vonal a hőmérséklet mediánját követi. A színes sáv a tagok legkisebb és legnagyobb értéke közötti tartományt mutatja a hőmérsékletnél időpontonként, a csapadéknál hatórás időszakonként. A csapadék az előző hat óra összege, a hó vízegyenértékével együtt. A küszöbértéket elérő tagok száma a választott mennyiségtől függ. A tagok aránya nem kalibrált valószínűség. A nyílbillentyűkkel léptetheted az időt. A tagok értékei a grafikon alatt érhetők el.',
- layers:'A Felhőzet sorra kattintva összehasonlíthatod az alacsony, a középszintű és a magas felhőzetet. A rétegek átfedhetik egymást. A Jet gomb a 250 hPa-os nyomási szinten legalább 108 km/h-val fújó szeleket mutatja. A térkép színei és a kiválasztott hely adatai továbbra is a kiválasztott felszíni változóra vonatkoznak.',
  daily:'Válassz napot a térkép és az idősor frissítéséhez. A minimum és a maximum a nap során hatóránként jelzett négy érték közül a legalacsonyabb és a legmagasabb. A pont a 12 UTC-kor várható hőmérsékletet jelöli. A csapadék és a friss hó az UTC szerinti teljes napra vonatkozik. A többi időjárási adat 12 UTC-re érvényes. A hóadatok becslések. A gondolatjel hiányzó adatot jelöl.',
- views:'A földgömböt húzással forgathatod. A Térkép nézetben a mutató alatt a környező rácspontokból számított értéket látod. A városok mellett a legközelebbi rácspont adata szerepel. A két nézet hőmérsékleti színskálája eltér. A térképen vagy név alapján is választhatsz helyet. Az Előrejelzés nézetben megtalálod a teljes hatórás idősort, a napkelte és a napnyugta időpontját és a hógrafikont. Itt le is töltheted az adatokat.',
- timeline:'Válassz dátumot, vagy húzd végig a mutatót a hőmérsékleti görbén. Kisebb képernyőn a dátumsort oldalra húzva görgetheted. Az árnyékolt sávok az UTC szerinti nap négy hőmérsékleti értékének tartományát mutatják. Mindkét térkép a készülék órájához legközelebbi hatórás időpontot követi. Kézi léptetés után a Most gombbal vagy a T billentyűvel térhetsz vissza ehhez. Ha napot választasz, a térkép a 12 UTC-kor várható időjárást és a napi összegeket mutatja. A 24 UTC a következő nap 00 UTC-jét jelenti. Az Előrejelzés számlapja a nappal hosszát és időszakát mutatja UTC szerint, felül éjféllel. Válassz a négy időpont közül. A lila sáv színe a felhőzet arányával erősödik 0 és 100% között. A térképrétegek kis grafikonjainak külön skálájuk van. A pont a kiválasztott napot jelöli.',
- wind:'A fehér áramvonalak a 10 méteres magasságban várható szél pillanatnyi irányát mutatják. A mozgás sebességkülönbségeit a jobb láthatóság érdekében mérsékeltük. Az áramvonalakból nem követhető a légrészek későbbi útja. A földgömb ortografikus vetületű, peremén a földrajzi szélesség jelöléseivel.',
- totals:'A Most nézetben a csapadék és a friss hó mennyisége a jelzett időpontot megelőző hat órára vonatkozik. A napi összeg a 06, 12, 18 és a következő napi 00 UTC-kor záruló időszakok összege. A csapadékba a hó vízegyenértéke is beleszámít. A friss hó vastagságát 100 kg/m³, a meglévő hótakaróét 300 kg/m³ sűrűséggel becsüljük. A tényleges sűrűség ettől eltérhet. A szélirány azt jelzi, honnan fúj a szél, a nyilak pedig azt, merre fúj.',
- grids:'Mindkét térkép ugyanazokra az adatokra épül. A globális rács felbontása a hőmérséklet, a szél áramvonalai, a csapadék és a havazás esetében 0,5°, a szélsebesség színezése, a felhőzet és a hóvastagság esetében 1°. Európa felett sűrűbb a rács. Közép-Európában közvetlenül a modell rácspontjaiból interpolálunk. A türkiz vonal ott fut, ahol a számított hőmérséklet 2 méteres magasságban 0 °C. Az előrejelzési grafikon szélnyilai 12 UTC-re vonatkoznak. A napkelte és a napnyugta ideje helyi idő szerint értendő. A lépték a térkép közepén áthaladó szélességi körre érvényes. A csapadékot és a havazást színezés előtt vízegyenértékben interpoláljuk. A térképi becslés eltérhet a város mellett feltüntetett értéktől. A hóvastagság térképén a szürke adathiányt jelent. Az egyes rétegek színskálája minden nap azonos. A karika a kiválasztott hely, a vékony vonal a mutató alatti pont értékét jelöli. A skálán kívüli értékek a megfelelő végpontra kerülnek.',
- gestures:'A térképet a vezérlőgombokkal középre igazíthatod, átméretezheted vagy kibonthatod. Húzással mozgathatod, két ujjal nagyíthatod és kicsinyítheted. Ha a térképen van a fókusz, a nyílbillentyűket, a +, a − és a Home billentyűt is használhatod.'
+ "warning": "Kísérleti előrejelzés",
+ "safety": "A frissítések késhetnek vagy elmaradhatnak. Ha a biztonságod a tét, ne a Weather Lab alapján dönts. Nézd meg a helyi meteorológiai szolgálat hivatalos veszélyjelzéseit.",
+ "warnings": "A HungaroMet veszélyjelzései",
+ "models": "Miért van kétféle előrejelzés?",
+ "intro": "A Weather Lab az Európai Középtávú Időjárás-előrejelző Központ (ECMWF) két, mesterséges intelligencián alapuló modelljét futtatja. Mindkettő a légkör kiinduló állapotából számítja ki, hogyan alakulhat az időjárás.",
+ "single": "Az AIFS Single 2.0 egy lehetséges időjárási forgatókönyvet számít ki. Az első három oldalon ezt láthatod az egész Földre, egy térségre vagy egyetlen településre.",
+ "ens": "Az AIFS ENS 2.0 több lehetséges forgatókönyvet számít ki. Ezeket tagoknak nevezzük. Ha összehasonlítod őket, láthatod, mennyire bizonytalan az előrejelzés. A két modell eltérő időpontból indulhat.",
+ "globeTitle": "01 · Földgömb",
+ "globe": "Húzással forgathatod a földgömböt. A település nevére koppintva másik várost kereshetsz. Válaszd ki például a hőmérsékletet, a szelet vagy a csapadékot, és nézd meg, hol milyen idő várható.",
+ "now": "A Most gomb az aktuális időhöz legközelebbi előrejelzést mutatja. Az esőcsepp azt jelzi, hogy a modell a kijelzett időpontot megelőző hat órában esővel számol. Lehet, hogy éppen nem esik.",
+ "regionTitle": "02 · Térkép",
+ "region": "Nagyíts rá a környékre, és hasonlítsd össze a közeli településeket a színskála segítségével. A modell egymástól több kilométerre lévő pontokra számol. Az utcádban vagy egy hegyoldalon ettől eltérhet az időjárás.",
+ "maps": "Ha bármelyik térképen kiválasztasz egy napot, a hőmérséklet a 12 UTC-kor várható érték, a csapadék és a friss hó pedig az egész napra vonatkozik. Az UTC egységes világidő. A 12 UTC Magyarországon télen 13, nyáron 14 órát jelent.",
+ "forecastTitle": "03 · Előrejelzés",
+ "forecast": "Válassz napot és időpontot egy település részletes előrejelzéséhez. A grafikon hatóránként mutatja az értékeket. Minden csapadékoszlop az előző hat órára vonatkozik. A 12 UTC-nél látható oszlop például a 6 és 12 UTC közötti csapadékot mutatja.",
+ "snow": "A csapadékmennyiségbe az eső mellett a hó olvadásából származó víz is beleszámít. A friss hó vastagsága becslés. A napi legmagasabb és legalacsonyabb hőmérsékletet négy értékből választjuk ki. Közben melegebb vagy hidegebb is lehet.",
+ "ensembleTitle": "04 · Ensemble",
+ "spread": "Minden pont egy tagot jelöl. A színes sáv a legkisebb és a legnagyobb előre jelzett érték között húzódik. Minél szélesebb a sáv, annál jobban eltérnek a tagok egymástól. A tényleges érték a sávon kívül is lehet.",
+ "median": "A hőmérsékleti görbe a mediánt mutatja. Képzeld el, hogy a leghidegebbtől a legmelegebbig sorba rendezed az értékeket. A medián a középső érték, páros számú tag esetén a két középső átlaga.",
+ "count": "A csapadékgrafikon alatt válassz egy mennyiséget. Ha 1 mm-t választasz, a 7/10 azt jelenti, hogy tíz tagból hét legalább 1 mm csapadékot jelez arra a hat órára. Ebből önmagában nem következik, hogy 70% az eső esélye.",
+ "settingsTitle": "Adatok és beállítások",
+ "start": "Az AIFS Single kezdőidőpontja"
 }
 // Retain original text nodes so switching language preserves icons, links and focus.
 const translations=[]
