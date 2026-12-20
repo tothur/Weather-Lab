@@ -42,7 +42,7 @@ const ENS=(()=>{
     rain.push(values.getFloat32(offset+4,true)*1000)
    })
    const sorted=[...temp].sort((a,b)=>a-b)
-   return {end,day,temp,rain,median:median(sorted),low:sorted[0],high:sorted.at(-1),
+   return {end,day,temp,rain,rainLow:Math.min(...rain),rainHigh:Math.max(...rain),median:median(sorted),low:sorted[0],high:sorted.at(-1),
     hour:pad(new Date(day).getUTCHours()+6)}
   })
  }
@@ -166,7 +166,7 @@ const ENS=(()=>{
    $('ensCounts').children[j].classList.toggle('chosen',j===index)
   }
   const clock=new Intl.DateTimeFormat(locale(),{timeZone:place[3],hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short',day:'numeric',month:'short'})
-  const minRain=amount(Math.min(...s.rain)),maxRain=amount(Math.max(...s.rain))
+  const minRain=amount(s.rainLow),maxRain=amount(s.rainHigh)
   const values=[
    [s.hour+' UTC',clock.format(s.end)],
    [tr('Median'),one(s.median)+'°C'],
@@ -221,6 +221,21 @@ const ENS=(()=>{
   ctx.fillRect(cell*index,0,cell,h)
   steps.forEach((s,k)=>line(k*cell,0,k*cell,h,s.hour==='06'?colors.rule:colors.line))
   ticks.forEach(v=>line(0,y(v),w,y(v),v===0?colors.rule:colors.line))
+  if(rain){
+   // Each total covers one distinct six-hour window. Never interpolate totals.
+   ctx.save()
+   ctx.fillStyle=colors.rain
+   steps.forEach((s,k)=>{
+    const left=k*cell+3,right=(k+1)*cell-3
+    const high=y(s.rainHigh),low=y(s.rainLow)
+    ctx.globalAlpha=.28
+    ctx.fillRect(left,high,right-left,low-high)
+    ctx.globalAlpha=.9
+    line(left,high,right,high,colors.rain,1.5)
+    if(low!==high)line(left,low,right,low,colors.rain,1.5)
+   })
+   ctx.restore()
+  }
   if(rain&&threshold()<=ticks.at(-1)){
    ctx.setLineDash([5,5]);ctx.globalAlpha=.85
    line(0,y(threshold()),w,y(threshold()),colors.rain,1.2)
@@ -254,9 +269,12 @@ const ENS=(()=>{
    ctx.lineJoin='round'
    ctx.stroke()
    ctx.restore()
-   ctx.strokeStyle=colors.ink;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.beginPath()
+   ctx.save()
+   ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath()
    for(let k=0;k<steps.length;k++)edge('median',k,false)
-   ctx.stroke()
+   ctx.strokeStyle=colors.paper;ctx.lineWidth=5.5;ctx.stroke()
+   ctx.strokeStyle=colors['ens-median'];ctx.lineWidth=3.3;ctx.stroke()
+   ctx.restore()
   }
   const radius=Math.min(6.5,gap*.405)
   steps.forEach((s,k)=>{
@@ -289,7 +307,7 @@ const ENS=(()=>{
  function draw(){
   if(mode!=='ensemble'||!steps.length)return
   const style=getComputedStyle(document.body)
-  const colors=Object.fromEntries(['ink','paper','focus','accent','rain','line','rule'].map(key=>[key,style.getPropertyValue('--'+key)]))
+  const colors=Object.fromEntries(['ink','paper','focus','accent','rain','line','rule','ens-median'].map(key=>[key,style.getPropertyValue('--'+key)]))
   plotRow(false,colors);plotRow(true,colors)
  }
  function wire(){

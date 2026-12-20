@@ -41,15 +41,19 @@
 .ensP em{color:var(--rain)}
 .ensLegend,#ensInterval{margin-top:clamp(12px,2svh,32px);font-size:clamp(12px,1.25vw,24px)}
 .ensLegend{display:flex;flex-direction:column;gap:.35em}
-.ensLegend .ensBand:before{height:.75em;background:color-mix(in srgb,var(--accent) 32%,transparent);border-block:1px solid var(--accent)}
+body{--ens-median:#d4a3ff}
+body.light{--ens-median:#7719c4}
+.ensT .ensLegend{--band:var(--accent)}
+.ensP .ensLegend{--band:var(--rain)}
+.ensLegend .ensBand:before{width:1.21em;height:.75em;margin:0;border-radius:0;background:color-mix(in srgb,var(--band) 32%,transparent);border-block:1px solid var(--band)}
 @media(min-width:761px){
- .ensTitle.ensT{padding-top:clamp(10px,1.6svh,26px)}
+ .ensBoard .ensTitle{padding-top:clamp(10px,1.6svh,26px)}
  .ensLegend{margin-top:1svh;font-size:clamp(12px,min(1.25vw,1.95svh),22px)}
 }
 .ensLegend span{display:flex;align-items:center;gap:.55em}
 .ensLegend span:before{content:'';display:block;background:var(--accent);width:.65em;height:.65em;border-radius:50%;margin:0 .28em}
-.ensLegend span+span:before{width:1.21em;height:2px;background:var(--ink);border-radius:0;margin:0}
-#ensInterval{color:var(--muted)}
+.ensLegend span:nth-child(2):before{width:1.21em;height:3px;background:var(--ens-median);border-radius:0;margin:0}
+#ensInterval{color:var(--muted);margin:0;font-size:.95em}
 .ensAxis{position:relative;grid-column:2;pointer-events:none;color:var(--muted);font:500 var(--en-font)/1 var(--mono)}
 .ensAxis span{position:absolute;right:.7em;transform:translateY(-50%)}
 .ensLimit{grid-row:7;display:flex;align-items:center;gap:.4em;font:500 clamp(14px,1.55vw,32px) var(--display);letter-spacing:-.045em}
@@ -119,7 +123,7 @@
  .ensLegend,#ensInterval{margin:0;font-size:clamp(10px,2.7vw,13px);flex-direction:row;gap:7px}
  .ensLegend span{gap:4px}
  .ensLegend{flex-wrap:wrap;justify-content:end;row-gap:2px}
- .ensTitle.ensT h3{white-space:nowrap}
+ .ensTitle h3{white-space:nowrap}
  .ensLimit{justify-content:start;gap:8px}
  .ensSteps{grid-column:1;justify-content:center;align-self:center;border:0;font-size:10px}
  .ensSteps button{display:none}
