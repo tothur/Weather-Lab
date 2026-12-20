@@ -1,10 +1,10 @@
 function route(){
  const id=location.hash.slice(1)
- switchView(id==='forecast'?'report':id==='region'?'region':'orb')
+ switchView(id==='forecast'?'report':id==='region'||id==='ensemble'?id:'orb')
 }
 function syncURL(next){
  if(!D)return
- const id={orb:'globe',region:'region',report:'forecast'}[next]
+ const id={orb:'globe',region:'region',report:'forecast',ensemble:'ensemble'}[next]
  if(location.hash!=='#'+id)try{history.replaceState(null,'','#'+id)}catch{}
 }
 addEventListener('hashchange',()=>{if(D)route()})
@@ -107,6 +107,7 @@ const mapUTC=()=>['06','12','18','00'][mapSlot()]+' UTC'
 const mapKey=()=>currentFrame?'step'+currentFrame.step:'day'+i
 const dailyMaps=new Map()
 const loadingMaps=new Map()
+const mapView=()=>mode==='orb'||mode==='region'
 const activeMap=()=>currentFrame||dailyMaps.get(i)
 let dailyFallback=false
 const atlas=document.querySelector('.atlas')
@@ -134,9 +135,9 @@ async function loadDay(index){
 }
 function requestDay(index){
  loadDay(index).then(()=>{
-  if(i===index&&!currentFrame&&mode!=='report')draw()
+  if(i===index&&!currentFrame&&mapView())draw()
  }).catch(error=>{
-  if(i!==index||currentFrame||mode==='report')return
+  if(i!==index||currentFrame||!mapView())return
   stop()
   mapStatus(hu?'A térkép nem érhető el. Válaszd újra a napot.':'Map unavailable. Select the day to retry.')
   console.warn(error)
@@ -160,7 +161,7 @@ function syncToday(){
  }
 }
 async function followClock(){
- if(!D||!following||mode==='report'||document.hidden)return
+ if(!D||!following||!mapView()||document.hidden)return
  const step=nearestStep(D)
  if(currentFrame?.step===step||pendingStep!==null)return
  pendingStep=step
@@ -173,13 +174,13 @@ async function followClock(){
     return {...unpackMap(data),step}
    })
   }
-  if(!following||mode==='report'||nearestStep(D)!==step)return
+  if(!following||!mapView()||nearestStep(D)!==step)return
   dailyFallback=false
   currentFrame=lastFrame
   show(Math.floor(step/4))
   syncToday()
  }catch(err){
-  if(!following||mode==='report')return
+  if(!following||!mapView())return
   console.warn('Six-hour map unavailable, using daily overview',err)
   dailyFallback=true
   currentFrame=null
@@ -313,7 +314,14 @@ function chronograph(){
  c.arc(mobile?y:x,mobile?h-x:y,4.6,0,2*Math.PI);c.fill();c.stroke()
 }
 function switchView(next){
- if(next==='report'&&mode!=='report'&&currentFrame)sampleHour=mapSlot()
+ if(next==='ensemble'&&mode!=='ensemble'){
+  const selected=D&&(mode==='report'||!following||currentFrame)
+  ENS.enter(selected?Date.parse(D[i].date+'T00:00Z')+((mode==='report'?sampleHour:mapSlot())+1)*sixHours:Date.now())
+ }
+ if(next==='report'&&mapView()&&currentFrame)sampleHour=mapSlot()
+ $('ensView').hidden=next!=='ensemble'
+ $('modelName').textContent=next==='ensemble'?'ECMWF AIFS ENS 2.0':'ECMWF AIFS Single 2.0'
+ $('run').textContent=next==='ensemble'?'…':$('cycle').textContent
  stop();mode=next;syncURL(next)
  layout.dataset.mode=next
  $('probeMark').hidden=true
@@ -322,7 +330,7 @@ function switchView(next){
  if(next==='report')document.querySelector('.trend .nav').append(transport)
  else document.querySelector('.timeplot').append(transport)
  document.body.classList.toggle('detail',next==='report')
- for(const id of ['orb','region','report'])$(id).setAttribute('aria-pressed',id===next)
+ for(const id of ['orb','region','report','ensemble'])$(id).setAttribute('aria-pressed',id===next)
  if(next!=='region')expand(false)
  if(next!=='orb')cancelAnimationFrame(loop)
  window.scrollTo(0,0)
@@ -352,11 +360,12 @@ function wire(){
  }
  el.onpointermove=e=>{if(dragDay)move(e)}
  el.onpointercancel=el.onlostpointercapture=el.onpointerup=()=>{if(dragDay){dragDay=false;draw()}}
- for(const n of ['orb','region','report'])$(n).onclick=()=>switchView(n)
+ for(const n of ['orb','region','report','ensemble'])$(n).onclick=()=>switchView(n)
  $('more').onclick=()=>switchView('report')
  $('change').onclick=openPicker
  document.addEventListener('keydown',e=>{
   if(!D||$('picker').open||$('about').open||e.altKey||e.ctrlKey||e.metaKey)return
+  if(mode==='ensemble')return
   if(mode!=='report'&&e.key.toLowerCase()==='t'){
    e.preventDefault();returnToday()
    if($('daylist').contains(e.target))$('daylist').children[i].focus({preventScroll:true})
@@ -378,7 +387,7 @@ function wire(){
  const redrawCalendar=new ResizeObserver(()=>{chronograph();revealDay();updateEdges();fitText()})
  redrawCalendar.observe($('trace'))
  redrawCalendar.observe($('spine'))
- wireReport();wireMap();setupGlobe()
+ wireReport();wireMap();setupGlobe();ENS.wire()
 }
 function setupChoice(id,select){
  const trigger=$(id),root=trigger.parentElement,panel=$(trigger.getAttribute('aria-controls'))
@@ -414,6 +423,7 @@ function theme(redraw=true){
  $('theme').title=tr('Appearance')+' · '+tr(appearance[0].toUpperCase()+appearance.slice(1))
  $('theme').setAttribute('aria-label',$('theme').title)
  $('theme').innerHTML=glyph(appearance==='auto'?'auto':night?'moon':'sun')
+ if(redraw&&D&&mode==='ensemble')return ENS.draw()
  if(redraw&&D){if(mode==='report'){renderDial();plot()}else{chronograph();draw()}}
 }
 theme()
@@ -452,6 +462,7 @@ function updateSolarClock(){
  updateFreshness()
  const now=Date.now(),[,x,y,timeZone]=place
  solarTimer=setTimeout(updateSolarClock,60000-now%60000+20)
+ if(mode==='ensemble'){ENS.freshness();return}
  if(mode!=='report'){followClock();return}
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'2-digit',
   day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
@@ -620,7 +631,7 @@ function updateFreshness(now=new Date()){
  const day=parts.year+'-'+parts.month+'-'+parts.day
  const cutoff=(parts.hour+parts.minute)>='1030'?day:new Date(Date.parse(day+'T00:00Z')-86400000).toISOString().slice(0,10)
  const notice=$('delayNotice')
- notice.hidden=F.days[0].date>=cutoff
+ notice.hidden=mode==='ensemble'||F.days[0].date>=cutoff
  if(!notice.hidden)notice.textContent=(hu?'A frissítés késik. A megjelenített futás ideje: ':'Update delayed. Showing the run from ')+$('cycle').textContent
 }
 function renderRun(){
@@ -702,6 +713,7 @@ function pick(k){
 let renderedDay
 function show(k){
  hideReading()
+ if(mode==='ensemble')return ENS.show()
  i=(k+D.length)%D.length
  const d=D[i],p=d.points[mapSlot()]
  $('mobileDate').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})

@@ -6,7 +6,7 @@ ECMWF AIFS Single 2.0 runs locally on Apple Metal with the [Hugging Face wrapper
 
 Serve the directory with a static HTTP server. The site loads core.gz (compressed JSON with all location forecasts), then requests six-hour maps or daily maps on demand. About this forecast → Save 15 daily maps offline stores the current cycle’s daily overviews. The complete forecast.gz is retained for existing readers. Run export.py YYYYMMDD00 with the sibling weather-lab environment after a complete local 360 h run. Publish `core.gz`, `forecast.gz` and `frames/*.gz` together. The latter are requested individually using the forecast lead in hours and validated against the loaded cycle. Globe and Region default to the nearest six-hour timestamp by device clock, clamped to the run, with ties going to the later sample. Now (T) restores this mode. If the matching frame is unavailable the daily overview remains usable.
 
-Days are UTC. The four samples end at 06, 12, 18 and 00 UTC the next day. Daily precipitation sums four six-hour water equivalents. City values use nearest grid points. Manually selected daily maps show noon UTC conditions and daily totals. Now mode uses the selected six-hour instant and preceding six-hour totals. Wind direction labels indicate source and arrows indicate flow. Conditions describe cloudiness. Humidity is estimated from temperature and dew point. Solar positions use Astropy and a standard apparent horizon, without local obstructions. Solar energy is accumulated surface shortwave radiation. Map rasters use nearest nodes, quantization and display interpolation, coarser at world scale. One deterministic forecast, no probabilities.
+Days are UTC. The four samples end at 06, 12, 18 and 00 UTC the next day. Daily precipitation sums four six-hour water equivalents. City values use nearest grid points. Manually selected daily maps show noon UTC conditions and daily totals. Now mode uses the selected six-hour instant and preceding six-hour totals. Wind direction labels indicate source and arrows indicate flow. Conditions describe cloudiness. Humidity is estimated from temperature and dew point. Solar positions use Astropy and a standard apparent horizon, without local obstructions. Solar energy is accumulated surface shortwave radiation. Map rasters use nearest nodes, quantization and display interpolation, coarser at world scale. Globe, Region and Forecast show a single deterministic forecast. Ensemble displays the separate AIFS ENS 2.0 run.
 
 ## Locations
 
@@ -53,3 +53,15 @@ The exporter includes a base64 globe block in forecast.gz. For each day at noon 
 Expand Cloud cover in any six-hour reading to compare low, middle and high cloud cover across all four times. Each layer is a percentage of sky cover. The layers can overlap. The optional `clouds.gz` stores AIFS lcc, mcc and hcc as whole percentages in node, time, layer order.
 
 Jet switches both map views to 250 hPa streamlines where the interpolated horizontal wind speed reaches 30 m/s (108 km/h). This is a fixed-pressure visualization of strong winds. The altitude of an actual jet core varies. The selected surface layer is still shown underneath. Daily maps use 12 UTC and Now uses the nearest six-hour forecast time. Each `frames/jet-NNN.gz` contains signed eastward and northward winds in whole m/s on a 360 × 181 grid from Greenwich, north to south. Both optional datasets load on demand and are cached by cycle after use.
+
+## 04 Ensemble
+
+Open `#ensemble` for ECMWF AIFS ENS 2.0. This view loads `ensemble.gz` on demand and shares the location picker. Its UTC cycle and lead times are independent of Single. The 72-hour ensemble initialized on 20 December 2026 at 00 UTC uses ten members. To regenerate it from the sibling ENS run directories, run the following in this directory.
+
+```sh
+../weather-lab/.venv/bin/python export_ensemble.py 2026122000 --hours 72 --members 1 2 3 4 5 6 7 8 9 10
+```
+
+Provide the exact member IDs and a 24–120 hour horizon in six-hour increments. The exporter uses the latest timestamped forecast folder per requested member, checks each step against the dashboard grid and replaces the file only after validation. The morning Single job remains independent. Reload the page after exporting. The packed series contains little-endian float32 pairs of 2 m temperature in kelvin and preceding six-hour total precipitation in metres, ordered by dashboard node, step, then member. The view converts to °C and mm.
+
+The white line follows median temperature. Member positions match across plots. Hollow blue circles indicate zero. The dashed line marks the selected threshold when in range. Counts are raw member frequencies. Use the date and time controls, arrow keys or touch to inspect a time. Expand Member readings for individual amounts.

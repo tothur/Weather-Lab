@@ -5,7 +5,7 @@ function orient(city){
  origin=[wrap(city[1]-10),clamp(city[2]-Math.sign(city[2])*16,-73,73)]
 }
 function draw(){
- if(!D)return
+ if(!D||!mapView())return
  if(mode!=='report')updateJets()
  if(mode!=='report'&&!activeMap()){
   cancelAnimationFrame(loop)

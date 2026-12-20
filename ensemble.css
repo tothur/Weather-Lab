@@ -1,0 +1,131 @@
+/* Four views share the same masthead. Leave room for the Hungarian labels. */
+@media(min-width:741px){
+ header nav{position:static;transform:none;margin-inline:auto;gap:clamp(12px,1.8vw,40px)}
+ header .meta,header .actions{margin-left:0}
+}
+@media(min-width:741px) and (max-width:1100px){
+ header .meta{display:none}
+ header nav button,html[lang=hu] header nav button{font-size:clamp(9px,1.06vw,12px)}
+}
+@media(max-width:740px){
+ header nav,html[lang=hu] header nav{justify-content:space-between;gap:4px}
+ header nav button,html[lang=hu] header nav button{font-size:clamp(8px,2.4vw,12px);gap:.32em;letter-spacing:0}
+}
+@media(max-width:430px){header nav sup{display:none}}
+.layout[data-mode=ensemble],#ensView [hidden]{display:none}
+#ensView{--en-font:clamp(12px,1.12vw,20px);--axis:clamp(44px,4.7vw,85px);--plot:clamp(150px,23svh,25vw);--hours:clamp(54px,7.4svh,100px);--counts:clamp(66px,8.4svh,108px);--rows:var(--hours) 0 var(--plot) 0 var(--plot) 0 var(--counts)}
+.ensHead{display:flex;align-items:flex-start;justify-content:space-between;gap:2vw;padding:clamp(10px,1.65svh,34px) 0;text-align:right}
+#ensDates{display:flex;border-top:1px solid var(--rule)}
+#ensDates button{flex:1;min-width:0;height:40px;font:500 clamp(11px,1.1vw,18px) var(--mono);text-transform:uppercase}
+#ensDates [aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#ensPlace,#ensDay{font:500 clamp(20px,3.65vw,78px)/1.12 var(--display);letter-spacing:-.053em;word-spacing:.05em}
+#ensPlace{min-width:0;gap:.32em;justify-content:start;padding-bottom:.1em}
+#ensPlace span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ensPlace span+span{display:flex;font-size:.57em}
+#ensDay{white-space:nowrap;color:var(--accent)}
+#ensMeta,#ensStatus,.ensSteps,#ensTimes small,#ensInterval{font:500 var(--en-font)/1.3 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+#ensMeta{margin-top:.7em;color:var(--muted);white-space:pre}
+#ensStatus:not(:empty){padding:12px 0;color:var(--muted)}
+#ensRetry{padding:10px 24px;color:var(--paper);background:var(--accent);margin-bottom:20px}
+.ensBoard,#ensTrack{display:grid;grid-template-rows:var(--rows);isolation:isolate}
+.ensBoard{grid-template-columns:22% var(--axis) minmax(0,1fr);border-block:1px solid var(--rule)}
+.ensSteps,.ensTitle,.ensLimit{grid-column:1/3;align-self:stretch}
+.ensSteps{grid-row:1;display:flex;gap:.75em;align-items:center;color:var(--muted);border-bottom:1px solid var(--rule)}
+.ensSteps button{width:34px;height:36px;border:1px solid var(--line);color:var(--ink)}
+#ensLead{min-width:7ch;text-align:center}
+.ensT{grid-row:3}
+.ensP{grid-row:5}
+.ensTitle{padding-top:clamp(16px,2.4svh,40px);padding-right:var(--axis);border-bottom:1px solid var(--rule)}
+.ensTitle h3{font:510 clamp(17px,2.18vw,48px)/1.22 var(--display);letter-spacing:-.055em}
+.ensTitle em{display:block;color:var(--accent);font-style:normal}
+.ensP em{color:var(--rain)}
+.ensLegend,#ensInterval{margin-top:clamp(12px,2svh,32px);font-size:clamp(12px,1.25vw,24px)}
+.ensLegend{display:flex;flex-direction:column;gap:.45em}
+.ensLegend span{display:flex;align-items:center;gap:.55em}
+.ensLegend span:before{content:'';display:block;background:var(--accent);width:.65em;height:.65em;border-radius:50%;margin:0 .28em}
+.ensLegend span+span:before{width:1.21em;height:2px;background:var(--ink);border-radius:0;margin:0}
+#ensInterval{color:var(--muted)}
+.ensAxis{position:relative;grid-column:2;pointer-events:none;color:var(--muted);font:500 var(--en-font)/1 var(--mono)}
+.ensAxis span{position:absolute;right:.7em;transform:translateY(-50%)}
+.ensLimit{grid-row:7;display:flex;align-items:center;gap:.4em;font:500 clamp(14px,1.55vw,32px) var(--display);letter-spacing:-.045em}
+.ensLimit select{color:var(--rain);height:40px;padding:0 1.15em 0 0;font:inherit;letter-spacing:inherit;color-scheme:inherit}
+.ensLimit .glyph{margin-left:-1.6em;color:var(--rain);pointer-events:none;width:1em}
+#ensScroll{grid-row:1/-1;grid-column:3;overflow:auto hidden;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;overscroll-behavior-x:contain}
+#ensTrack{grid-template-columns:minmax(0,1fr);position:relative}
+#ensTimes,#ensCounts{display:flex}
+#ensTimes{grid-row:1;border-bottom:1px solid var(--rule)}
+#ensCounts{grid-row:7}
+#ensTimes button,#ensCounts>div{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;border-left:1px solid var(--line);gap:4px;cursor:pointer;min-width:0}
+#ensTimes button{font:500 clamp(13px,1.65vw,34px)/1.2 var(--display);letter-spacing:-.035em;outline-offset:-3px}
+#ensTimes small{font-size:clamp(10px,.92vw,18px);color:var(--muted)}
+#ensTrack.oneDay #ensTimes small{display:none}
+#ensTimes em{font-style:normal;font-size:.8em}
+#ensTimes button[aria-pressed=true],#ensCounts .chosen{background:var(--focus)}
+#ensTimes button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 3px var(--accent)}
+#ensTimes button[aria-pressed=true] small{color:inherit}
+#ensTrack canvas{width:100%;height:100%;display:block;cursor:crosshair;box-shadow:inset 0 -1px var(--rule)}
+#ensCounts b{font:510 clamp(18px,2.35vw,52px)/1.1 var(--display);letter-spacing:-.055em;color:var(--rain)}
+#ensCounts b span{font-size:.77em}
+#ensCounts i{display:flex;gap:2px;width:min(85%,var(--member-width))}
+#ensCounts i span{flex:1;background:var(--rule);height:5px}
+#ensCounts .wet{background:var(--rain)}
+#ensReadout{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:clamp(13px,1.24vw,25px);padding:clamp(14px,2.1svh,46px) 0}
+#ensReadout div{display:flex;align-items:baseline;gap:.62em;white-space:nowrap;color:var(--muted)}
+#ensReadout b,#ensReadout div:first-child{font:490 1.25em/1.26 var(--display);color:var(--ink);letter-spacing:-.04em}
+#ensReadout div:first-child{color:var(--accent)}
+#ensReadout div:first-child b{font:500 .78em var(--mono);letter-spacing:0;color:var(--muted)}
+#ensReadout div:last-child b{color:var(--rain)}
+#ensDetails{border-top:1px solid var(--line);padding:12px 0;color:var(--muted)}
+#ensDetails summary{cursor:pointer;width:fit-content;font-size:14px}
+#ensValues{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:4px 2vw}
+#ensValues div{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font:500 14px var(--mono)}
+#ensValues b{color:var(--accent);margin-left:auto}
+#ensValues b+b{color:var(--rain)}
+#ensTrack.dense #ensTimes em{display:none}
+#ensTrack.dense #ensCounts b{font-size:clamp(16px,1.45vw,26px)}
+#ensTrack.dense #ensTimes button{font-size:16px}
+#ensTrack.dense #ensTimes small{font-size:11px}
+@media(min-width:1101px){
+ #ensLead:after{content:" h"}
+ #ensReadout div+div{border-left:1px solid var(--rule);padding-left:2.5vw}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #ensLead:after{content:" h"}
+}
+@media(max-width:1100px){
+ #ensReadout{display:grid;grid-template-columns:auto auto}
+ #ensReadout div:nth-child(even){justify-content:end}
+ #ensMeta:after{content:attr(data-cycle);display:block;margin-top:3px}
+}
+@media(max-width:760px){
+ #ensView{--plot:clamp(148px,21svh,230px);--axis:35px;--hours:49px;--counts:50px;--rows:var(--hours) 40px var(--plot) 40px var(--plot) 40px var(--counts)}
+ .ensHead{display:block;text-align:left;padding-top:10px}
+ #ensPlace{max-width:100%;font-size:clamp(23px,6.6vw,36px)}
+ #ensDay{font-size:clamp(16px,4.75vw,25px);white-space:normal;margin-top:6px}
+ #ensMeta{font-size:11px;letter-spacing:0}
+ .ensBoard{grid-template-columns:var(--axis) minmax(0,1fr)}
+ #ensScroll{grid-column:2}
+ .ensTitle.ensT{grid-row:2}
+ .ensTitle.ensP{grid-row:4}
+ .ensLimit{grid-row:6}
+ .ensTitle,.ensLimit{z-index:1;display:flex;align-items:center;justify-content:space-between;padding:0;gap:3px;background:var(--paper);border:0;border-top:1px solid var(--rule)}
+ .ensTitle h3,.ensLimit{font-size:clamp(13px,3.5vw,19px);letter-spacing:-.04em}
+ .ensTitle em{display:inline}
+ .ensLegend,#ensInterval{margin:0;font-size:clamp(10px,2.7vw,13px);flex-direction:row;gap:7px}
+ .ensLegend span{gap:4px}
+ .ensLimit{justify-content:start;gap:8px}
+ .ensSteps{grid-column:1;justify-content:center;align-self:center;border:0;font-size:10px}
+ .ensSteps button{display:none}
+ #ensDates button{font-size:clamp(9px,2.6vw,15px)}
+ #ensLead{min-width:0;overflow-wrap:anywhere}
+ .ensAxis{grid-column:1;font-size:10px}
+ .ensAxis span{right:4px}
+ #ensTimes button,#ensTrack.dense #ensTimes button{font-size:14px}
+ #ensTimes small,#ensTrack.dense #ensTimes small{font-size:10px}
+ #ensTimes em{display:none}
+ #ensReadout{font-size:12px;gap:12px 4px}
+ #ensReadout div,#ensReadout div:first-child{flex-direction:column;gap:4px;align-items:start}
+ #ensReadout div:nth-child(even){align-items:end}
+ #ensReadout b,#ensReadout div:first-child{font-size:clamp(12px,3.65vw,18px)}
+ #ensReadout div:first-child b{font-size:11px}
+}

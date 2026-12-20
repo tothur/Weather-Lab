@@ -54,6 +54,8 @@ function placeName([name,,,,cc]){
 }
 const hungarian={
  'Save 15 daily maps offline':'A 15 napi térkép mentése offline használatra',
+ 'Ensemble':'Együttes','Member':'Tag','Median':'Medián','Members ≥':'Tagok ≥','Member readings':'A tagok értékei',
+ 'Previous interval':'Előző időszak','Next interval':'Következő időszak','Retry':'Újra',
  'Language':'Nyelv','View':'Nézet','Globe':'Földgömb','Region':'Térkép','Forecast':'Előrejelzés',
  'Loading forecast…':'Az előrejelzés betöltése…','About this forecast':'Az előrejelzésről',
  'Appearance':'Megjelenés','Auto':'Automatikus','System':'Rendszer','Light':'Világos','Dark':'Sötét',
@@ -118,6 +120,7 @@ const hungarian={
  'N':'É','S':'D','W':'Ny','E':'K','+1 day':'+1 nap','−1 day':'−1 nap'
 }
 const helpHU={
+ ensemble:'Az AIFS ENS 2.0 külön fut. Minden pont egy tagot jelöl. A vonal a hőmérséklet mediánját követi. A csapadék az előző hat óra összege, a hó vízegyenértékével együtt. A küszöbértéket elérő tagok száma a választott mennyiségtől függ. A tagok aránya nem kalibrált valószínűség. A nyílbillentyűkkel léptetheted az időt. A tagok értékei a grafikon alatt érhetők el.',
  layers:'A Felhőzet sorra kattintva összehasonlíthatod az alacsony, a középszintű és a magas felhőzetet. A rétegek átfedhetik egymást. A Jet gomb a 250 hPa-os nyomási szinten legalább 108 km/h-val fújó szeleket mutatja. A térkép színei és a kiválasztott hely adatai továbbra is a kiválasztott felszíni változóra vonatkoznak.',
  daily:'Válassz napot a térkép és az idősor frissítéséhez. A minimum és a maximum a nap során hatóránként jelzett négy érték közül a legalacsonyabb és a legmagasabb. A pont a 12 UTC-kor várható hőmérsékletet jelöli. A csapadék és a friss hó az UTC szerinti teljes napra vonatkozik. A többi időjárási adat 12 UTC-re érvényes. A hóadatok becslések. A gondolatjel hiányzó adatot jelöl.',
  views:'A földgömböt húzással forgathatod. A Térkép nézetben a mutató alatt a környező rácspontokból számított értéket látod. A városok mellett a legközelebbi rácspont adata szerepel. A két nézet hőmérsékleti színskálája eltér. A térképen vagy név alapján is választhatsz helyet. Az Előrejelzés nézetben megtalálod a teljes hatórás idősort, a napkelte és a napnyugta időpontját és a hógrafikont. Itt le is töltheted az adatokat.',

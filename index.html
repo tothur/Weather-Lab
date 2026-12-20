@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#050609">
   <title>Weather Lab · Budapest</title>
   <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="ensemble.css?v=1">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=5">
   <link rel="manifest" href="manifest.webmanifest">
@@ -23,8 +24,8 @@
     <path transform="rotate(130 50 50)" d="M50 10C19 24 30 63 50 61C24 75 7 22 50 10Z M26 26C12 44 29 70 46 67C21 77 9 44 26 26Z"/>
     <path transform="rotate(250 50 50)" d="M50 10C19 24 30 63 50 61C24 75 7 22 50 10Z M26 26C12 44 29 70 46 67C21 77 9 44 26 26Z"/>
   </svg><span>Weather<em>Lab</em></span></div>
-<nav aria-label="View"><button id="orb" aria-pressed="true"><sup>01</sup>Globe</button><button id="region" aria-pressed="false"><sup>02</sup>Region</button><button id="report" aria-pressed="false"><sup>03</sup>Forecast</button></nav>
-<div class="meta"><span>ECMWF AIFS Single 2.0</span><strong id="run">Loading forecast…</strong></div>
+<nav aria-label="View"><button id="orb" aria-pressed="true"><sup>01</sup>Globe</button><button id="region" aria-pressed="false"><sup>02</sup>Region</button><button id="report" aria-pressed="false"><sup>03</sup>Forecast</button><button id="ensemble" aria-pressed="false"><sup>04</sup>Ensemble</button></nav>
+<div class="meta"><span id="modelName">ECMWF AIFS Single 2.0</span><strong id="run">Loading forecast…</strong></div>
 <div class="actions">
 <div class="choice">
 <button id="language" aria-label="Language" aria-controls="languages" aria-expanded="false">EN<span data-icon="down"></span></button>
@@ -125,7 +126,40 @@
 </div><p data-help="daily">Choose a day to move the map and timeline. Highs and lows use four six-hourly samples. The dot on each range marks 12 UTC. Precipitation and snowfall cover 00–00 UTC. Other meteorological readings are at 12 UTC. Snow values are estimates. Dashes indicate missing data.</p>
 </section>
 <p id="alpineNote" hidden>Village forecast without elevation correction. Conditions on the slopes may differ.</p>
-</div></main>
+</div>
+<section id="ensView" aria-label="Ensemble" hidden>
+ <div class="ensHead">
+  <button id="ensPlace" aria-haspopup="dialog"><span></span><span data-icon="down"></span></button>
+  <div><h2 id="ensDay"></h2><div id="ensMeta"></div></div>
+ </div>
+ <div id="ensStatus" role="status"></div>
+ <button id="ensRetry" hidden>Retry</button>
+ <div id="ensContent" hidden>
+  <div id="ensDates"></div>
+  <div class="ensBoard">
+   <div class="ensSteps"><button id="ensPrev" data-icon="left" aria-label="Previous interval"></button>
+    <span id="ensLead"></span><button id="ensNext" data-icon="right" aria-label="Next interval"></button></div>
+   <div class="ensTitle ensT"><h3>Temperature <em>°C</em></h3>
+    <div class="ensLegend"><span>Member</span><span>Median</span></div></div>
+   <div class="ensTitle ensP"><h3>Precipitation <em>mm / 6 h</em></h3>
+    <div id="ensInterval"></div></div>
+   <div class="ensLimit"><label for="ensCut">Members ≥</label><select id="ensCut"></select><span data-icon="down"></span></div>
+   <div class="ensAxis ensT" id="ensDegrees" aria-hidden="true"></div>
+   <div class="ensAxis ensP" id="ensMillimetres" aria-hidden="true"></div>
+   <div id="ensScroll">
+    <div id="ensTrack">
+     <div id="ensTimes"></div>
+     <canvas class="ensT" id="ensTemp" aria-hidden="true"></canvas>
+     <canvas class="ensP" id="ensRain" aria-hidden="true"></canvas>
+     <div id="ensCounts" aria-hidden="true"></div>
+    </div>
+   </div>
+  </div>
+  <div id="ensReadout" aria-live="polite"></div>
+  <details id="ensDetails"><summary>Member readings</summary><div id="ensValues"></div></details>
+ </div>
+</section>
+</main>
 <div class="notice" role="note">Weather Lab is an experimental weather dashboard. Regular updates are not guaranteed. Always consult forecasts reviewed by meteorologists and follow <a href="https://www.met.hu/idojaras/veszelyjelzes/">HungaroMet’s official weather warnings</a>.</div>
 <dialog id="picker" aria-labelledby="pickTitle">
   <div class="row"><h2 id="pickTitle">Choose location</h2><button id="closePicker" aria-label="Close">×</button></div>
@@ -147,6 +181,7 @@
 <dialog id="about"><div class="row"><h2>Weather Lab</h2><button id="closeAbout" aria-label="Close">×</button></div>
 <h3>Orbital 03</h3>
 <p>ECMWF AIFS Single 2.0 · Local Apple Metal inference<br>Initialized <span id="cycle"></span>. One deterministic run. Uncertainty increases with lead time. This experimental forecast is unsuitable for safety decisions.</p>
+<p data-help="ensemble">AIFS ENS 2.0 runs separately. Each dot represents one member. The line follows the median temperature. Precipitation includes snow as water equivalent over the previous six hours. Change the threshold to count members reaching that amount. These counts are uncalibrated. Use arrow keys to select a time and open Member readings for exact values.</p>
 <p id="gridInfo"></p>
 <h3>Data sources</h3>
 <p><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF Open Data</a> and <a href="https://www.geonames.org/">GeoNames</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Natural Earth boundaries</p>
@@ -162,12 +197,13 @@
 <label class="envSetting"><input type="checkbox" id="envToggle"> Include UV, visibility and air quality</label>
 <p>These forecasts use <a href="https://open-meteo.com/en/docs">Open-Meteo</a> and <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a>. When enabled, Open-Meteo receives the selected city coordinates or approximate grid point. Exact GPS stays on this device. Turning this off clears cached environmental readings.</p>
 <p id="envNote"></p></dialog>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <script src="locations.js?v=4"></script>
 <script src="map.js?v=6"></script>
 <script src="environment.js?v=4"></script>
-<script src="globe.js?v=6"></script>
+<script src="globe.js?v=7"></script>
 <script src="forecast.js?v=6"></script>
 <script src="atmosphere.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="ensemble.js?v=1"></script>
+<script src="app.js?v=7"></script>
 </body></html>
