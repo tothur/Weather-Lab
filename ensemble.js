@@ -248,17 +248,41 @@ const ENS=(()=>{
    }
   }
   if(!rain){
-   // Member dots are offset horizontally for visibility. Keep the range
-   // constant across each cluster and connect only between clusters.
+   // Use horizontal tangents at each six-hour sample. Delay a narrowing
+   // edge just enough to enclose horizontally offset member dots.
    const last=run.members.length-1
-   const edge=(field,k,reverse)=>{
-    ctx.lineTo(x(k,reverse?last:0),y(steps[k][field]))
-    ctx.lineTo(x(k,reverse?0:last),y(steps[k][field]))
+   const center=k=>(k+.5)*cell
+   function hold(k,dir,field){
+    if(field==='median')return 0
+    const base=steps[k][field],delta=steps[k+dir][field]-base
+    if(field==='low'?delta<=0:delta>=0)return 0
+    let extent=0
+    steps[k].temp.forEach((v,j)=>{
+     const offset=dir*(x(k,j)-center(k))
+     if(offset<=0)return
+     const t=offset/cell
+     if((v-base)/delta<t*t*(3-2*t))extent=Math.max(extent,offset)
+    })
+    return extent
+   }
+   function trace(field,dir){
+    let k=dir===1?0:steps.length-1
+    ctx.lineTo(x(k,dir===1?0:last),y(steps[k][field]))
+    for(;k+dir>=0&&k+dir<steps.length;k+=dir){
+     const next=k+dir
+     const a=center(k)+dir*hold(k,dir,field)
+     const b=center(next)-dir*hold(next,-dir,field)
+     const from=y(steps[k][field]),to=y(steps[next][field])
+     const dx=(b-a)/3
+     ctx.lineTo(a,from)
+     ctx.bezierCurveTo(a+dx,from,b-dx,to,b,to)
+    }
+    ctx.lineTo(x(k,dir===1?last:0),y(steps[k][field]))
    }
    ctx.save()
    ctx.beginPath()
-   for(let k=0;k<steps.length;k++)edge('high',k,false)
-   for(let k=steps.length-1;k>=0;k--)edge('low',k,true)
+   trace('high',1)
+   trace('low',-1)
    ctx.closePath()
    ctx.fillStyle=colors.accent
    ctx.globalAlpha=.32
@@ -271,9 +295,8 @@ const ENS=(()=>{
    ctx.restore()
    ctx.save()
    ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath()
-   for(let k=0;k<steps.length;k++)edge('median',k,false)
-   ctx.strokeStyle=colors.paper;ctx.lineWidth=5.5;ctx.stroke()
-   ctx.strokeStyle=colors['ens-median'];ctx.lineWidth=3.3;ctx.stroke()
+   trace('median',1)
+   ctx.strokeStyle=colors.ink;ctx.lineWidth=2.2;ctx.stroke()
    ctx.restore()
   }
   const radius=Math.min(6.5,gap*.405)
@@ -307,7 +330,7 @@ const ENS=(()=>{
  function draw(){
   if(mode!=='ensemble'||!steps.length)return
   const style=getComputedStyle(document.body)
-  const colors=Object.fromEntries(['ink','paper','focus','accent','rain','line','rule','ens-median'].map(key=>[key,style.getPropertyValue('--'+key)]))
+  const colors=Object.fromEntries(['ink','paper','focus','accent','rain','line','rule'].map(key=>[key,style.getPropertyValue('--'+key)]))
   plotRow(false,colors);plotRow(true,colors)
  }
  function wire(){
