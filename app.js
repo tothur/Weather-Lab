@@ -683,7 +683,7 @@ async function init(){
  }
  i=Math.floor(nearestStep(F.days)/4)
  route()
- selectPlace(F.catalog[0]);syncURL(mode)
+ selectPlace(startupPlace());syncURL(mode)
 }
 function buildDays(){
  all=D.flatMap(d=>d.points)

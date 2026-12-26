@@ -123,6 +123,22 @@ function selectPlace(city,keepMap=false){
  updateSolarClock()
  if($('picker').open)$('picker').close()
 }
+const startupPlaceKey='weatherStartupPlace'
+function startupPlace(){
+ const saved=settings.get(startupPlaceKey)
+ if(!saved)return F.catalog[0]
+ if(!saved.startsWith('@'))return F.catalog.find(city=>cityKey(city)===saved)??F.catalog[0]
+ const coords=saved.slice(1).split(',')
+ if(coords.length===2&&coords.every(part=>part.trim())){
+  const [x,y]=coords.map(Number)
+  if(inside(x,y))return coordinate(x,y)
+ }
+ return F.catalog[0]
+}
+function selectFromPicker(city,remember=city){
+ selectPlace(city)
+ settings.set(startupPlaceKey,cityKey(remember))
+}
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o')
 function cityButton(city,subtitle){
  const btn=document.createElement('button')
@@ -130,7 +146,7 @@ function cityButton(city,subtitle){
  btn.textContent=placeName(city)
  info.textContent=subtitle||city[4]+' · '+formatCoords(city[1],city[2])
  btn.append(info)
- btn.onclick=()=>selectPlace(city)
+ btn.onclick=()=>selectFromPicker(city)
  return btn
 }
 function results(){
@@ -227,8 +243,12 @@ function setupLocations(){
    if(id!==requestID)return
    $('locate').disabled=false
    const {longitude:x,latitude:y}=coords
-   if(inside(x,y))selectPlace(coordinate(x,y))
-   else offerCity(x,y)
+   if(!inside(x,y)){offerCity(x,y);return}
+   const city=coordinate(x,y)
+   const [gridLon,gridLat]=F.coords[city[6]]
+   const lon=wrap(gridLon)
+   const remembered=inside(lon,gridLat)?coordinate(lon,gridLat):F.catalog[nearest(F.catalog,x,y,1)[0]]
+   selectFromPicker(city,remembered)
   },err=>{
    if(id!==requestID)return
    $('locate').disabled=false
