@@ -5,11 +5,7 @@ from scipy.spatial import cKDTree
 import numpy as np, json,sys,gzip,base64
 from datetime import datetime,timedelta,timezone
 from zoneinfo import ZoneInfo
-from astropy.coordinates import ITRS, get_sun, AltAz, EarthLocation
-from astropy.time import Time
-from astropy import units as u
-from astropy.utils import iers
-iers.conf.auto_download=False
+from solar import solar_directions
 cycle=sys.argv[1]
 src=Path('../weather-lab/forecasts/df8ae3e2')/cycle
 start=datetime.strptime(cycle,'%Y%m%d%H').replace(tzinfo=timezone.utc)
@@ -40,9 +36,7 @@ series=np.empty((len(nodes),60,8),dtype='<i2')
 snow=np.empty((len(nodes),60,2),dtype='<u2')
 cloud_layers=np.empty((len(nodes),60,3),dtype='uint8')
 # Earth-fixed solar direction at 10-minute intervals, padded for all time zones.
-times=Time(start)+np.arange(-144,17*144+1)*10*u.minute
-vectors=get_sun(times).transform_to(ITRS(obstime=times)).cartesian.xyz.value.T
-directions=(vectors/np.linalg.norm(vectors,axis=1)[:,None]).round(8).tolist()
+directions=solar_directions(start,np.arange(-144,17*144+1)*10).round(8).tolist()
 rows,first,count=np.unique(lat,return_index=True,return_counts=True)
 def grid(w,s,e,n,nx,ny):
  y=np.linspace(n,s,ny)
@@ -55,10 +49,9 @@ grids=[grid(*b) for b in bounds]
 fine=grid(-180,-90,180,90,721,361)
 assert np.array_equal(fine[::2,::2],grids[2])
 extra=np.concatenate([fine[::2,1::2].ravel(),fine[1::2,:-1].ravel()])
-location=EarthLocation.from_geodetic(19.04,47.498)
+location=xyz(19.04,47.498)[0]
 def sun(date):
- times=Time(date)+np.arange(1440)*u.minute
- alt=get_sun(times).transform_to(AltAz(obstime=times,location=location)).alt.deg
+ alt=np.degrees(np.arcsin(np.clip(solar_directions(date,np.arange(1440))@location,-1,1)))
  daylight=np.flatnonzero(alt>-.833)
  a,b=int(daylight[0]),int(daylight[-1])+1
  def clock(i):return (date+timedelta(minutes=int(i))).astimezone(zone).strftime('%H:%M')
