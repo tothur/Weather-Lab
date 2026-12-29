@@ -90,7 +90,7 @@ const hungarian={
  'Close':'Bezárás',
  'City, ski resort or coordinates':'Település, síterep vagy koordináták','Use my location':'Saját helyzetem','Save favorite':'Kedvencekhez adás','Remove favorite':'Törlés a kedvencekből',
  'Any point from 44–54° N, 8–26° E, plus major cities worldwide. Exact GPS coordinates stay on this device.':'A 44–54° északi szélesség és a 8–26° keleti hosszúság közötti terület bármely pontját, illetve a világ nagyvárosait választhatod. A pontos GPS-koordináták a készülékeden maradnak.',
- 'Ski resorts':'Síterepek','Austria':'Ausztria','Switzerland':'Svájc',
+ 'All resorts':'Összes síterep','Germany':'Németország','Italy':'Olaszország','Norway':'Norvégia','Sweden':'Svédország','Slovakia':'Szlovákia','Romania':'Románia','Ski resorts':'Síterepek','Austria':'Ausztria','Switzerland':'Svájc',
  'Data sources':'Adatforrások','and':'és','adapted under':'felhasználásával, a','· Natural Earth boundaries':'licenc alapján · Országhatárok: Natural Earth',
  'Reading the forecast':'Az előrejelzés értelmezése','Environmental data':'Környezeti adatok',
  'Include UV, visibility and air quality':'UV-index, látástávolság és levegőminőség megjelenítése',

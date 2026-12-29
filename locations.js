@@ -2,7 +2,8 @@ const $=id=>document.getElementById(id)
 // Catalog and grid coordinates are longitude first. GPS positions stay in memory.
 let place, packed, snowPacked, searchKeys, requestID=0
 const isResort=city=>city[5].split('|')[0]==='ski resort'
-const skiCountry=city=>city[4]==='AT'?'Austria':'Switzerland'
+const skiCountries={AT:'Austria',CH:'Switzerland',DE:'Germany',IT:'Italy',NO:'Norway',SE:'Sweden',SK:'Slovakia',RO:'Romania'}
+const skiCountry=city=>skiCountries[city[4]]??city[4]
 const rad=Math.PI/180
 function distance(x,y,lon,lat){
  const a=Math.sin((lat-y)*rad/2)**2+Math.cos(y*rad)*Math.cos(lat*rad)*Math.sin((lon-x)*rad/2)**2
@@ -172,7 +173,7 @@ function cityButton(city,subtitle){
 function results(){
  const input=normalize($('search').value.trim())
  const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland')
- const ski=/^ski(?: resorts?| (austria|switzerland))?$/.exec(query)
+ const ski=/^ski(?: resorts?| (austria|switzerland|germany|italy|norway|sweden|slovakia|romania))?$/.exec(query)
  for(const btn of document.querySelectorAll('[data-ski]')){
   btn.setAttribute('aria-pressed',query==='ski '+btn.dataset.ski.toLowerCase())
  }
@@ -232,6 +233,7 @@ function openPicker(){
 let favorites=[]
 function cityKey(c){return (F.catalog.includes(c)?c[0]:'@')+c[1]+','+c[2]}
 function setupLocations(){
+ $('allSki').onclick=()=>{$('search').value=hu?'Síterepek':'Ski resorts';results()}
  searchKeys=F.catalog.map(([name,,,,cc,alias])=>normalize([name,alias,name+' '+cc,cityHU[cc+':'+name]||name].join('|')))
  try{favorites=JSON.parse(settings.get('weatherFavorites')||'[]').filter(v=>typeof v==='string')}catch{}
  $('choose').disabled=false
