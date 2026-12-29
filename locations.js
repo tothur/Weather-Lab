@@ -68,7 +68,15 @@ function snowWater(node,step,depth=false){
  const encoded=snowPacked.getUint16((node*F.days.length*4+step)*4+(depth?2:0),true)
  return encoded===65535?null:encoded**2/250000
 }
+function placeTerrain(city){
+ if(typeof terrainHeights==='undefined'||city[0].startsWith('Near '))return null
+ const site=terrainHeights.sites[[city[1],city[2]]]
+ const grid=terrainHeights.grid[F.coords[city[6]]]
+ if(!Number.isFinite(site)||!Number.isFinite(grid))return null
+ return {site,grid,offset:(grid-site)*0.0065}
+}
 function forecastAt(city){
+ const terrain=placeTerrain(city)
  const [,x,y,zone,,,node]=city
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit'})
  const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric'})
@@ -90,6 +98,11 @@ function forecastAt(city){
    const val=n=>packed.getInt16(off+n*2,true)
    const q=city===F.catalog[0]?[...original]:[clock(minute),val(0)/100,+(val(1)**2/1e6).toFixed(4),
     val(2)/100,(val(3)/10)%360,val(4)/100,val(5)/10,val(6)/100,val(7)/1000]
+   if(terrain){
+    // Preserve the model dew-point depression for derived relative humidity.
+    q[1]+=terrain.offset
+    q[7]+=terrain.offset
+   }
    q.push(snowWater(node,k*4+j),snowWater(node,k*4+j,true))
    const delta=shift(minute)
    q.shift=delta>0?'+1 day':delta<0?'−1 day':''
@@ -107,10 +120,16 @@ function locationLabels(city){
  $('locationName').textContent=name
  $('choose').setAttribute('aria-label',tr('Choose location')+' · '+name)
  $('summary').classList.toggle('away',!home)
+ const terrain=placeTerrain(city)
  $('locationName').title=formatCoords(x,y)
  document.title='Weather Lab · '+name
  $('placeTime').textContent=name+' · '+zone.replaceAll('_',' ')+(F.catalog.includes(city)?'':(hu?' (becsült időzóna)':' (estimated)'))+'.'
  $('gridInfo').textContent=(hu?'Modellrácspont: ':'Model grid ')+formatCoords(wrap(F.coords[node][0]),F.coords[node][1])+(hu?' · A Nap helyzetének számításához használt koordináták: ':' · Solar position for ')+formatCoords(x,y)
+ if(terrain){
+  $('placeTime').textContent+=' · '+terrain.site+' m'
+  $('gridInfo').textContent+=(hu?' · Modellmagasság ':' · Model elevation ')+terrain.grid+' m'+(hu?' · Hőmérsékleti magasságkorrekció ':' · Temperature adjustment ')+(terrain.offset>=0?'+':'')+decimal(terrain.offset.toFixed(1))+' °C'
+ }
+
 }
 function selectPlace(city,keepMap=false){
  place=city
@@ -144,7 +163,8 @@ function cityButton(city,subtitle){
  const btn=document.createElement('button')
  const info=document.createElement('small')
  btn.textContent=placeName(city)
- info.textContent=subtitle||city[4]+' · '+formatCoords(city[1],city[2])
+ const terrain=placeTerrain(city)
+ info.textContent=(subtitle||city[4]+' · '+formatCoords(city[1],city[2]))+(terrain?' · '+terrain.site+' m':'')
  btn.append(info)
  btn.onclick=()=>selectFromPicker(city)
  return btn

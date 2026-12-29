@@ -128,7 +128,7 @@
 <table><thead><tr><th>Date</th><th>Conditions</th><th>Low</th><th>Temperature range</th><th>High</th><th>Precip.</th><th>Wind</th><th>Cloud</th><th>Pressure</th><th>Daylight</th><th>Snowfall</th><th>Snow depth</th></tr></thead><tbody id="days"></tbody></table>
 </div><p data-help="daily">Choose a day to move the map and timeline. Highs and lows use four six-hourly samples. The dot on each range marks 12 UTC. Precipitation and snowfall cover 00–00 UTC. Other meteorological readings are at 12 UTC. Snow values are estimates. Dashes indicate missing data.</p>
 </section>
-<p id="alpineNote" hidden>Village forecast without elevation correction. Conditions on the slopes may differ.</p>
+<p id="alpineNote" hidden>Forecast for the village. Slope temperatures can differ, especially during valley inversions.</p>
 </div>
 <section id="ensView" aria-label="Ensemble" hidden>
  <div class="ensHead">
@@ -208,20 +208,23 @@
 <span data-help="start">AIFS Single starting time</span>
 <br><span id="cycle"></span>
 <p id="gridInfo"></p>
+<p>Point temperatures use an estimated change of 0.65 °C per 100 m of elevation. Cold air pooling in valleys can reverse this pattern.</p>
 <h3>Data sources</h3>
 <p><a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF Open Data</a> and <a href="https://www.geonames.org/">GeoNames</a> adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Natural Earth boundaries</p>
+<p>Terrain · <a href="https://doi.org/10.5270/ESA-c5d3d65">Copernicus DEM GLO-90</a> · <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteo</a></p>
 <button id="saveOffline">Save 15 daily maps offline</button>
 <h3>Environmental data</h3>
 <label class="envSetting"><input type="checkbox" id="envToggle"> Include UV, visibility and air quality</label>
 <p>These forecasts use <a href="https://open-meteo.com/en/docs">Open-Meteo</a> and <a href="https://open-meteo.com/en/docs/air-quality-api">CAMS ENSEMBLE</a>. If you turn this on, we send Open-Meteo the location of your chosen city or a nearby point. Your exact GPS location stays on this device. Turning this off deletes the saved environmental data.</p>
 <p id="envNote"></p></dialog>
-<script src="i18n.js?v=12"></script>
-<script src="locations.js?v=5"></script>
+<script src="i18n.js?v=13"></script>
+<script src="terrain.js?v=1"></script>
+<script src="locations.js?v=6"></script>
 <script src="map.js?v=6"></script>
 <script src="environment.js?v=4"></script>
 <script src="globe.js?v=7"></script>
-<script src="forecast.js?v=6"></script>
+<script src="forecast.js?v=7"></script>
 <script src="atmosphere.js?v=6"></script>
-<script src="ensemble.js?v=4"></script>
+<script src="ensemble.js?v=5"></script>
 <script src="app.js?v=10"></script>
 </body></html>

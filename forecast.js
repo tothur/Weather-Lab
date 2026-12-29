@@ -3,7 +3,8 @@ const hh=j=>['06','12','18','24'][j]
 function renderReport(){
  if(!D||mode!=='report')return
  const d=D[i],p=d.points[sampleHour]
- $('stationPos').textContent=formatCoords(place[1],place[2])
+ const terrain=placeTerrain(place)
+ $('stationPos').textContent=formatCoords(place[1],place[2])+(terrain?' · '+terrain.site+' m':'')
  $('subDate').textContent=(hu?String(i+1)+'. nap':'Day '+String(i+1).padStart(2,'0'))+' / '+D.length+'   ·   T+'+String(i*24+(sampleHour+1)*6).padStart(3,'0')+' h   ·   '+hh(sampleHour)+':00 UTC'
  $('dialTime').textContent=hh(sampleHour)+':00 UTC'
  $('dialSky').textContent=sky(p)

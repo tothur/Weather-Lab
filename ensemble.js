@@ -31,14 +31,15 @@ const ENS=(()=>{
   return {start,hours,members,values}
  }
 
- function readPoint(node){
+ function readPoint(city){
+  const node=city[6],offsetC=placeTerrain(city)?.offset??0
   const {start,hours,members,values}=run
   return Array.from({length:hours/6},(_,k)=>{
    const end=start+(k+1)*sixHours,day=end-sixHours
    const temp=[],rain=[]
    members.forEach((id,j)=>{
     const offset=((node*hours/6+k)*members.length+j)*8
-    temp.push(values.getFloat32(offset,true)-273.15)
+    temp.push(values.getFloat32(offset,true)-273.15+offsetC)
     rain.push(values.getFloat32(offset+4,true)*1000)
    })
    const sorted=[...temp].sort((a,b)=>a-b)
@@ -84,7 +85,7 @@ const ENS=(()=>{
   $('ensContent').hidden=false
   $('run').textContent=date(start,{day:'numeric',month:'short',year:'numeric'})+' · '+pad(new Date(start).getUTCHours())+' UTC'
   freshness()
-  steps=readPoint(place[6])
+  steps=readPoint(place)
   if(requested!=null){
    index=clamp(round((requested-start)/sixHours)-1,0,steps.length-1)
    requested=null
@@ -92,6 +93,8 @@ const ENS=(()=>{
   const cut=threshold()||1
   $('ensCut').replaceChildren(...[.1,1,5,10].map(v=>new Option(decimal(v)+' mm',v,false,v===cut)))
   $('ensMeta').textContent=members.length+(hu?' tag / ':' members / ')+hours+' h / '+(hu?'6 óránként':'6 h steps')+' / UTC'
+  const terrain=placeTerrain(place)
+  if(terrain)$('ensMeta').textContent+=' · '+terrain.site+' m'
   $('ensMeta').dataset.cycle='AIFS ENS 2.0 · '+$('run').textContent
   const dates=$('ensDates')
   dates.hidden=steps.length<=4
