@@ -118,6 +118,9 @@ function locationLabels(city){
  const [,x,y,zone,,,node]=city,name=placeName(city)
  const home=city===F.catalog[0]
  $('alpineNote').hidden=!isResort(city)
+ if(isResort(city))$('alpineNote').textContent=city[5].split('|').includes('lift base')
+  ?(hu?'Az előrejelzés a felvonó alsó állomására vonatkozik.':'Forecast for the lower lift station.')
+  :tr('Forecast for the village. Slope temperatures can differ, especially during valley inversions.')
  $('locationName').textContent=name
  $('choose').setAttribute('aria-label',tr('Choose location')+' · '+name)
  $('summary').classList.toggle('away',!home)
@@ -172,7 +175,7 @@ function cityButton(city,subtitle){
 }
 function results(){
  const input=normalize($('search').value.trim())
- const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland').replace(/^ski magyarorszag$/,'ski hungary')
+ const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland').replace(/^ski magyarorszag$/,'ski hungary').replace(/^ski szlovakia$/,'ski slovakia')
  const ski=/^ski(?: resorts?| (hungary|austria|switzerland|germany|italy|norway|sweden|slovakia|romania))?$/.exec(query)
  for(const btn of document.querySelectorAll('[data-ski]')){
   btn.setAttribute('aria-pressed',query==='ski '+btn.dataset.ski.toLowerCase())
