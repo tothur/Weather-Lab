@@ -2621,7 +2621,7 @@ Kadaň	13.2667	50.3833	Europe/Prague	CZ	Kadan
 Korntal	9.1214	48.8322	Europe/Berlin	DE
 Louny	13.7967	50.357	Europe/Prague	CZ
 Sulechów	15.6251	52.0836	Europe/Warsaw	PL	Sulechow
-Sátoraljaújhely	21.6587	48.3949	Europe/Budapest	HU	Satoraljaujhely
+Sátoraljaújhely	21.6587	48.3949	Europe/Budapest	HU	ski resort|Zemplén Kalandpark|Satoraljaujhely
 Bad Wildungen	9.1248	51.1196	Europe/Berlin	DE
 Hajdúnánás	21.4333	47.85	Europe/Budapest	HU	Hajdunanas
 Melzo	9.4204	45.4981	Europe/Rome	IT
@@ -3454,3 +3454,183 @@ Olteniţa	26.63333	44.08333	Europe/Bucharest	RO	Oltenita
 Târgu Neamţ	26.36667	47.2	Europe/Bucharest	RO	Targu Neamt
 Târgu Secuiesc	26.13333	46	Europe/Bucharest	RO	Targu Secuiesc
 Corabia	24.50146	43.77513	Europe/Bucharest	RO
+Eplény	17.91973	47.20674	Europe/Budapest	HU	ski resort|Síaréna Vibe Park
+Mátraszentistván	19.87009	47.92677	Europe/Budapest	HU	ski resort|Sípark
+Bánkút	20.48333	48.1	Europe/Budapest	HU	ski resort|Bánkúti Sícentrum
+Dobogókő	18.90237	47.71674	Europe/Budapest	HU	ski resort|Dobogókői Sípálya
+Kékestető	20.00799	47.87168	Europe/Budapest	HU	ski resort|Kékes
+Visegrád	18.9709	47.78526	Europe/Budapest	HU	ski resort|Nagyvillám
+Szilvásvárad	20.4	48.1	Europe/Budapest	HU	ski resort|Szilvásváradi sípálya
+Galyatető	19.92362	47.91542	Europe/Budapest	HU	ski resort|sífutás
+Mátraháza	19.97981	47.87124	Europe/Budapest	HU	Matrahaza
+Mátrafüred	19.96781	47.83057	Europe/Budapest	HU	Matrafured
+Mátraszentimre	19.87819	47.90934	Europe/Budapest	HU	Matraszentimre
+Mátraszentlászló	19.88048	47.92572	Europe/Budapest	HU	Matraszentlaszlo
+Parádsasvár	19.97709	47.9126	Europe/Budapest	HU	Paradsasvar
+Parád	20.02972	47.92323	Europe/Budapest	HU	Parad
+Parádfürdő	20.06704	47.92997	Europe/Budapest	HU	Paradfuerdo
+Recsk	20.11667	47.93333	Europe/Budapest	HU
+Sirok	20.2	47.93333	Europe/Budapest	HU
+Gyöngyöspata	19.78925	47.81505	Europe/Budapest	HU	Gyongyospata
+Gyöngyössolymos	19.93619	47.81724	Europe/Budapest	HU	Gyongyossolymos
+Gyöngyösoroszi	19.89172	47.82734	Europe/Budapest	HU	Gyongyosoroszi
+Markaz	20.06667	47.81667	Europe/Budapest	HU
+Domoszló	20.11667	47.83333	Europe/Budapest	HU	Domoszlo
+Kisnána	20.15	47.85	Europe/Budapest	HU	Kisnana
+Bükkszentkereszt	20.63333	48.06667	Europe/Budapest	HU	Buekkszentkereszt
+Répáshuta	20.53333	48.05	Europe/Budapest	HU	Repashuta
+Felsőtárkány	20.41667	47.96667	Europe/Budapest	HU	Felsotarkany
+Bélapátfalva	20.36667	48.05	Europe/Budapest	HU	Belapatfalva
+Nagyvisnyó	20.43333	48.13333	Europe/Budapest	HU	Nagyvisnyo
+Dédestapolcsány	20.48333	48.18333	Europe/Budapest	HU	Dedestapolcsany
+Cserépfalu	20.53333	47.93333	Europe/Budapest	HU	Cserepfalu
+Bükkzsérc	20.5	47.96667	Europe/Budapest	HU	Bukkzserc
+Noszvaj	20.48333	47.93333	Europe/Budapest	HU
+Bogács	20.53333	47.9	Europe/Budapest	HU	Bogacs
+Hollókő	19.5941	47.998	Europe/Budapest	HU	Holloko
+Buják	19.54381	47.88352	Europe/Budapest	HU	Bujak
+Bér	19.50219	47.86572	Europe/Budapest	HU	Ber
+Cserhátszentiván	19.58286	47.93942	Europe/Budapest	HU	Cserhatszentivan
+Diósjenő	19.04317	47.93968	Europe/Budapest	HU	Diosjeno
+Kemence	18.89185	48.01795	Europe/Budapest	HU
+Királyrét	18.97631	47.89655	Europe/Budapest	HU	Kiralyret
+Kóspallag	18.93339	47.87698	Europe/Budapest	HU	Kospallag
+Szokolya	19.00713	47.86766	Europe/Budapest	HU
+Nagybörzsöny	18.82381	47.93466	Europe/Budapest	HU	Nagyboerzsoeny
+Zebegény	18.911	47.79977	Europe/Budapest	HU	Zebegeny
+Nagymaros	18.95984	47.7928	Europe/Budapest	HU
+Kismaros	19.00463	47.83742	Europe/Budapest	HU
+Pilisszentkereszt	18.90503	47.69143	Europe/Budapest	HU
+Pilisszántó	18.88762	47.66909	Europe/Budapest	HU	Pilisszanto
+Pilisszentlászló	19	47.71667	Europe/Budapest	HU	Pilisszentlaszlo
+Dömös	18.9131	47.76163	Europe/Budapest	HU	Doemoes
+Csobánka	18.96189	47.64637	Europe/Budapest	HU	Csobanka
+Bakonybél	17.72805	47.25543	Europe/Budapest	HU	Bakonybel
+Bakonynána	17.97089	47.279	Europe/Budapest	HU	Bakonynana
+Csesznek	17.88515	47.35664	Europe/Budapest	HU
+Porva	17.81502	47.30752	Europe/Budapest	HU
+Pénzesgyőr	17.7915	47.22889	Europe/Budapest	HU	Penzesgyor
+Farkasgyepű	17.63333	47.2	Europe/Budapest	HU	Farkasgyepu
+Úrkút	17.64393	47.08505	Europe/Budapest	HU	Urkut
+Herend	17.75	47.13333	Europe/Budapest	HU
+Hárskút	17.81699	47.18836	Europe/Budapest	HU	Harskut
+Velem	16.49493	47.34386	Europe/Budapest	HU
+Bozsok	16.49035	47.32442	Europe/Budapest	HU
+Cák	16.51446	47.35376	Europe/Budapest	HU	Cak
+Kőszegszerdahely	16.51462	47.33996	Europe/Budapest	HU	Koszegszerdahely
+Orfű	18.15	46.13333	Europe/Budapest	HU	Orfu
+Abaliget	18.11683	46.14258	Europe/Budapest	HU
+Hosszúhetény	18.35077	46.16414	Europe/Budapest	HU	Hosszuheteny
+Pécsvárad	18.42321	46.16033	Europe/Budapest	HU	Pecsvarad
+Óbánya	18.41029	46.22104	Europe/Budapest	HU	Obanya
+Füzér	21.46667	48.55	Europe/Budapest	HU	Fuzer
+Telkibánya	21.36667	48.48333	Europe/Budapest	HU	Telkibanya
+Regéc	21.35	48.4	Europe/Budapest	HU	Regec
+Mogyoróska	21.33333	48.38333	Europe/Budapest	HU	Mogyoroska
+Háromhuta	21.43333	48.38333	Europe/Budapest	HU	Haromhuta
+Erdőbénye	21.36667	48.26667	Europe/Budapest	HU	Erdobenye
+Boldogkőváralja	21.23333	48.33333	Europe/Budapest	HU	Boldogkovaralja
+Hollóháza	21.41442	48.53932	Europe/Budapest	HU	Hollohaza
+Jósvafő	20.56667	48.48333	Europe/Budapest	HU	Josvafo
+Aggtelek	20.51667	48.46667	Europe/Budapest	HU
+Szigethalom	19.00262	47.32228	Europe/Budapest	HU
+Pomáz	19.02784	47.64227	Europe/Budapest	HU	Pomaz
+Pécel	19.34162	47.48962	Europe/Budapest	HU	Pecel
+Budakeszi	18.92717	47.51083	Europe/Budapest	HU
+Törökbálint	18.91356	47.42931	Europe/Budapest	HU	Toeroekbalint
+Üllő	19.35533	47.38771	Europe/Budapest	HU	UEllo
+Dorog	18.73641	47.72095	Europe/Budapest	HU
+Maglód	19.36438	47.44258	Europe/Budapest	HU	Maglod
+Budakalász	19.05	47.61667	Europe/Budapest	HU	Budakalasz
+Halásztelek	18.98119	47.36173	Europe/Budapest	HU	Halasztelek
+Pilis	19.54848	47.28904	Europe/Budapest	HU
+Diósd	18.94898	47.4095	Europe/Budapest	HU	Diosd
+Sajószentpéter	20.71667	48.21667	Europe/Budapest	HU	Sajoszentpeter
+Isaszeg	19.40205	47.53011	Europe/Budapest	HU
+Kerepes	19.28289	47.56008	Europe/Budapest	HU
+Tököl	18.96249	47.32178	Europe/Budapest	HU	Toekoel
+Solymár	18.93212	47.59246	Europe/Budapest	HU	Solymar
+Bátonyterenye	19.84076	47.96962	Europe/Budapest	HU	Batonyterenye
+Tiszafüred	20.76667	47.61667	Europe/Budapest	HU	Tiszafuered
+Hajdúsámson	21.76667	47.6	Europe/Budapest	HU	Hajdusamson
+Csorna	17.25012	47.61155	Europe/Budapest	HU
+Nagykálló	21.84082	47.87491	Europe/Budapest	HU	Nagykallo
+Tárnok	18.84579	47.37327	Europe/Budapest	HU	Tarnok
+Sarkad	21.38333	46.75	Europe/Budapest	HU
+Kapuvár	17.02886	47.59224	Europe/Budapest	HU	Kapuvar
+Nagyatád	17.35788	46.22961	Europe/Budapest	HU	Nagyatad
+Csömör	19.23333	47.55	Europe/Budapest	HU	Csoemoer
+Erdőkertes	19.30786	47.67261	Europe/Budapest	HU	Erdokertes
+Túrkeve	20.75	47.1	Europe/Budapest	HU	Turkeve
+Szeghalom	21.16667	47.03333	Europe/Budapest	HU
+Ócsa	19.23057	47.29986	Europe/Budapest	HU	Ocsa
+Jászapáti	20.15	47.51667	Europe/Budapest	HU	Jaszapati
+Jánoshalma	19.32583	46.29861	Europe/Budapest	HU	Janoshalma
+Tamási	18.28333	46.63333	Europe/Budapest	HU	Tamasi
+Kunszentmárton	20.28879	46.83916	Europe/Budapest	HU	Kunszentmarton
+Kiskunlacháza	19.0093	47.18839	Europe/Budapest	HU	Kiskunlachaza
+Hajdúdorog	21.5	47.81667	Europe/Budapest	HU	Hajdudorog
+Vásárosnamény	22.31325	48.12542	Europe/Budapest	HU	Vasarosnameny
+Derecske	21.56667	47.35	Europe/Budapest	HU
+Kecel	19.25194	46.52528	Europe/Budapest	HU
+Nádudvar	21.16667	47.41667	Europe/Budapest	HU	Nadudvar
+Dunaföldvár	18.92763	46.80713	Europe/Budapest	HU	Dunafoldvar
+Dunavarsány	19.06617	47.27859	Europe/Budapest	HU	Dunavarsany
+Fehérgyarmat	22.51667	47.98333	Europe/Budapest	HU	Fehergyarmat
+Kunszentmiklós	19.12575	47.02699	Europe/Budapest	HU	Kunszentmiklos
+Szentgotthárd	16.27358	46.95261	Europe/Budapest	HU	Szentgotthard
+Páty	18.82851	47.51709	Europe/Budapest	HU	Paty
+Dévaványa	20.96667	47.03333	Europe/Budapest	HU	Devavanya
+Nagykovácsi	18.88549	47.5814	Europe/Budapest	HU	Nagykovacsi
+Piliscsaba	18.82886	47.63417	Europe/Budapest	HU
+Sülysáp	19.53369	47.45206	Europe/Budapest	HU	Suelysap
+Mogyoród	19.2407	47.59748	Europe/Budapest	HU	Mogyorod
+Kunhegyes	20.63333	47.36667	Europe/Budapest	HU
+Őrbottyán	19.28239	47.68711	Europe/Budapest	HU	Orbottyan
+Lenti	16.53863	46.62403	Europe/Budapest	HU
+Ercsi	18.89623	47.25194	Europe/Budapest	HU
+Balatonalmádi	18.02076	47.03526	Europe/Budapest	HU	Balatonalmadi
+Polgár	21.11667	47.86667	Europe/Budapest	HU	Polgar
+Pásztó	19.69829	47.92019	Europe/Budapest	HU	Paszto
+Jászárokszállás	19.98038	47.64238	Europe/Budapest	HU	Jaszarokszallas
+Gárdony	18.63607	47.20942	Europe/Budapest	HU	Gardony
+Nyíradony	21.91878	47.69746	Europe/Budapest	HU	Nyiradony
+Zalaszentgrót	17.07925	46.94474	Europe/Budapest	HU	Zalaszentgrot
+Sándorfalva	20.09889	46.36087	Europe/Budapest	HU	Sandorfalva
+Soltvadkert	19.39389	46.57889	Europe/Budapest	HU
+Tura	19.60279	47.60924	Europe/Budapest	HU
+Nyergesújfalu	18.55694	47.76027	Europe/Budapest	HU	Nyergesujfalu
+Bácsalmás	19.3326	46.12648	Europe/Budapest	HU	Bacsalmas
+Putnok	20.43333	48.3	Europe/Budapest	HU
+Vésztő	21.26667	46.91667	Europe/Budapest	HU	Veszto
+Kistelek	19.97972	46.4725	Europe/Budapest	HU
+Mindszent	20.19038	46.52362	Europe/Budapest	HU
+Ács	18.01131	47.71231	Europe/Budapest	HU	Acs
+Enying	18.24202	46.93046	Europe/Budapest	HU
+Létavértes	21.9	47.38333	Europe/Budapest	HU	Letavertes
+Nyírtelek	21.63333	48.01667	Europe/Budapest	HU	Nyirtelek
+Szentlőrinc	17.98719	46.04016	Europe/Budapest	HU	Szentlorinc
+Füzesabony	20.41667	47.75	Europe/Budapest	HU	Fuezesabony
+Felsőzsolca	20.86667	48.1	Europe/Budapest	HU	Felsozsolca
+Solt	19.00098	46.80101	Europe/Budapest	HU
+Fegyvernek	20.53333	47.26667	Europe/Budapest	HU
+Nagyecsed	22.39159	47.86547	Europe/Budapest	HU
+Taksony	19.06695	47.32968	Europe/Budapest	HU
+Encs	21.11169	48.33067	Europe/Budapest	HU
+Ibrány	21.70953	48.12329	Europe/Budapest	HU	Ibrany
+Mezőkovácsháza	20.91667	46.4	Europe/Budapest	HU	Mezokovacshaza
+Újszász	20.08333	47.3	Europe/Budapest	HU	Ujszasz
+Bátaszék	18.72307	46.19373	Europe/Budapest	HU	Bataszek
+Balkány	21.86314	47.77066	Europe/Budapest	HU	Balkany
+Nagytarcsa	19.28343	47.53128	Europe/Budapest	HU
+Szada	19.31667	47.63333	Europe/Budapest	HU
+Sümeg	17.28209	46.97703	Europe/Budapest	HU	Sumeg
+Szabadszállás	19.22324	46.87575	Europe/Budapest	HU	Szabadszallas
+Battonya	21.01667	46.28333	Europe/Budapest	HU
+Polgárdi	18.302	47.06099	Europe/Budapest	HU	Polgardi
+Mezőcsát	20.91667	47.81667	Europe/Budapest	HU	Mezocsat
+Tótkomlós	20.73333	46.41667	Europe/Budapest	HU	Totkomlos
+Füzesgyarmat	21.21667	47.1	Europe/Budapest	HU	Fuzesgyarmat
+Kaba	21.28333	47.35	Europe/Budapest	HU
+Pusztaszabolcs	18.76704	47.13718	Europe/Budapest	HU
+Téglás	21.68333	47.71667	Europe/Budapest	HU	Teglas

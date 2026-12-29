@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id)
 // Catalog and grid coordinates are longitude first. GPS positions stay in memory.
 let place, packed, snowPacked, searchKeys, requestID=0
 const isResort=city=>city[5].split('|')[0]==='ski resort'
-const skiCountries={AT:'Austria',CH:'Switzerland',DE:'Germany',IT:'Italy',NO:'Norway',SE:'Sweden',SK:'Slovakia',RO:'Romania'}
+const skiCountries={HU:'Hungary',AT:'Austria',CH:'Switzerland',DE:'Germany',IT:'Italy',NO:'Norway',SE:'Sweden',SK:'Slovakia',RO:'Romania'}
 const skiCountry=city=>skiCountries[city[4]]??city[4]
 const rad=Math.PI/180
 function distance(x,y,lon,lat){
@@ -172,8 +172,8 @@ function cityButton(city,subtitle){
 }
 function results(){
  const input=normalize($('search').value.trim())
- const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland')
- const ski=/^ski(?: resorts?| (austria|switzerland|germany|italy|norway|sweden|slovakia|romania))?$/.exec(query)
+ const query=input.replace(/^siterep(?:ek)?(?= |$)/,'ski').replace(/^ski ausztria$/,'ski austria').replace(/^ski svajc$/,'ski switzerland').replace(/^ski magyarorszag$/,'ski hungary')
+ const ski=/^ski(?: resorts?| (hungary|austria|switzerland|germany|italy|norway|sweden|slovakia|romania))?$/.exec(query)
  for(const btn of document.querySelectorAll('[data-ski]')){
   btn.setAttribute('aria-pressed',query==='ski '+btn.dataset.ski.toLowerCase())
  }
