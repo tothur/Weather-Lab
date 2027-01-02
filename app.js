@@ -52,7 +52,9 @@ const arrow=p=>p[3]<.5?'':glyph('arrow',p[4]+180)
 const duration=d=>Math.floor(d.sun[3]/60)+(hu?' ó ':' h ')+d.sun[3]%60+(hu?' p':' m')
 function timeLabel(p){
  const zone=new Intl.DateTimeFormat('en-GB',{timeZone:place[3],timeZoneName:'short'}).formatToParts(mapTimestamp()).find(part=>part.type==='timeZoneName')
- return p[0]+' '+zone.value+(p.shift?' '+tr(p.shift):'')
+ // The map already displays the next UTC date for the midnight sample.
+ const offset=mapSlot()===3?(p.shift?'':'−1 day'):p.shift
+ return p[0]+' '+zone.value+(offset?' '+tr(offset):'')
 }
 
 const dateFormats=new Map()
@@ -101,15 +103,16 @@ function nearestStep(days,now=Date.now()){
  const start=Date.parse(days[0].date+'T00:00Z')
  return clamp(Math.round((now-start)/sixHours)-1,0,days.length*4-1)
 }
-let currentFrame=null,lastFrame=null,following=true,pendingStep=null
+let currentFrame=null,lastFrame=null,following=true
+const pendingSteps=new Set()
 const mapSlot=()=>currentFrame?currentFrame.step%4:1
 const mapTimestamp=()=>Date.parse(D[i].date+'T00:00Z')+(mapSlot()+1)*sixHours
 const mapUTC=()=>['06','12','18','00'][mapSlot()]+' UTC'
-const mapKey=()=>currentFrame?'step'+currentFrame.step:'day'+i
+const mapKey=()=>currentFrame?'step'+currentFrame.step:(dailyFallback?'fallback':'day')+i
 const dailyMaps=new Map()
 const loadingMaps=new Map()
 const mapView=()=>mode==='orb'||mode==='region'
-const activeMap=()=>currentFrame||dailyMaps.get(i)
+const activeMap=()=>currentFrame?(lastFrame?.step===currentFrame.step?lastFrame:null):dailyMaps.get(i)
 let dailyFallback=false
 const atlas=document.querySelector('.atlas')
 function mapStatus(message=''){
@@ -154,54 +157,62 @@ function syncToday(){
   const control=$(id)
   control.disabled=false
   control.title=tr('Nearest six-hour forecast (T)')
-  control.setAttribute('aria-pressed',!!currentFrame)
+  control.setAttribute('aria-pressed',following&&!!currentFrame)
  }
  for(const [j,button] of Array.from($('daylist').children).entries()){
   if(index===j)button.setAttribute('aria-current','date')
   else button.removeAttribute('aria-current')
  }
 }
-async function followClock(){
+async function requestFrame(step){
+ if(pendingSteps.has(step))return
+ pendingSteps.add(step)
+ try{
+  const lead=(step+1)*6
+  const data=await loadSnapshot('frames/'+String(lead).padStart(3,'0')+'.gz?cycle='+F.cycle,data=>{
+   if(data.lead!==lead)throw Error('Incorrect map lead')
+   return {...unpackMap(data),step}
+  })
+  if(currentFrame?.step!==step)return
+  lastFrame=data
+  draw()
+ }catch(err){
+  if(currentFrame?.step!==step||!mapView())return
+  console.warn('Six-hour map unavailable, using daily overview',err)
+  stop()
+  selectMap(i,null,following,true)
+ }finally{
+  pendingSteps.delete(step)
+ }
+}
+function selectMap(day,slot,auto=false,fallback=false){
+ following=auto
+ dailyFallback=fallback
+ currentFrame=slot===null?null:{step:day*4+slot}
+ syncToday()
+ show(day)
+}
+function followClock(){
  if(!D||!following||!mapView()||document.hidden)return
  const step=nearestStep(D)
- if(currentFrame?.step===step||pendingStep!==null)return
- pendingStep=step
- try{
-  if(lastFrame?.step!==step){
-   $('today').setAttribute('aria-busy','true')
-   const lead=(step+1)*6
-   lastFrame=await loadSnapshot('frames/'+String(lead).padStart(3,'0')+'.gz?cycle='+F.cycle,data=>{
-    if(data.lead!==lead)throw Error('Incorrect map lead')
-    return {...unpackMap(data),step}
-   })
-  }
-  if(!following||!mapView()||nearestStep(D)!==step)return
-  dailyFallback=false
-  currentFrame=lastFrame
-  show(Math.floor(step/4))
-  syncToday()
- }catch(err){
-  if(!following||!mapView())return
-  console.warn('Six-hour map unavailable, using daily overview',err)
-  dailyFallback=true
-  currentFrame=null
-  show(Math.floor(step/4))
-  syncToday()
- }finally{
-  pendingStep=null
-  $('today').removeAttribute('aria-busy')
- }
+ if(currentFrame?.step!==step)selectMap(Math.floor(step/4),step%4,true)
 }
 function returnToday(){
  if(!D)return
  stop()
  following=true
+ syncToday()
  followClock()
 }
-function dailyMode(){
- dailyFallback=false
- following=false
- if(currentFrame){currentFrame=null;syncToday()}
+function advance(delta){
+ if(mapView()&&currentFrame){
+  const count=D.length*4,step=(currentFrame.step+delta+count)%count
+  selectMap(Math.floor(step/4),step%4)
+ }else if(mapView())selectMap((i+delta+D.length)%D.length,null)
+ else pickReport(i+delta)
+}
+function pickReport(day){
+ selectMap((day+D.length)%D.length,sampleHour)
 }
 function updateEdges(){
  const strip=$('spine')
@@ -352,6 +363,9 @@ const compactDays=matchMedia('(max-width:999px)')
 const horizontalDays=()=>mode==='region'||compactDays.matches
 function wire(){
  $('today').onclick=$('regionNow').onclick=returnToday
+ Array.from($('mapHours').querySelectorAll('button')).forEach((button,j)=>{
+  button.onclick=()=>{stop();selectMap(i,j===0?null:j-1)}
+ })
  $('spine').onscroll=updateEdges
 
  const label=document.createElement('span');label.id='mobileDate';$('play').before(label)
@@ -391,7 +405,11 @@ function wire(){
    return
   }
   const delta={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1}[e.key]
-  if(mode!=='report'&&delta){e.preventDefault();pick(clamp(i+delta,0,D.length-1))}
+  if(mapView()&&delta){
+   e.preventDefault()
+   const button=$(delta<0?'back':'forward')
+   if(!button.disabled)button.click()
+  }
  })
  new ResizeObserver(()=>{fitText();chronograph()}).observe($('summary'))
  const redrawCalendar=new ResizeObserver(()=>{chronograph();revealDay();updateEdges();fitText()})
@@ -669,7 +687,14 @@ async function init(){
  new ResizeObserver(renderDial).observe($('clockFace'))
  $('play').disabled=false
  stop()
- $('play').onclick=()=>{if(timer)stop();else{dailyMode();timer=setInterval(()=>{if(mode==='report'||activeMap())show(i+1)},1500);$('play').innerHTML=glyph('pause');$('play').setAttribute('aria-label',tr('Pause forecast'));$('play').setAttribute('aria-pressed',true);show(i+1)}}
+ $('play').onclick=()=>{
+  if(timer)return stop()
+  timer=setInterval(()=>{if(mode==='report'||activeMap())advance(1)},1500)
+  $('play').innerHTML=glyph('pause')
+  $('play').setAttribute('aria-label',tr('Pause forecast'))
+  $('play').setAttribute('aria-pressed',true)
+  advance(1)
+ }
  $('download').onclick=()=>{
   const header='validUTC,tempC,precip6hMM,windKMH,fromDeg,cloudPercent,mslHpa,dewC,solar6hKWhM2,snowfall6hWaterMM,snowpackWaterMM,estimatedSnowfall6hCM,estimatedSnowDepthCM'+(envEnabled?',uvIndex,visibilityM,europeanAQI,pm2_5ugM3,pm10ugM3':'')
   const start=Date.parse(D[0].date+'T00:00Z')
@@ -717,8 +742,8 @@ function stop(){clearInterval(timer);timer=null;$('play').innerHTML=glyph('play'
 function pick(k){
  if(!D)return
  stop()
- if(mode!=='report'||k!==i)dailyMode()
- show(k)
+ if(mode==='report')pickReport(k)
+ else selectMap((k+D.length)%D.length,currentFrame?mapSlot():null)
 }
 let renderedDay
 function show(k){
@@ -727,9 +752,17 @@ function show(k){
  i=(k+D.length)%D.length
  const d=D[i],p=d.points[mapSlot()]
  $('mobileDate').textContent=local(d,{weekday:'short',day:'2-digit',month:'short'})
- $('back').disabled=$('prev').disabled=i===0
- $('forward').disabled=$('next').disabled=i===D.length-1
+ const hourly=mapView()&&currentFrame
+ $('prev').disabled=i===0
+ $('next').disabled=i===D.length-1
+ $('back').disabled=hourly?currentFrame.step===0:i===0
+ $('forward').disabled=hourly?currentFrame.step===D.length*4-1:i===D.length-1
+ $('back').setAttribute('aria-label',hourly?(hu?'Előző 6 óra':'Previous 6 hours'):tr('Previous forecast day'))
+ $('forward').setAttribute('aria-label',hourly?(hu?'Következő 6 óra':'Next 6 hours'):tr('Next forecast day'))
  if(mode!=='report'){
+  Array.from($('mapHours').querySelectorAll('button')).forEach((button,j)=>{
+   button.setAttribute('aria-pressed',j===(currentFrame?mapSlot()+1:0))
+  })
   instrument(d,p)
   draw()
   return
@@ -760,8 +793,10 @@ function renderDay(d,p){
  windPlot(p)
 }
 function humidity(p){let e=t=>17.625*t/(243.04+t);return Math.min(100,round(100*Math.exp(e(p[7])-e(p[1]))))+'%'}
-$('back').onclick=$('prev').onclick=()=>pick(i-1)
-$('forward').onclick=$('next').onclick=()=>pick(i+1)
+$('prev').onclick=()=>pick(i-1)
+$('next').onclick=()=>pick(i+1)
+$('back').onclick=()=>{stop();advance(-1)}
+$('forward').onclick=()=>{stop();advance(1)}
 const layout=document.querySelector('.layout')
 const grip=$('grip')
 grip.oninput=()=>layout.style.setProperty('--station',(100-grip.value)+'%')

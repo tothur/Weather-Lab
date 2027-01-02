@@ -1,12 +1,12 @@
-const name='weather-lab-orbital-16'
+const name='weather-lab-orbital-17'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
- await c.addAll(['./','style.css?v=8','i18n.js?v=15','ensemble.css?v=5','ensemble.js?v=5','terrain.js?v=4','locations.js?v=9','map.js?v=6','environment.js?v=4','app.js?v=10','globe.js?v=7','forecast.js?v=7','atmosphere.js?v=6','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','favicon.svg?v=5','favicon-32.png','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','manifest.webmanifest','lines.json'])
+ await c.addAll(['./','style.css?v=9','i18n.js?v=16','ensemble.css?v=5','ensemble.js?v=5','terrain.js?v=4','locations.js?v=9','map.js?v=6','environment.js?v=4','app.js?v=11','globe.js?v=8','forecast.js?v=7','atmosphere.js?v=6','index.html','fonts/extended.woff2','fonts/inter.woff2','fonts/plex.woff2','fonts/unbounded.woff2','favicon.svg?v=5','favicon-32.png','icon-180.png?v=4','icon-192.png?v=4','icon-512.png?v=4','manifest.webmanifest','lines.json'])
  await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  await clients.claim()
- await caches.delete('weather-lab-orbital-15')
+ await caches.delete('weather-lab-orbital-16')
 })())
 self.onfetch=e=>{
  if(new URL(e.request.url).pathname.endsWith('.gz'))return

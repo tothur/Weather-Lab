@@ -12,7 +12,10 @@ function draw(){
   resumeWind=null
   frame=0
   mapStatus(hu?'Térkép betöltése…':'Loading map…')
-  if((!following||dailyFallback)&&!dragDay)requestDay(i)
+  if(!dragDay){
+   if(currentFrame)requestFrame(currentFrame.step)
+   else if(!following||dailyFallback)requestDay(i)
+  }
   return
  }
  mapStatus()

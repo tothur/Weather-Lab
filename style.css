@@ -1268,3 +1268,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #about h3{border-top:1px solid var(--line);padding-top:16px}
 #about p{margin:10px 0}
 #about #gridInfo{font-size:12px}
+
+#mapHours{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.4vw,8px);padding:6px 0;color:var(--muted);font:500 clamp(13px,1vw,16px) var(--mono)}
+#mapHours span{font-size:.84em;margin:0 .4em 0 .65em}
+#mapHours button{min-width:clamp(42px,4vw,68px);min-height:36px;padding:0 .55em;gap:2px;border-radius:5px;border:1px solid var(--rule)}
+#mapHours button:first-child{font-family:Inter,sans-serif;font-weight:600}
+#mapHours button[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--focus)}
+#mapHours sup{font-size:.7em;transform:translateY(-.35em)}
+@media(max-width:360px){#mapHours button{min-width:35px;padding:0 5px}}
